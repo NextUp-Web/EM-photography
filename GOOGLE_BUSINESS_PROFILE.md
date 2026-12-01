@@ -13,20 +13,20 @@ Créer la fiche : https://business.google.com/create (connectée avec le compte 
 | E-mail (site) | contact@em-photography.ch |
 | Instagram | https://www.instagram.com/emphotography.ch/ **(à confirmer)** |
 | Téléphone | **À FOURNIR** (le numéro WhatsApp du site est un faux numéro de substitution) |
-| Zones de service | Lausanne · Vaud · Genève · Valais · Fribourg · Neuchâtel · Suisse romande · Suisse · (Italie, France — selon vos déplacements) |
+| Zones de service | Lausanne · Vaud · Genève · Valais · Fribourg · Neuchâtel · Suisse romande · Suisse (Suisse uniquement) |
 | Adresse (masquée au public) | **À FOURNIR** — Google l'exige pour la validation, elle ne sera pas affichée |
-| Horaires | **À FOURNIR** (ou « sur rendez-vous ») |
+| Horaires | Sur rendez-vous — sinon appel ou e-mail |
 | Date d'ouverture | **À FOURNIR** |
 
 ## 2. Description (FR, moins de 750 caractères)
-EM Photography est un studio de photographie de mariage basé à Lausanne, au service des couples en Suisse romande, dans toute la Suisse et en Europe. Emra photographie avec discrétion et une approche documentaire et éditoriale : lumière naturelle, liens sincères, émotions telles qu'elles sont vécues. Mariages, séances de couple et fiançailles, célébrations intimes et elopements, portraits et séances famille. Des images intemporelles, pensées pour durer. Écrivez-nous votre date et votre lieu : nous revenons vers vous avec nos disponibilités.
+EM Photography est un studio de photographie de mariage basé à Lausanne, au service des couples en Suisse romande et dans toute la Suisse. Emra photographie avec discrétion et une approche documentaire et éditoriale : lumière naturelle, liens sincères, émotions telles qu'elles sont vécues. Mariages, séances de couple et fiançailles, célébrations intimes et elopements, portraits et séances famille. Des images intemporelles, pensées pour durer. Écrivez-nous votre date et votre lieu : nous revenons vers vous avec nos disponibilités.
 
 *(Version EN pour le site/Instagram :)* Documentary and editorial wedding photographer based in Lausanne, Switzerland, working across Switzerland and Europe. Weddings, couple sessions, intimate celebrations and elopements, portraits and family sessions. Honest, intimate, timeless images.
 
 ## 3. Services à créer (onglet « Services »)
-1. **Reportage de mariage** — Couverture documentaire et éditoriale de votre journée, galerie en ligne livrée. Prix : *sur devis / à partir de CHF ___*
+1. **Reportage de mariage** — Couverture documentaire et éditoriale de votre journée, galerie en ligne livrée. Prix : *à partir de CHF ___*
 2. **Séance couple & fiançailles** — Séance en extérieur, lumière naturelle, accompagnement en douceur. *À partir de CHF ___*
-3. **Célébrations intimes & elopement** — Cérémonies civiles et petits comités, en Suisse et en Europe. *Sur devis*
+3. **Célébrations intimes & elopement** — Cérémonies civiles et petits comités, en Suisse. *À partir de CHF ___*
 4. **Portrait & famille** — Séances portrait, famille, maternité. *À partir de CHF ___*
 
 ## 4. Photos à importer (depuis le dépôt)
@@ -36,10 +36,10 @@ EM Photography est un studio de photographie de mariage basé à Lausanne, au se
 - Ajouter ensuite 2-3 photos par mois (Google valorise la fraîcheur).
 
 ## 5. Publication (Posts) de lancement
-> Nouvelle saison de mariages 2027 : quelques dates restent disponibles. Racontez-nous votre histoire via le formulaire de contact. 📍 Lausanne · Suisse · Europe — Bouton : « Réserver » → https://em-photography.ch/fr/contact
+> Nouvelle saison de mariages 2027 : quelques dates restent disponibles. Racontez-nous votre histoire via le formulaire de contact. 📍 Lausanne · Suisse — Bouton : « Réserver » → https://em-photography.ch/fr/contact
 
 ## 6. Questions / Réponses à préparer
-- *Intervenez-vous en dehors de Lausanne ?* Oui, dans toute la Suisse et en Europe.
+- *Intervenez-vous en dehors de Lausanne ?* Oui, dans toute la Suisse.
 - *Comment réserver ma date ?* Via le formulaire de contact du site ; réponse avec disponibilités et prochaines étapes.
 - *Photographiez-vous les mariages civils / intimes ?* Oui.
 

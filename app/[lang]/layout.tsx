@@ -3,7 +3,7 @@ import { Bodoni_Moda, Cormorant_Garamond, Montserrat } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { notFound } from "next/navigation";
-import { SITE_URL } from "@/lib/data";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/data";
 import { LOCALES, alternatesFor, getDictionary, isLocale } from "@/lib/i18n";
 import "../globals.css";
 
@@ -68,6 +68,22 @@ export async function generateMetadata({ params }: LayoutParams): Promise<Metada
   };
 }
 
+/* Local-business data for Google. Phone, street address and sameAs
+   (Instagram) are left out until the client confirms them. */
+const LOCAL_BUSINESS = {
+  "@context": "https://schema.org",
+  "@type": "Photographer",
+  name: "EM Photography",
+  url: SITE_URL,
+  email: CONTACT_EMAIL,
+  image: `${SITE_URL}/brand/em-logo-black.png`,
+  description:
+    "Documentary and editorial wedding photographer based in Lausanne, Switzerland.",
+  address: { "@type": "PostalAddress", addressLocality: "Lausanne", addressCountry: "CH" },
+  areaServed: { "@type": "Country", name: "Switzerland" },
+  priceRange: "$$",
+};
+
 export default async function RootLayout({
   children,
   params,
@@ -82,6 +98,10 @@ export default async function RootLayout({
       className={`${cormorant.variable} ${bodoni.variable} ${montserrat.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS) }}
+        />
         <a className="skip-link" href="#main">
           {dict.common.skipToContent}
         </a>
