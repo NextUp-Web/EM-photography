@@ -101,6 +101,7 @@ export default async function PortfolioPage({ params }: PageParams) {
           <Link
             href={localizePath("/contact", lang)}
             className={`btn btn-light ${styles.closingCta}`}
+            {...tx("common.enquire")}
           >
             {dict.common.enquire}
           </Link>

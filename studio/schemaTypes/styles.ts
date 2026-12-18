@@ -1,25 +1,43 @@
 import { defineField } from "sanity";
 import { en } from "../../lib/i18n/en";
 import { STYLABLE } from "../../lib/sanity/stylable";
+import { STORIES } from "../../lib/sanity/model";
+import { storyKey } from "../../lib/sanity/editable";
 import { COLORS, FONT_FAMILIES } from "../../lib/sanity/styles-options";
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
 const SECTION_TITLES: Record<string, string> = {
+  meta: "Google",
+  common: "Menu/boutons",
   home: "Accueil",
+  gallery: "Galerie",
   portfolio: "Portfolio",
+  story: "Reportages",
+  stories: "Reportage",
   about: "À propos",
   contact: "Contact",
   form: "Formulaire",
+  datePicker: "Calendrier",
 };
 
-/** "Accueil › approachTitle — « For all that words… »" */
+/** "Accueil › approachTitle › « For all that words… »" */
 function targetTitle(path: string): string {
-  const [section, key] = path.split(".");
-  let value = (en as unknown as Record<string, Record<string, Json>>)[section]?.[key];
+  const parts = path.split(".");
+  let value: Json | undefined;
+  if (parts[0] === "stories") {
+    const story = STORIES.find((s) => storyKey(s.slug) === parts[1]);
+    value = story ? (story.en as Record<string, Json>)[parts[2]] : undefined;
+  } else {
+    value = parts.reduce<Json | undefined>(
+      (node, key) => (node && typeof node === "object" && !Array.isArray(node) ? (node as Record<string, Json>)[key] : undefined),
+      en as unknown as Json,
+    );
+  }
   if (Array.isArray(value)) value = value.filter((v) => typeof v === "string").join(" ");
-  const preview = typeof value === "string" ? value.replace(/\*/g, "").slice(0, 48) : "";
-  return `${SECTION_TITLES[section] ?? section} › ${preview ? `« ${preview}${preview.length >= 48 ? "…" : ""} »` : key}`;
+  const preview = typeof value === "string" ? value.replace(/\*/g, "").slice(0, 34) : "";
+  const label = parts.slice(1).join(" › ");
+  return `${SECTION_TITLES[parts[0]] ?? parts[0]} › ${label}${preview ? ` — « ${preview}${preview.length >= 34 ? "…" : ""} »` : ""}`;
 }
 
 const choice = (items: [string, string][]) => ({

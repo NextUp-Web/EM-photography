@@ -8,6 +8,7 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_URL, NAV, WHATSAPP_URL } from "@/lib/data";
 import { localizePath, stripLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import LanguageSwitch from "./LanguageSwitch";
 import styles from "./MobileMenu.module.css";
+import { tx } from "@/lib/sanity/tx";
 
 type NavPanelProps = {
   id: string;
@@ -58,6 +59,7 @@ export default function NavPanel({ id, open, onClose, lang, common }: NavPanelPr
                   className={`${styles.link} ${active ? styles.linkActive : ""}`}
                   aria-current={active ? "page" : undefined}
                   onClick={onClose}
+                  {...tx(`common.nav.${item.key}`)}
                 >
                   {common.nav[item.key]}
                 </Link>
@@ -78,11 +80,11 @@ export default function NavPanel({ id, open, onClose, lang, common }: NavPanelPr
         />
         {/* The place-line, on one line, directly above the two marks. */}
         <p className={styles.note}>
-          <span>{common.menuPlace[0]}</span>
+          <span {...tx("common.menuPlace")}>{common.menuPlace[0]}</span>
           <span aria-hidden="true">
             &bull;
           </span>
-          <span>{common.menuPlace[1]}</span>
+          <span {...tx("common.menuPlace")}>{common.menuPlace[1]}</span>
         </p>
 
         {/* The two marks sit directly under the place-line, at the same

@@ -17,6 +17,8 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import styles from "./page.module.css";
+import { tx } from "@/lib/sanity/tx";
+import { storyKey } from "@/lib/sanity/editable";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
@@ -62,20 +64,20 @@ export default async function CollectionPage({ params }: Params) {
       {/* ---------- Opening — the story's title, then its photographs ---------- */}
       <div className={styles.opening}>
         <section className={styles.head}>
-          <Link href={localizePath("/portfolio", lang)} className={`label ${styles.back}`}>
+          <Link href={localizePath("/portfolio", lang)} className={`label ${styles.back}`} {...tx("story.allStories")}>
             <span className={styles.backArrow} aria-hidden="true">
               &larr;
             </span>
             {dict.story.allStories}
           </Link>
 
-          <h1 className={`display ${styles.name}`}>{collection.name}</h1>
-          <p className={`label ${styles.place}`}>{collection.place}</p>
+          <h1 className={`display ${styles.name}`} {...tx(`stories.${storyKey(collection.slug)}.name`)}>{collection.name}</h1>
+          <p className={`label ${styles.place}`} {...tx(`stories.${storyKey(collection.slug)}.place`)}>{collection.place}</p>
           {collection.date ? (
-            <p className={`label ${styles.date}`}>{collection.date}</p>
+            <p className={`label ${styles.date}`} {...tx(`stories.${storyKey(collection.slug)}.date`)}>{collection.date}</p>
           ) : null}
           {collection.intro ? (
-            <p className={`copy ${styles.intro}`}>{collection.intro}</p>
+            <p className={`copy ${styles.intro}`} {...tx(`stories.${storyKey(collection.slug)}.intro`)}>{collection.intro}</p>
           ) : null}
         </section>
 
@@ -109,12 +111,12 @@ export default async function CollectionPage({ params }: Params) {
 
       {/* ---------- On to the next story ---------- */}
       <section className={styles.next}>
-        <p className="label">{dict.story.nextStory}</p>
+        <p className="label" {...tx("story.nextStory")}>{dict.story.nextStory}</p>
         <Link href={localizePath(`/portfolio/${next.slug}`, lang)} className={styles.nextLink}>
           <span className={`display ${styles.nextName}`}>{next.name}</span>
           <span className={`label ${styles.nextPlace}`}>{next.place}</span>
         </Link>
-        <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.nextCta}`}>
+        <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.nextCta}`} {...tx("common.enquire")}>
           {dict.common.enquire}
         </Link>
       </section>

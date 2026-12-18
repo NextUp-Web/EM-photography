@@ -11,5 +11,5 @@
     "esModuleInterop": true,
     "isolatedModules": true
   },
-  "include": ["**/*.ts", "**/*.tsx", "../lib/i18n/en.ts", "../lib/i18n/fr.ts", "../lib/sanity/editable.ts"]
+  "include": ["**/*.ts", "**/*.tsx", "../lib/i18n/en.ts", "../lib/i18n/fr.ts", "../lib/data.ts", "../lib/sanity/editable.ts", "../lib/sanity/model.ts", "../lib/sanity/stylable.ts", "../lib/sanity/styles-options.ts"]
 }

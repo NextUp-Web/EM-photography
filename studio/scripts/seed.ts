@@ -3,19 +3,14 @@
      npm run seed
    It uses the Sanity login of whoever runs it — no token is stored anywhere. */
 import { getCliClient } from "sanity/cli";
-import { en } from "../../lib/i18n/en";
-import { fr } from "../../lib/i18n/fr";
-import { pickEditable, textsDocumentId } from "../../lib/sanity/editable";
+import { TEXTS_DOCUMENT_ID } from "../../lib/sanity/editable";
+import { seedDocument } from "../../lib/sanity/model";
 
 const client = getCliClient();
-
-for (const [locale, dictionary] of [["en", en], ["fr", fr]] as const) {
-  const id = textsDocumentId(locale);
-  const existing = await client.getDocument(id);
-  if (existing) {
-    console.log(`${id}: already exists — left untouched.`);
-    continue;
-  }
-  await client.create({ _id: id, _type: "texts", title: locale === "en" ? "Anglais (EN)" : "Français (FR)", ...pickEditable(dictionary) });
-  console.log(`${id}: created and published.`);
+const existing = await client.getDocument(TEXTS_DOCUMENT_ID);
+if (existing) {
+  console.log(`${TEXTS_DOCUMENT_ID}: already exists — left untouched.`);
+} else {
+  await client.create({ _id: TEXTS_DOCUMENT_ID, _type: "texts", title: "Textes du site", ...seedDocument() });
+  console.log(`${TEXTS_DOCUMENT_ID}: created and published.`);
 }

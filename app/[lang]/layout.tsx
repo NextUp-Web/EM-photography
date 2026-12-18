@@ -76,7 +76,7 @@ export default async function RootLayout({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
-  const textStyles = await getStyleSheet(lang);
+  const textStyles = await getStyleSheet();
 
   return (
     <html

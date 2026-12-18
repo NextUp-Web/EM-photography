@@ -117,7 +117,7 @@ export function buildStyleSheet(styles: unknown): string {
 }
 
 /** The editor's styles for a language, as a ready stylesheet ("" if none). */
-export async function getStyleSheet(locale: string): Promise<string> {
-  const doc = (await fetchTexts(locale)) as { styles?: unknown } | null;
+export async function getStyleSheet(): Promise<string> {
+  const doc = (await fetchTexts()) as { styles?: unknown } | null;
   return buildStyleSheet(doc?.styles);
 }

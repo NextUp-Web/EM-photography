@@ -188,7 +188,7 @@ export default async function HomePage({ params }: PageParams) {
           <p className={`label ${styles.inviteTags}`} {...tx("home.inviteTags")}>
             <Dotted items={t.inviteTags} dotClass={styles.inviteDot} />
           </p>
-          <Link href={localizePath("/contact", lang)} className={`btn btn-light ${styles.inviteCta}`}>
+          <Link href={localizePath("/contact", lang)} className={`btn btn-light ${styles.inviteCta}`} {...tx("common.enquire")}>
             {dict.common.enquire}
           </Link>
         </div>

@@ -1,55 +1,41 @@
 /* ------------------------------------------------------------------
-   The words an editor may change in Sanity — and nothing else.
+   Merging the editor's words into the site.
 
-   Only these sections of the dictionary (lib/i18n) are exposed. The
-   photographs, the layout, the code and the site's settings are never
-   in Sanity. Shared by the site (to merge) and the Studio (to build its
-   fields and seed its first documents).
+   Sanity holds one document with every text as a pair { en, fr }. The
+   site picks its language out of each pair and lays it over the words in
+   the code. A value is taken only when it has the same shape as the
+   default and is not empty — anything else falls back to the code, so a
+   half-filled field can never break a page.
    ------------------------------------------------------------------ */
 
-export const EDITABLE_SECTIONS = [
-  "home",
-  "portfolio",
-  "about",
-  "contact",
-  "form",
-] as const;
+/** The one Sanity document that holds every word and every text style. */
+export const TEXTS_DOCUMENT_ID = "site-texts";
 
-/** Keys inside an editable section that stay in the code (values that are
- *  identifiers or lookups, not sentences). */
-export const LOCKED_KEYS = new Set(["interests"]);
+/** The story slugs become field names: "i-and-e" → "i_and_e". */
+export const storyKey = (slug: string) => slug.replace(/-/g, "_");
 
-/** The Sanity document that holds a language's words. */
-export const textsDocumentId = (locale: string) => `texts-${locale}`;
+type Anything = unknown;
 
-type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
+const isPair = (value: Anything): value is Record<string, unknown> => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const keys = Object.keys(value).filter((k) => !k.startsWith("_"));
+  return keys.length > 0 && keys.every((k) => k === "en" || k === "fr");
+};
 
-/** The editable part of a dictionary, as plain data. */
-export function pickEditable(dictionary: object): Record<string, Json> {
-  const source = dictionary as Record<string, Json>;
-  const picked: Record<string, Json> = {};
-  for (const section of EDITABLE_SECTIONS) picked[section] = strip(source[section]);
-  return picked;
-}
-
-function strip(value: Json): Json {
-  if (Array.isArray(value)) return value.map(strip);
+/** The document seen in one language: every { en, fr } pair becomes its text. */
+export function localeView(value: Anything, locale: string): Anything {
+  if (Array.isArray(value)) return value.map((item) => localeView(item, locale));
+  if (isPair(value)) return value[locale];
   if (value && typeof value === "object") {
-    const out: Record<string, Json> = {};
+    const out: Record<string, unknown> = {};
     for (const [key, inner] of Object.entries(value)) {
-      if (!LOCKED_KEYS.has(key)) out[key] = strip(inner);
+      if (!key.startsWith("_")) out[key] = localeView(inner, locale);
     }
     return out;
   }
   return value;
 }
 
-/**
- * Lays the editor's words over the defaults. A value is taken only when it
- * has the same shape as the default (text for text, list for list) and is
- * not empty — anything else falls back to the words in the code, so a
- * half-filled field can never break a page.
- */
 export function mergeTexts<T>(defaults: T, override: unknown): T {
   if (typeof defaults === "string") {
     return (typeof override === "string" && override.trim() !== "" ? override : defaults) as T;
@@ -62,19 +48,31 @@ export function mergeTexts<T>(defaults: T, override: unknown): T {
       const texts = override.filter((item) => typeof item === "string" && item.trim() !== "");
       return (texts.length > 0 ? texts : defaults) as T;
     }
-    return override.map((item, index) =>
-      mergeTexts(defaults[index] ?? sample, item),
-    ) as T;
+    return override.map((item, index) => mergeTexts(defaults[index] ?? sample, item)) as T;
   }
 
   if (defaults && typeof defaults === "object") {
     const source = (override && typeof override === "object" ? override : {}) as Record<string, unknown>;
     const out: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(defaults as Record<string, unknown>)) {
-      out[key] = LOCKED_KEYS.has(key) ? value : mergeTexts(value, source[key]);
+      out[key] = mergeTexts(value, source[key]);
     }
     return out as T;
   }
 
   return defaults;
+}
+
+/** The photograph descriptions the editor changed, in one language: English text → its text. */
+export function altOverrides(list: unknown, locale: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!Array.isArray(list)) return out;
+  for (const item of list as Record<string, unknown>[]) {
+    const source = item?.source;
+    const text = item?.[locale];
+    if (typeof source !== "string" || typeof text !== "string" || text.trim() === "") continue;
+    if (locale === "en" && text === source) continue;
+    out[source] = text;
+  }
+  return out;
 }

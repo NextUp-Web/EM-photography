@@ -11,6 +11,7 @@ import {
 } from "@/lib/data";
 import { localizePath, type Dictionary, type Locale } from "@/lib/i18n";
 import styles from "./Footer.module.css";
+import { tx } from "@/lib/sanity/tx";
 
 /**
  * One centred column under a hairline: the EM monogram, the four links,
@@ -37,7 +38,7 @@ export default function Footer({ lang, common }: FooterProps) {
           <ul className={styles.nav}>
             {NAV.map((item) => (
               <li key={item.href}>
-                <Link href={localizePath(item.href, lang)} className={styles.navLink}>
+                <Link href={localizePath(item.href, lang)} className={styles.navLink} {...tx(`common.nav.${item.key}`)}>
                   {common.nav[item.key]}
                 </Link>
               </li>
@@ -68,11 +69,11 @@ export default function Footer({ lang, common }: FooterProps) {
 
         {/* The two places and their dot, centred together under the links. */}
         <p className={styles.place}>
-          <span>{common.placeStart}</span>
+          <span {...tx("common.placeStart")}>{common.placeStart}</span>
           <span className={styles.dot} aria-hidden="true">
             &bull;
           </span>
-          <span>{common.placeEnd}</span>
+          <span {...tx("common.placeEnd")}>{common.placeEnd}</span>
         </p>
 
         {/* The copyright in the links' own face and size. Cormorant draws its
@@ -87,7 +88,7 @@ export default function Footer({ lang, common }: FooterProps) {
         </p>
 
         {/* The studio that built the site — a quiet line, last of all. */}
-        <p className={styles.credit}>
+        <p className={styles.credit} {...tx("common.credit")}>
           {common.credit}{" "}
           <a href="https://nextupweb.ch" rel="noopener" target="_blank">
             NextUp Web

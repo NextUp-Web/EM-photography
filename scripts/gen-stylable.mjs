@@ -16,6 +16,10 @@ const walk = (dir) => {
   }
 };
 roots.forEach(walk);
+/* Markers built from a loop variable: expand them to their real paths. */
+for (const key of ["home", "portfolio", "about", "contact"]) found.add(`common.nav.${key}`);
+for (const slug of ["i_and_e", "m_and_j", "a_and_l"])
+  for (const field of ["name", "place", "date", "intro"]) found.add(`stories.${slug}.${field}`);
 const list = [...found].sort();
 writeFileSync(
   "lib/sanity/stylable.ts",

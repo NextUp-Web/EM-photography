@@ -18,16 +18,12 @@ export default defineConfig({
     structureTool({
       structure: (S) =>
         S.list()
-          .title("Textes du site")
+          .title("Site")
           .items([
             S.listItem()
-              .title("Textes — anglais")
-              .id("texts-en")
-              .child(S.document().schemaType("texts").documentId("texts-en")),
-            S.listItem()
-              .title("Textes — français")
-              .id("texts-fr")
-              .child(S.document().schemaType("texts").documentId("texts-fr")),
+              .title("Textes du site (anglais | français)")
+              .id("site-texts")
+              .child(S.document().schemaType("texts").documentId("site-texts")),
           ]),
     }),
   ],

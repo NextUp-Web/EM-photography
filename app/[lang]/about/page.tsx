@@ -123,7 +123,7 @@ export default async function AboutPage({ params }: PageParams) {
           <span className={styles.phrase}><Rich text={t.inviteTitle[1]} /></span>
         </h2>
         <p className={`${styles.body} ${styles.inviteNote}`} {...tx("about.inviteNote")}><Rich text={t.inviteNote} /></p>
-        <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.cta}`}>
+        <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.cta}`} {...tx("common.enquire")}>
           {dict.common.enquire}
         </Link>
       </section>

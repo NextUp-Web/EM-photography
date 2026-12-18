@@ -160,7 +160,7 @@ export const en = {
   },
 
   /** the collections' places, dates and openings, by slug */
-  collections: {} as Record<string, { place?: string; date?: string; intro?: string }>,
+  collections: {} as Record<string, { name?: string; place?: string; date?: string; intro?: string }>,
 
   /** photograph descriptions, keyed by their English text */
   alts: {} as Record<string, string>,

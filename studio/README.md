@@ -35,21 +35,17 @@ puis **Publish**. Le site se met à jour en une minute environ.
 
 - Projet Sanity : **EM Photography** — ID `m9rfspm2`, dataset `production`.
 - Éditeur en ligne : https://em-photography.sanity.studio
-- Deux documents : `texts-en` (anglais) et `texts-fr` (français), déjà remplis avec les textes du site.
+- **Un seul document**, `site-texts` : chaque texte du site y est écrit en **anglais (à gauche) et
+  français (à droite)**, côte à côte. Le reste du site (photos, mise en page) est identique dans les deux langues.
 - Variables Vercel : `SANITY_PROJECT_ID` et `SANITY_DATASET` (production et preview).
 
 ## Ce que la personne peut faire
 
-Dans chaque document, deux zones :
+1. **Corriger un texte** : ouvrir « Textes du site », dérouler une rubrique (Menu et boutons, Accueil,
+   Portfolio, À propos, Contact, Formulaire, Reportages, Descriptions des photos, Google), modifier.
+2. **Enregistrer** : Sanity enregistre tout seul (brouillon). Pour mettre en ligne : bouton **Publish** en bas à droite.
+3. **Mettre en forme** : zone « Mise en forme des textes » — police, taille, gras, italique, souligné, majuscules,
+   couleur, alignement, déplacement, largeur, espacement. La mise en forme vaut pour les deux langues.
+   Dans un texte, `**mot**` = gras, `*mot*` = italique, `__mot__` = souligné.
 
-1. **Les textes**, rangés par page (Accueil, Portfolio, À propos, Contact, Formulaire).
-   Dans un texte, entourer un mot de `**…**` (gras), `*…*` (italique) ou `__…__` (souligné).
-2. **Mise en forme des textes** : ajouter une ligne, choisir le texte concerné, puis régler
-   police, taille, graisse, italique, souligné, majuscules, couleur, alignement
-   (gauche / centré / droite / justifié), espace au-dessus et en dessous,
-   déplacement vers le haut, le bas, la gauche ou la droite, largeur maximale,
-   espacement des lettres et interligne.
-   Une case laissée vide garde la mise en forme d'origine.
-
-Après **Publish**, le site se met à jour en environ une minute.
-Le rôle Sanity **Editor** suffit : ni photos, ni code, ni membres.
+Après **Publish**, le site se met à jour en environ une minute. Le rôle Sanity **Editor** suffit.

@@ -1,104 +1,119 @@
 import { defineField, defineType } from "sanity";
-import { en } from "../../lib/i18n/en";
-import { EDITABLE_SECTIONS, LOCKED_KEYS } from "../../lib/sanity/editable";
+import { ALT_SOURCES, SECTIONS, STORIES, STORY_FIELDS, humanize, type Node } from "../../lib/sanity/model";
+import { storyKey } from "../../lib/sanity/editable";
 import { stylesField } from "./styles";
 
 /* ------------------------------------------------------------------
-   The fields are built from the site's own dictionary, so the Studio
-   always offers exactly the sentences that exist on the site — each
-   section, each title, each paragraph — and nothing else.
+   One document holds every word of the site. Each text is a pair —
+   English on the left, French on the right — so both languages are
+   written and checked side by side. The fields are built from the
+   site's own dictionary, so the Studio offers exactly the sentences
+   that exist on the site, and nothing else.
    ------------------------------------------------------------------ */
 
-type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
-
-const label = (key: string) =>
-  key
-    .replace(/([A-Z])/g, " $1")
-    .replace(/^./, (c) => c.toUpperCase());
-
-const isLong = (text: string) => text.length > 70;
-
-function fieldFor(name: string, sample: Json, path: string): ReturnType<typeof defineField> | null {
-  if (LOCKED_KEYS.has(name)) return null;
-  const title = label(name);
-
-  if (typeof sample === "string") {
-    return defineField(
-      isLong(sample)
-        ? { name, title, type: "text", rows: 4 }
-        : { name, title, type: "string" },
-    );
-  }
-
-  if (Array.isArray(sample)) {
-    const first = sample[0];
-    if (typeof first === "string") {
-      return defineField({
-        name,
-        title,
-        description: "Une entrée par ligne ou par paragraphe, dans l'ordre d'affichage.",
-        type: "array",
-        of: [{ type: sample.some((item) => isLong(item as string)) ? "text" : "string" }],
-      });
-    }
-    if (first && typeof first === "object") {
-      return defineField({
-        name,
-        title,
-        type: "array",
-        of: [{ type: "object", title: label(name).replace(/s$/, ""), fields: fieldsFor(first as Record<string, Json>, path + name) }],
-      });
-    }
-    return null;
-  }
-
-  if (sample && typeof sample === "object") {
-    return defineField({
-      name,
-      title,
-      type: "object",
-      options: { collapsible: true, collapsed: true },
-      fields: fieldsFor(sample as Record<string, Json>, path + name),
-    });
-  }
-
-  return null;
-}
-
-function fieldsFor(sample: Record<string, Json>, path: string) {
-  return Object.entries(sample)
-    .map(([key, value]) => fieldFor(key, value, `${path}.`))
-    .filter((field): field is NonNullable<typeof field> => field !== null);
-}
-
-const SECTION_TITLES: Record<string, string> = {
-  home: "Accueil",
-  portfolio: "Portfolio",
-  about: "À propos",
-  contact: "Contact",
-  form: "Formulaire de contact",
+const pair = (name: string, title: string, of: "string" | "text" | "lines" | "paras") => {
+  const side = (code: string, label: string) =>
+    of === "string"
+      ? { name: code, title: label, type: "string" }
+      : of === "text"
+        ? { name: code, title: label, type: "text", rows: 4 }
+        : { name: code, title: label, type: "array", of: [{ type: of === "lines" ? "string" : "text" }] };
+  return defineType({
+    name,
+    title,
+    type: "object",
+    options: { columns: 2 },
+    fields: [side("en", "Anglais (EN)"), side("fr", "Français (FR)")] as never,
+  });
 };
 
-export const textsType =
-  defineType({
-    name: "texts",
-    title: "Textes du site",
-    type: "document",
-    fields: [
-      defineField({ name: "title", title: "Langue", type: "string", readOnly: true }),
-      stylesField, ...EDITABLE_SECTIONS.map((section) =>
-      defineField({
-        name: section,
-        title: SECTION_TITLES[section],
+const pairTypes = [
+  pair("pairString", "Texte court (EN | FR)", "string"),
+  pair("pairText", "Texte long (EN | FR)", "text"),
+  pair("pairLines", "Lignes (EN | FR)", "lines"),
+  pair("pairParas", "Paragraphes (EN | FR)", "paras"),
+];
+
+const PAIR_OF = { string: "pairString", text: "pairText", lines: "pairLines", paras: "pairParas" } as const;
+
+const SECTION_TITLES: Record<string, string> = {
+  meta: "Référencement (titres et descriptions Google)",
+  common: "Menu, boutons et pied de page",
+  home: "Page Accueil",
+  gallery: "Galerie photos (boutons)",
+  portfolio: "Page Portfolio",
+  story: "Pages des reportages (boutons)",
+  about: "Page À propos",
+  contact: "Page Contact",
+  form: "Formulaire de contact",
+  datePicker: "Calendrier du formulaire",
+};
+
+const toField = (node: Node, top: boolean): ReturnType<typeof defineField> =>
+  node.kind === "group"
+    ? defineField({
+        name: node.name,
+        title: top ? (SECTION_TITLES[node.name] ?? humanize(node.name)) : humanize(node.name),
         type: "object",
         options: { collapsible: true, collapsed: true },
-        fields: fieldsFor(
-          (en as unknown as Record<string, Record<string, Json>>)[section],
-          section,
-        ),
-      }),
-    ),
-    ],
-  });
+        fields: node.children.map((child) => toField(child, false)),
+      })
+    : defineField({ name: node.name, title: humanize(node.name), type: PAIR_OF[node.kind] });
 
-export const schemaTypes = [textsType];
+const storiesField = defineField({
+  name: "stories",
+  title: "Reportages (nom, lieu, date, introduction)",
+  type: "object",
+  options: { collapsible: true, collapsed: true },
+  fields: STORIES.map((story) =>
+    defineField({
+      name: storyKey(story.slug),
+      title: `Reportage ${story.en.name}`,
+      type: "object",
+      options: { collapsible: true, collapsed: true },
+      fields: STORY_FIELDS.map((field) =>
+        defineField({
+          name: field,
+          title: humanize(field),
+          type: field === "intro" ? "pairText" : "pairString",
+        }),
+      ),
+    }),
+  ),
+});
+
+const altItem = defineType({
+  name: "altItem",
+  title: "Description de photo",
+  type: "object",
+  options: { columns: 2 },
+  fields: [
+    defineField({ name: "source", title: "Photo (texte d'origine, ne pas modifier)", type: "string", readOnly: true }),
+    defineField({ name: "en", title: "Anglais (EN)", type: "text", rows: 2 }),
+    defineField({ name: "fr", title: "Français (FR)", type: "text", rows: 2 }),
+  ],
+});
+
+const altField = defineField({
+  name: "altTexts",
+  title: "Descriptions des photos (lues par Google et les lecteurs d'écran)",
+  description: "Le texte alternatif de chaque photo : anglais à gauche, français à droite.",
+  type: "array",
+  of: [{ type: "altItem" }],
+});
+
+export const textsType = defineType({
+  name: "texts",
+  title: "Textes du site",
+  type: "document",
+  fields: [
+    defineField({ name: "title", title: "Document", type: "string", readOnly: true }),
+    stylesField,
+    ...SECTIONS.map((node) => toField(node, true)),
+    storiesField,
+    altField,
+  ],
+});
+
+/** Every type, shared ones first — exactly what is deployed. */
+export const schemaTypes = [...pairTypes, altItem, textsType];

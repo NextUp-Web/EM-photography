@@ -10,6 +10,7 @@ import LanguageSwitch from "./LanguageSwitch";
 import { NAV } from "@/lib/data";
 import { localizePath, stripLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import styles from "./Header.module.css";
+import { tx } from "@/lib/sanity/tx";
 
 /**
  * The supplied name lockup — EM PHOTOGRAPHY over WEDDING & PORTRAIT
@@ -67,6 +68,7 @@ export default function Header({ lang, common }: HeaderProps) {
                       href={localizePath(item.href, lang)}
                       className={styles.navLink}
                       aria-current={active ? "page" : undefined}
+                      {...tx(`common.nav.${item.key}`)}
                     >
                       {common.nav[item.key]}
                     </Link>
