@@ -17,7 +17,7 @@ type PageParams = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: PageParams) {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { meta } = getDictionary(lang);
+  const { meta } = await getDictionary(lang);
   return {
     title: meta.aboutTitle,
     description: meta.aboutDescription,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageParams) {
  */
 export default async function AboutPage({ params }: PageParams) {
   const lang = (await params).lang as Locale;
-  const dict = getDictionary(lang);
+  const dict = await getDictionary(lang);
   const t = dict.about;
 
   return (

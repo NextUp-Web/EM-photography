@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageParams) {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   return {
-    title: getDictionary(lang).meta.siteTitle,
+    title: (await getDictionary(lang)).meta.siteTitle,
     alternates: alternatesFor("/", lang),
   };
 }
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageParams) {
  */
 export default async function HomePage({ params }: PageParams) {
   const lang = (await params).lang as Locale;
-  const dict = getDictionary(lang);
+  const dict = await getDictionary(lang);
   const t = dict.home;
   const photo = <P extends Parameters<typeof localizePhoto>[0]>(p: P) => localizePhoto(p, dict);
 

@@ -17,7 +17,7 @@ type PageParams = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: PageParams) {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { meta } = getDictionary(lang);
+  const { meta } = await getDictionary(lang);
   return {
     title: meta.portfolioTitle,
     description: meta.portfolioDescription,
@@ -38,7 +38,7 @@ const desktopColumns = [0, 1, 2].map((column) =>
 
 export default async function PortfolioPage({ params }: PageParams) {
   const lang = (await params).lang as Locale;
-  const dict = getDictionary(lang);
+  const dict = await getDictionary(lang);
   const t = dict.portfolio;
 
   return (
