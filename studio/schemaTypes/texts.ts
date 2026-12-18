@@ -1,6 +1,7 @@
 import { defineField, defineType } from "sanity";
 import { en } from "../../lib/i18n/en";
 import { EDITABLE_SECTIONS, LOCKED_KEYS } from "../../lib/sanity/editable";
+import { stylesField } from "./styles";
 
 /* ------------------------------------------------------------------
    The fields are built from the site's own dictionary, so the Studio
@@ -78,12 +79,14 @@ const SECTION_TITLES: Record<string, string> = {
   form: "Formulaire de contact",
 };
 
-export const makeTextsType = (locale: "en" | "fr") =>
+export const textsType =
   defineType({
-    name: `texts_${locale}`,
-    title: locale === "en" ? "Textes du site — anglais" : "Textes du site — français",
+    name: "texts",
+    title: "Textes du site",
     type: "document",
-    fields: EDITABLE_SECTIONS.map((section) =>
+    fields: [
+      defineField({ name: "title", title: "Langue", type: "string", readOnly: true }),
+      stylesField, ...EDITABLE_SECTIONS.map((section) =>
       defineField({
         name: section,
         title: SECTION_TITLES[section],
@@ -95,6 +98,7 @@ export const makeTextsType = (locale: "en" | "fr") =>
         ),
       }),
     ),
+    ],
   });
 
-export const schemaTypes = [makeTextsType("en"), makeTextsType("fr")];
+export const schemaTypes = [textsType];

@@ -28,3 +28,28 @@ le site garde automatiquement les textes du code.
 
 Ouvrir l'adresse du Studio, choisir « Textes — anglais » ou « Textes — français », corriger,
 puis **Publish**. Le site se met à jour en une minute environ.
+
+---
+
+## État actuel (déployé)
+
+- Projet Sanity : **EM Photography** — ID `m9rfspm2`, dataset `production`.
+- Éditeur en ligne : https://em-photography.sanity.studio
+- Deux documents : `texts-en` (anglais) et `texts-fr` (français), déjà remplis avec les textes du site.
+- Variables Vercel : `SANITY_PROJECT_ID` et `SANITY_DATASET` (production et preview).
+
+## Ce que la personne peut faire
+
+Dans chaque document, deux zones :
+
+1. **Les textes**, rangés par page (Accueil, Portfolio, À propos, Contact, Formulaire).
+   Dans un texte, entourer un mot de `**…**` (gras), `*…*` (italique) ou `__…__` (souligné).
+2. **Mise en forme des textes** : ajouter une ligne, choisir le texte concerné, puis régler
+   police, taille, graisse, italique, souligné, majuscules, couleur, alignement
+   (gauche / centré / droite / justifié), espace au-dessus et en dessous,
+   déplacement vers le haut, le bas, la gauche ou la droite, largeur maximale,
+   espacement des lettres et interligne.
+   Une case laissée vide garde la mise en forme d'origine.
+
+Après **Publish**, le site se met à jour en environ une minute.
+Le rôle Sanity **Editor** suffit : ni photos, ni code, ni membres.

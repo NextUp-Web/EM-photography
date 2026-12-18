@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/data";
 import { LOCALES, alternatesFor, getDictionary, isLocale } from "@/lib/i18n";
+import { getStyleSheet } from "@/lib/sanity/styles";
 import "../globals.css";
 
 /* One family for the whole site — Cormorant Garamond, the face of the
@@ -75,6 +76,7 @@ export default async function RootLayout({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const textStyles = await getStyleSheet(lang);
 
   return (
     <html
@@ -82,6 +84,7 @@ export default async function RootLayout({
       className={`${cormorant.variable} ${bodoni.variable} ${montserrat.variable}`}
     >
       <body>
+        {textStyles ? <style dangerouslySetInnerHTML={{ __html: textStyles }} /> : null}
         <a className="skip-link" href="#main">
           {dict.common.skipToContent}
         </a>

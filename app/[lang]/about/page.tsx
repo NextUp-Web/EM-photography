@@ -10,6 +10,8 @@ import {
   localizePhoto,
   type Locale,
 } from "@/lib/i18n";
+import Rich from "@/components/ui/Rich";
+import { tx } from "@/lib/sanity/tx";
 import styles from "./page.module.css";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -40,16 +42,16 @@ export default async function AboutPage({ params }: PageParams) {
       {/* ---------- A quiet attention — text 5, frames 7 ---------- */}
       <section className={styles.opening} aria-labelledby="about-title">
         <div className={styles.text}>
-          <p className={`label ${styles.eyebrow}`}>{t.label}</p>
-          <h1 className={styles.display} id="about-title">
+          <p className={`label ${styles.eyebrow}`} {...tx("about.label")}><Rich text={t.label} /></p>
+          <h1 className={styles.display} id="about-title" {...tx("about.title")}>
             <Lines lines={t.title} />
           </h1>
           <span className={styles.rule} aria-hidden="true" />
-          <p className={styles.lead}>
-            {t.lead[0]}
-            <br className={styles.wide} /> {t.lead[1]}
+          <p className={styles.lead} {...tx("about.lead")}>
+            <Rich text={t.lead[0]} />
+            <br className={styles.wide} /> <Rich text={t.lead[1]} />
           </p>
-          <p className={styles.body}>{t.body}</p>
+          <p className={styles.body} {...tx("about.body")}><Rich text={t.body} /></p>
         </div>
 
         {/* One tall frame, and a smaller one laid over its lower right corner,
@@ -84,13 +86,13 @@ export default async function AboutPage({ params }: PageParams) {
         />
 
         <div className={styles.text}>
-          <h2 className={styles.title} id="about-trace">
+          <h2 className={styles.title} id="about-trace" {...tx("about.traceTitle")}>
             <Lines lines={t.traceTitle} />
           </h2>
           <span className={styles.rule} aria-hidden="true" />
           {t.traceBody.map((paragraph) => (
-            <p key={paragraph} className={styles.body}>
-              {paragraph}
+            <p key={paragraph} className={styles.body} {...tx("about.traceBody")}>
+              <Rich text={paragraph} />
             </p>
           ))}
         </div>
@@ -98,10 +100,10 @@ export default async function AboutPage({ params }: PageParams) {
 
       {/* ---------- Ivory statement ---------- */}
       <section className="panel">
-        <p className={styles.panelQuote}>{t.panelText}</p>
-        <p className={styles.panelMeta}>
-          <span className={styles.metaLine}>{t.panelMeta[0]}</span>{" "}
-          <span className={styles.metaLine}>{t.panelMeta[1]}</span>
+        <p className={styles.panelQuote} {...tx("about.panelText")}><Rich text={t.panelText} /></p>
+        <p className={styles.panelMeta} {...tx("about.panelMeta")}>
+          <span className={styles.metaLine}><Rich text={t.panelMeta[0]} /></span>{" "}
+          <span className={styles.metaLine}><Rich text={t.panelMeta[1]} /></span>
         </p>
       </section>
 
@@ -116,11 +118,11 @@ export default async function AboutPage({ params }: PageParams) {
 
       {/* ---------- The invitation ---------- */}
       <section className="panel" aria-labelledby="about-invite">
-        <h2 className={`${styles.title} ${styles.inviteTitle}`} id="about-invite">
-          <span className={styles.phrase}>{t.inviteTitle[0]}</span>{" "}
-          <span className={styles.phrase}>{t.inviteTitle[1]}</span>
+        <h2 className={`${styles.title} ${styles.inviteTitle}`} id="about-invite" {...tx("about.inviteTitle")}>
+          <span className={styles.phrase}><Rich text={t.inviteTitle[0]} /></span>{" "}
+          <span className={styles.phrase}><Rich text={t.inviteTitle[1]} /></span>
         </h2>
-        <p className={`${styles.body} ${styles.inviteNote}`}>{t.inviteNote}</p>
+        <p className={`${styles.body} ${styles.inviteNote}`} {...tx("about.inviteNote")}><Rich text={t.inviteNote} /></p>
         <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.cta}`}>
           {dict.common.enquire}
         </Link>

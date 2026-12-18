@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CONTACT_EMAIL, INTERESTS } from "@/lib/data";
 import type { Dictionary } from "@/lib/i18n";
 import DatePicker from "./DatePicker";
+import { tx } from "@/lib/sanity/tx";
 import styles from "./ContactForm.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -54,7 +55,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <div className={`${styles.field} ${styles.fieldFull}`}>
-        <label className={`label ${styles.label}`} htmlFor="fullName">
+        <label className={`label ${styles.label}`} htmlFor="fullName" {...tx("form.fullName")}>
           {labels.fullName}
         </label>
         <input
@@ -68,7 +69,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
       </div>
 
       <div className={styles.field}>
-        <label className={`label ${styles.label}`} htmlFor="email">
+        <label className={`label ${styles.label}`} htmlFor="email" {...tx("form.email")}>
           {labels.email}
         </label>
         <input
@@ -82,7 +83,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
       </div>
 
       <div className={styles.field}>
-        <label className={`label ${styles.label}`} htmlFor="phone">
+        <label className={`label ${styles.label}`} htmlFor="phone" {...tx("form.phone")}>
           {labels.phone}
         </label>
         <input
@@ -97,7 +98,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
       </div>
 
       <div className={`${styles.field} ${styles.fieldFull}`}>
-        <label className={`label ${styles.label}`} htmlFor="date">
+        <label className={`label ${styles.label}`} htmlFor="date" {...tx("form.date")}>
           {labels.date}
         </label>
         <DatePicker
@@ -120,7 +121,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
       </div>
 
       <div className={`${styles.field} ${styles.fieldFull}`}>
-        <label className={`label ${styles.label}`} htmlFor="location">
+        <label className={`label ${styles.label}`} htmlFor="location" {...tx("form.location")}>
           {labels.location}
         </label>
         <input
@@ -133,7 +134,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
       </div>
 
       <div className={`${styles.field} ${styles.fieldFull}`}>
-        <label className={`label ${styles.label}`} htmlFor="interest">
+        <label className={`label ${styles.label}`} htmlFor="interest" {...tx("form.interest")}>
           {labels.interest}
         </label>
         <div className={styles.selectWrap}>
@@ -166,7 +167,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
       </div>
 
       <div className={`${styles.field} ${styles.fieldFull}`}>
-        <label className={`label ${styles.label}`} htmlFor="message">
+        <label className={`label ${styles.label}`} htmlFor="message" {...tx("form.message")}>
           {labels.message}
         </label>
         <textarea
@@ -177,7 +178,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
           required
           aria-describedby="message-note"
         />
-        <p className={`label ${styles.note}`} id="message-note">
+        <p className={`label ${styles.note}`} id="message-note" {...tx("form.responseTime")}>
           {labels.responseTime}
         </p>
       </div>
@@ -187,6 +188,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
           type="submit"
           className={`btn ${styles.submit}`}
           disabled={status === "sending"}
+          {...tx("form.send")}
         >
           {status === "sending" ? labels.sending : labels.send}
         </button>

@@ -16,6 +16,6 @@ for (const [locale, dictionary] of [["en", en], ["fr", fr]] as const) {
     console.log(`${id}: already exists — left untouched.`);
     continue;
   }
-  await client.create({ _id: id, _type: `texts_${locale}`, ...pickEditable(dictionary) });
+  await client.create({ _id: id, _type: "texts", title: locale === "en" ? "Anglais (EN)" : "Français (FR)", ...pickEditable(dictionary) });
   console.log(`${id}: created and published.`);
 }

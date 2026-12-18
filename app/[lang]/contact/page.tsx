@@ -3,6 +3,8 @@ import Figure from "@/components/ui/Figure";
 import Lines from "@/components/ui/Lines";
 import { PHOTOS } from "@/lib/data";
 import { alternatesFor, getDictionary, isLocale, localizePhoto, type Locale } from "@/lib/i18n";
+import Rich from "@/components/ui/Rich";
+import { tx } from "@/lib/sanity/tx";
 import styles from "./page.module.css";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -36,11 +38,11 @@ export default async function ContactPage({ params }: PageParams) {
         className={`${styles.column} ${styles.centred}`}
         aria-labelledby="contact-title"
       >
-        <p className="label">{t.label}</p>
-        <h1 className={styles.display} id="contact-title">
+        <p className="label" {...tx("contact.label")}><Rich text={t.label} /></p>
+        <h1 className={styles.display} id="contact-title" {...tx("contact.title")}>
           <Lines lines={t.title} />
         </h1>
-        <p className={styles.lead}>{t.lead}</p>
+        <p className={styles.lead} {...tx("contact.lead")}><Rich text={t.lead} /></p>
       </section>
 
       <section aria-label={t.photoLabel}>
@@ -55,11 +57,11 @@ export default async function ContactPage({ params }: PageParams) {
 
       {/* ---------- Inquiry — the words, then the form ---------- */}
       <section className={styles.column} aria-labelledby="enquiry">
-        <p className="label">{t.formLabel}</p>
-        <h2 className={`${styles.title} ${styles.caps}`} id="enquiry">
-          {t.formTitle}
+        <p className="label" {...tx("contact.formLabel")}><Rich text={t.formLabel} /></p>
+        <h2 className={`${styles.title} ${styles.caps}`} id="enquiry" {...tx("contact.formTitle")}>
+          <Rich text={t.formTitle} />
         </h2>
-        <p className={styles.body}>{t.formBody}</p>
+        <p className={styles.body} {...tx("contact.formBody")}><Rich text={t.formBody} /></p>
 
         <div className={styles.form}>
           <ContactForm labels={dict.form} calendar={dict.datePicker} />

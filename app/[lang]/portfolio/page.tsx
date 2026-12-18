@@ -10,6 +10,8 @@ import {
   localizePhoto,
   type Locale,
 } from "@/lib/i18n";
+import Rich from "@/components/ui/Rich";
+import { tx } from "@/lib/sanity/tx";
 import styles from "./page.module.css";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -45,14 +47,14 @@ export default async function PortfolioPage({ params }: PageParams) {
     <div className="page">
       {/* ---------- Opening — the title, centred ---------- */}
       <section className={styles.intro} aria-labelledby="portfolio-title">
-        <p className="label">{t.label}</p>
-        <h1 className={styles.title} id="portfolio-title">
-          {t.title}
+        <p className="label" {...tx("portfolio.label")}><Rich text={t.label} /></p>
+        <h1 className={styles.title} id="portfolio-title" {...tx("portfolio.title")}>
+          <Rich text={t.title} />
         </h1>
         <span className={styles.rule} aria-hidden="true" />
-        <p className={`label ${styles.tagline}`}>
-          {t.tagline[0]}
-          <br className={styles.wide} /> {t.tagline[1]}
+        <p className={`label ${styles.tagline}`} {...tx("portfolio.tagline")}>
+          <Rich text={t.tagline[0]} />
+          <br className={styles.wide} /> <Rich text={t.tagline[1]} />
         </p>
       </section>
 
@@ -92,8 +94,8 @@ export default async function PortfolioPage({ params }: PageParams) {
           className={styles.closingFigure}
         />
         <div className={styles.closingText}>
-          <p className={`label ${styles.closingLabel}`}>{t.closingLabel}</p>
-          <h2 className={styles.closingTitle} id="portfolio-invite">
+          <p className={`label ${styles.closingLabel}`} {...tx("portfolio.closingLabel")}><Rich text={t.closingLabel} /></p>
+          <h2 className={styles.closingTitle} id="portfolio-invite" {...tx("portfolio.closingTitle")}>
             <Lines lines={t.closingTitle} />
           </h2>
           <Link

@@ -11,6 +11,8 @@ import {
   localizePhoto,
   type Locale,
 } from "@/lib/i18n";
+import Rich from "@/components/ui/Rich";
+import { tx } from "@/lib/sanity/tx";
 import styles from "./page.module.css";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -61,8 +63,8 @@ export default async function HomePage({ params }: PageParams) {
 
       {/* ---------- Philosophy ---------- */}
       <section className={styles.intro} aria-labelledby="philosophy">
-        <p className="label">{t.philosophyLabel}</p>
-        <h1 className={`${styles.title} ${styles.caps}`} id="philosophy">
+        <p className="label" {...tx("home.philosophyLabel")}><Rich text={t.philosophyLabel} /></p>
+        <h1 className={`${styles.title} ${styles.caps}`} id="philosophy" {...tx("home.philosophyTitle")}>
           <Lines lines={t.philosophyTitle} />
         </h1>
         <span className={styles.rule} aria-hidden="true" />
@@ -87,19 +89,19 @@ export default async function HomePage({ params }: PageParams) {
         </div>
 
         <div className={styles.text}>
-          <p className="label" id="approach">
-            {t.approachLabel}
+          <p className="label" id="approach" {...tx("home.approachLabel")}>
+            <Rich text={t.approachLabel} />
           </p>
-          <h2 className={styles.title}>
+          <h2 className={styles.title} {...tx("home.approachTitle")}>
             <Lines lines={t.approachTitle} />
           </h2>
           <span className={styles.rule} aria-hidden="true" />
-          <p className={styles.lead}>
+          <p className={styles.lead} {...tx("home.approachLead")}>
             <Lines lines={t.approachLead} />
           </p>
-          <p className={styles.body}>{t.approachBody}</p>
-          <Link href={localizePath("/portfolio", lang)} className={`btn btn-dark ${styles.cta}`}>
-            {t.viewPortfolio}
+          <p className={styles.body} {...tx("home.approachBody")}><Rich text={t.approachBody} /></p>
+          <Link href={localizePath("/portfolio", lang)} className={`btn btn-dark ${styles.cta}`} {...tx("home.viewPortfolio")}>
+            <Rich text={t.viewPortfolio} />
           </Link>
         </div>
       </section>
@@ -108,22 +110,22 @@ export default async function HomePage({ params }: PageParams) {
       <section className="panel">
         {/* Set in the second panel's face and size exactly: two lines on the
             desktop, one flowing measure on the phone. */}
-        <p className={`${styles.quoteText} ${styles.quoteTextOne}`}>
-          <span className={styles.bandLine}>{t.panelOneLines[0]}</span>{" "}
-          <span className={styles.bandLine}>{t.panelOneLines[1]}</span>
+        <p className={`${styles.quoteText} ${styles.quoteTextOne}`} {...tx("home.panelOneLines")}>
+          <span className={styles.bandLine}><Rich text={t.panelOneLines[0]} /></span>{" "}
+          <span className={styles.bandLine}><Rich text={t.panelOneLines[1]} /></span>
         </p>
-        <p className={`${styles.quoteMeta} ${styles.quoteMetaOne} ${styles.quoteMetaFirst}`}>
-          {t.panelOneMeta}
+        <p className={`${styles.quoteMeta} ${styles.quoteMetaOne} ${styles.quoteMetaFirst}`} {...tx("home.panelOneMeta")}>
+          <Rich text={t.panelOneMeta} />
         </p>
       </section>
 
       {/* ---------- Selected stories ---------- */}
       <section className={styles.stories} aria-labelledby="stories">
         <div className={styles.storiesHead}>
-          <p className="label" id="stories">
-            {t.storiesLabel}
+          <p className="label" id="stories" {...tx("home.storiesLabel")}>
+            <Rich text={t.storiesLabel} />
           </p>
-          <p className={styles.body}>{t.storiesBody}</p>
+          <p className={styles.body} {...tx("home.storiesBody")}><Rich text={t.storiesBody} /></p>
         </div>
 
         <SelectedStories
@@ -141,16 +143,16 @@ export default async function HomePage({ params }: PageParams) {
         />
 
         <div className={styles.text}>
-          <p className="label" id="about-preview">
-            {t.aboutLabel}
+          <p className="label" id="about-preview" {...tx("home.aboutLabel")}>
+            <Rich text={t.aboutLabel} />
           </p>
-          <h2 className={styles.title}>
+          <h2 className={styles.title} {...tx("home.aboutTitle")}>
             <Lines lines={t.aboutTitle} />
           </h2>
           <span className={styles.rule} aria-hidden="true" />
-          <p className={styles.body}>{t.aboutBody}</p>
-          <Link href={localizePath("/about", lang)} className={`btn btn-dark ${styles.cta}`}>
-            {t.moreAboutMe}
+          <p className={styles.body} {...tx("home.aboutBody")}><Rich text={t.aboutBody} /></p>
+          <Link href={localizePath("/about", lang)} className={`btn btn-dark ${styles.cta}`} {...tx("home.moreAboutMe")}>
+            <Rich text={t.moreAboutMe} />
           </Link>
         </div>
       </section>
@@ -158,12 +160,12 @@ export default async function HomePage({ params }: PageParams) {
       {/* ---------- Ivory statement ---------- */}
       <section className="panel">
         {/* Set exactly as the first ivory panel above. */}
-        <p className={`${styles.quoteText} ${styles.quoteTextOne}`}>
-          {t.panelTwoText}
+        <p className={`${styles.quoteText} ${styles.quoteTextOne}`} {...tx("home.panelTwoText")}>
+          <Rich text={t.panelTwoText} />
         </p>
-        <p className={`${styles.quoteMeta} ${styles.quoteMetaOne} ${styles.quoteMetaTwo}`}>
-          <span className={styles.metaLine}>{t.panelTwoMeta[0]}</span>{" "}
-          <span className={styles.metaLine}>{t.panelTwoMeta[1]}</span>
+        <p className={`${styles.quoteMeta} ${styles.quoteMetaOne} ${styles.quoteMetaTwo}`} {...tx("home.panelTwoMeta")}>
+          <span className={styles.metaLine}><Rich text={t.panelTwoMeta[0]} /></span>{" "}
+          <span className={styles.metaLine}><Rich text={t.panelTwoMeta[1]} /></span>
         </p>
       </section>
 
@@ -178,19 +180,19 @@ export default async function HomePage({ params }: PageParams) {
           className={styles.inviteFigure}
         />
         <div className={styles.inviteText}>
-          <h2 className={`${styles.title} ${styles.caps}`} id="invite">
+          <h2 className={`${styles.title} ${styles.caps}`} id="invite" {...tx("home.inviteTitle")}>
             <Lines lines={t.inviteTitle} />
             <br />
-            <em className={styles.inviteEm}>{t.inviteTitleEm}</em>
+            <em className={styles.inviteEm} {...tx("home.inviteTitleEm")}><Rich text={t.inviteTitleEm} /></em>
           </h2>
-          <p className={`label ${styles.inviteTags}`}>
+          <p className={`label ${styles.inviteTags}`} {...tx("home.inviteTags")}>
             <Dotted items={t.inviteTags} dotClass={styles.inviteDot} />
           </p>
           <Link href={localizePath("/contact", lang)} className={`btn btn-light ${styles.inviteCta}`}>
             {dict.common.enquire}
           </Link>
         </div>
-        <p className={`label ${styles.inviteLocation}`}>
+        <p className={`label ${styles.inviteLocation}`} {...tx("home.inviteLocation")}>
           <Dotted items={t.inviteLocation} dotClass={styles.inviteDot} />
         </p>
       </section>

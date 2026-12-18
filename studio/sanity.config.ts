@@ -7,7 +7,7 @@ const dataset = process.env.SANITY_STUDIO_DATASET || "production";
 
 /* Two documents only — the English words and the French words. They cannot
    be created twice or deleted; the editor just opens one and corrects it. */
-const SINGLETONS = new Set(["texts_en", "texts_fr"]);
+const SINGLETONS = new Set(["texts"]);
 
 export default defineConfig({
   name: "em-photography",
@@ -23,11 +23,11 @@ export default defineConfig({
             S.listItem()
               .title("Textes — anglais")
               .id("texts-en")
-              .child(S.document().schemaType("texts_en").documentId("texts-en")),
+              .child(S.document().schemaType("texts").documentId("texts-en")),
             S.listItem()
               .title("Textes — français")
               .id("texts-fr")
-              .child(S.document().schemaType("texts_fr").documentId("texts-fr")),
+              .child(S.document().schemaType("texts").documentId("texts-fr")),
           ]),
     }),
   ],
