@@ -50,10 +50,11 @@ export default async function PortfolioPage({ params }: PageParams) {
           {t.title}
         </h1>
         <span className={styles.rule} aria-hidden="true" />
-        <p className={`label ${styles.tagline}`}>
-          {t.tagline[0]}
-          <br className={styles.wide} /> {t.tagline[1]}
-        </p>
+        {t.tagline.map((paragraph) => (
+          <p key={paragraph} className={styles.tagline}>
+            {paragraph}
+          </p>
+        ))}
       </section>
 
       {/* ---------- The cascade — three columns on the desktop, two on the
@@ -96,6 +97,7 @@ export default async function PortfolioPage({ params }: PageParams) {
           <h2 className={styles.closingTitle} id="portfolio-invite">
             <Lines lines={t.closingTitle} />
           </h2>
+          <p className={styles.closingBody}>{t.closingBody}</p>
           <Link
             href={localizePath("/contact", lang)}
             className={`btn btn-light ${styles.closingCta}`}

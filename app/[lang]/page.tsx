@@ -68,6 +68,9 @@ export default async function HomePage({ params }: PageParams) {
         <span className={styles.rule} aria-hidden="true" />
       </section>
 
+      {/* ---------- Place — one line between Philosophy and Approach ---------- */}
+      <p className={`label ${styles.place}`}>{t.place}</p>
+
       {/* ---------- Approach — two frames, then text ---------- */}
       <section
         className={`${styles.split} ${styles.splitReverse}`}
@@ -94,10 +97,11 @@ export default async function HomePage({ params }: PageParams) {
             <Lines lines={t.approachTitle} />
           </h2>
           <span className={styles.rule} aria-hidden="true" />
-          <p className={styles.lead}>
-            <Lines lines={t.approachLead} />
-          </p>
-          <p className={styles.body}>{t.approachBody}</p>
+          {t.approachBody.map((paragraph) => (
+            <p key={paragraph} className={styles.body}>
+              {paragraph}
+            </p>
+          ))}
           <Link href={localizePath("/portfolio", lang)} className={`btn btn-dark ${styles.cta}`}>
             {t.viewPortfolio}
           </Link>
@@ -123,6 +127,7 @@ export default async function HomePage({ params }: PageParams) {
           <p className="label" id="stories">
             {t.storiesLabel}
           </p>
+          <h2 className={styles.title}>{t.storiesTitle}</h2>
           <p className={styles.body}>{t.storiesBody}</p>
         </div>
 
@@ -130,6 +135,12 @@ export default async function HomePage({ params }: PageParams) {
           photos={SELECTED_STORIES.map(photo)}
           labels={dict.gallery}
         />
+
+        <div className={styles.storiesFoot}>
+          <Link href={localizePath("/portfolio", lang)} className={`btn btn-dark ${styles.cta}`}>
+            {t.storiesCta}
+          </Link>
+        </div>
       </section>
 
       {/* ---------- About — a frame, then the text ---------- */}
@@ -148,7 +159,11 @@ export default async function HomePage({ params }: PageParams) {
             <Lines lines={t.aboutTitle} />
           </h2>
           <span className={styles.rule} aria-hidden="true" />
-          <p className={styles.body}>{t.aboutBody}</p>
+          {t.aboutBody.map((paragraph) => (
+            <p key={paragraph} className={styles.body}>
+              {paragraph}
+            </p>
+          ))}
           <Link href={localizePath("/about", lang)} className={`btn btn-dark ${styles.cta}`}>
             {t.moreAboutMe}
           </Link>
@@ -183,11 +198,9 @@ export default async function HomePage({ params }: PageParams) {
             <br />
             <em className={styles.inviteEm}>{t.inviteTitleEm}</em>
           </h2>
-          <p className={`label ${styles.inviteTags}`}>
-            <Dotted items={t.inviteTags} dotClass={styles.inviteDot} />
-          </p>
+          <p className={`label ${styles.inviteTags}`}>{t.inviteText}</p>
           <Link href={localizePath("/contact", lang)} className={`btn btn-light ${styles.inviteCta}`}>
-            {dict.common.enquire}
+            {t.inviteCta}
           </Link>
         </div>
         <p className={`label ${styles.inviteLocation}`}>

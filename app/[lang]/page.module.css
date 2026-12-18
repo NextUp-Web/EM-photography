@@ -151,8 +151,17 @@
   margin-top: var(--step-m);
 }
 
-.lead + .body {
+.lead + .body,
+.body + .body {
   margin-top: var(--step-s);
+}
+
+/* The place line between Philosophy and Approach, with a little more
+   air than the sections' usual distance. */
+.place {
+  text-align: center;
+  color: var(--color-meta);
+  margin-block: calc(var(--home-gap) * 0.4);
 }
 
 /* ---------- Hero — two frames across the measure ---------- */
@@ -239,6 +248,19 @@
 
 .storiesHead .body {
   max-width: 60ch;
+}
+
+.storiesHead .title {
+  margin-top: 0;
+}
+
+.storiesFoot {
+  display: flex;
+  justify-content: center;
+}
+
+.storiesFoot .cta {
+  margin-top: var(--step-l);
 }
 
 /* ---------- The invitation — one monochrome photograph from margin to margin ---------- */
@@ -329,7 +351,9 @@
 
   .home .inviteTags {
     margin-top: max(var(--step-m), min(3cqw, 54px));
-    font-size: calc(max(var(--t-label), min(1.3cqw, 1.2rem)) * 0.9);
+    max-width: 36cqw;
+    letter-spacing: 0.2em;
+    font-size: calc(max(var(--t-label), min(1.3cqw, 1.2rem)) * 0.72);
   }
 
   .home .inviteLocation {
@@ -346,6 +370,8 @@
 
 .inviteTags {
   margin-top: var(--step-m);
+  line-height: 1.8;
+  text-wrap: balance;
 }
 
 /* the middle dot between two words, the same space either side */

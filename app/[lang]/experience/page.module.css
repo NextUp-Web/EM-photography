@@ -1,0 +1,323 @@
+/* ============================================================
+   EXPERIENCE
+
+   On the site's system (globals.css): one column on the shared
+   measure, sections separated by --gap-section, type from the one
+   scale. The hero carries the title; the four collections set text
+   and photograph side by side, alternating; the four steps of the
+   process stand in a row; one photograph closes the page.
+   ============================================================ */
+
+/* a title's line: its own line on the desktop, flowing on the phone */
+.phrase {
+  display: block;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+}
+
+.heroText {
+  position: absolute;
+  top: clamp(20px, 4.4cqw, 64px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: var(--step-l);
+  text-align: center;
+}
+
+.hero {
+  container-type: inline-size;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+/* the short vertical line under the title */
+.heroLine {
+  display: block;
+  width: 1px;
+  height: clamp(20px, 2.4cqw, 34px);
+  margin-top: var(--step-m);
+  background: var(--color-ink);
+}
+
+/* ---------- The collections ---------- */
+
+.collections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-img);
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-img);
+  align-items: stretch;
+}
+
+/* the photograph first, text second */
+.reverse .photo {
+  order: -1;
+}
+
+.photo {
+  align-self: stretch;
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 100%;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--panel-pad) clamp(24px, 4.5vw, 64px);
+  background: var(--ivory);
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-body);
+}
+
+.numberRule {
+  width: 48px;
+  height: 1px;
+  background: var(--warm-grey);
+}
+
+.title {
+  margin-top: var(--step-m);
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.from {
+  margin-top: var(--step-s);
+  font-family: var(--font-display);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.body {
+  max-width: 56ch;
+  font-family: var(--font-display);
+  font-size: var(--t-body);
+  line-height: 1.7;
+  color: var(--color-body);
+}
+
+.from + .body {
+  margin-top: var(--step-m);
+}
+
+.body + .body {
+  margin-top: var(--step-s);
+}
+
+.note {
+  margin-top: var(--step-m);
+  font-family: var(--font-display);
+  font-size: var(--t-body);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+/* ---------- The process ---------- */
+
+.process {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--step-l);
+  text-align: center;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--col-gap);
+  width: 100%;
+  text-align: left;
+}
+
+.step {
+  padding-top: var(--step-m);
+  border-top: 1px solid var(--hairline);
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-lead);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.stepNumber {
+  letter-spacing: 0.08em;
+}
+
+.stepBody {
+  margin-top: var(--step-s);
+  font-family: var(--font-display);
+  font-size: var(--t-body);
+  line-height: 1.7;
+  color: var(--color-body);
+}
+
+/* ---------- The closing invitation ---------- */
+
+.closing {
+  position: relative;
+}
+
+.closingFigure {
+  background: var(--soft-black);
+}
+
+/* a soft shade gathered behind the words, as on the portfolio's closing */
+.closingFigure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 70% at 50% 50%,
+    rgba(25, 24, 22, 0.55) 0%,
+    rgba(25, 24, 22, 0.36) 55%,
+    rgba(25, 24, 22, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+.closingText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--panel-pad) var(--measure-gutter);
+  text-align: center;
+  color: var(--warm-white);
+}
+
+.closingLine {
+  display: block;
+  width: 1px;
+  height: 28px;
+  background: var(--warm-white);
+}
+
+.closingTitle {
+  margin-top: var(--step-s);
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--warm-white);
+}
+
+.closingBody {
+  margin-top: var(--step-s);
+  font-family: var(--font-display);
+  font-size: var(--t-body);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--warm-white);
+}
+
+.closingCta {
+  margin-top: var(--step-l);
+}
+
+/* ============================================================
+   Tablet and phone
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--step-l);
+  }
+}
+
+@media (max-width: 860px) {
+  .heroTitle,
+  .closingTitle,
+  .title {
+    text-wrap: balance;
+  }
+
+  .heroTitle .phrase,
+  .closingTitle .phrase {
+    display: inline;
+  }
+
+  .heroText {
+    top: 20px;
+  }
+
+  /* one column: the photograph, then its words, every time */
+  .collection {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .collections {
+    gap: var(--gap-section);
+  }
+
+  .reverse .photo {
+    order: 0;
+  }
+
+  .photo {
+    order: -1;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: var(--fig-ratio-mobile, 1);
+  }
+
+  .text {
+    padding: var(--sp-md) var(--sp-sm);
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: var(--step-l);
+  }
+
+  .heroTitle {
+    font-size: var(--t-title);
+  }
+
+  .closingTitle {
+    font-size: var(--t-title);
+  }
+}

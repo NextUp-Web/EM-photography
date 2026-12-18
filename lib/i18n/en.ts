@@ -13,6 +13,9 @@ export const en = {
     siteDescription:
       "Editorial documentary wedding photography in Switzerland and across Europe. Honest, intimate and timeless imagery for modern love stories.",
     ogLocale: "en_GB",
+    experienceTitle: "Experience | EM Photography",
+    experienceDescription:
+      "Collections designed around the way you celebrate — weddings, elopements, civil ceremonies, portraits and love stories.",
     portfolioTitle: "Portfolio | EM Photography",
     portfolioDescription:
       "Documenting love in the softest way — selected wedding and couple stories in Switzerland, Italy and across Europe.",
@@ -28,7 +31,13 @@ export const en = {
 
   common: {
     skipToContent: "Skip to content",
-    nav: { home: "Home", portfolio: "Portfolio", about: "About", contact: "Contact" },
+    nav: {
+      home: "Home",
+      portfolio: "Portfolio",
+      experience: "Experience",
+      about: "About",
+      contact: "Contact",
+    },
     primaryNav: "Primary",
     footerNav: "Footer",
     openMenu: "Open menu",
@@ -50,28 +59,104 @@ export const en = {
     heroLabel: "EM Photography",
     philosophyLabel: "Philosophy",
     philosophyTitle: ["Where refined imagery", "meets genuine emotion."],
+    place: "Based in Lausanne \u2022 Available Worldwide",
     approachLabel: "Approach",
     approachTitle: ["For all that words", "cannot hold."],
-    approachLead: ["The quiet details.", "The moments in between."],
-    approachBody:
-      "I photograph stories with a documentary sensitivity and a refined editorial eye — attentive to the subtle gestures, fleeting expressions and details that quietly shape the day.",
-    viewPortfolio: "View portfolio",
+    approachBody: [
+      "The fleeting glances, the hands that reach for one another, the laughter that fills a room. Often, the most beautiful moments are the ones we could never have planned.",
+      "Rooted in documentary storytelling and guided by a subtle editorial sensibility, my approach is to capture life as it naturally unfolds, with a thoughtful eye for light, composition and the finer details.",
+      "I believe in creating timeless imagery that preserves not only the essence of a moment, but the feeling of having lived it.",
+    ],
+    viewPortfolio: "Discover my work",
     panelOneLines: ["For those drawn to photographs that", "reveal more the longer you look."],
     panelOneMeta: "The beauty of looking closer.",
     storiesLabel: "Selected stories",
+    storiesTitle: "Stories worth remembering.",
     storiesBody:
-      "A collection that feels natural, considered and deeply connected to the atmosphere of your celebration — unfolding chapter by chapter, each with its own rhythm and feeling.",
-    aboutLabel: "About",
-    aboutTitle: ["A quiet attention to", "what remains."],
-    aboutBody:
-      "Drawn to photographs that carry something beyond the moment — a sense of connection, presence, and the way people are with one another. I capture images that feel honest and natural, true to the people within them and to what mattered most in that moment.",
+      "Every story carries a beauty of its own. From moments of quiet intimacy to expressions of raw emotion, each photograph becomes part of something greater \u2014 a collection of memories to revisit, relive and cherish long after the moment has passed.",
+    storiesCta: "Explore the portfolio",
+    aboutLabel: "Behind the lens",
+    aboutTitle: ["Finding beauty in the", "seemingly ordinary."],
+    aboutBody: [
+      "Behind EM Photography lies a fascination with human connection, fleeting moments and the beauty found in everyday life.",
+      "Based in Lausanne, Switzerland, my work is guided by sensitivity, curiosity and an appreciation for imagery that feels both honest and artfully composed.",
+      "To create photographs that feel unmistakably like you \u2014 this is at the heart of everything I do.",
+    ],
     moreAboutMe: "More about me",
-    panelTwoText: "Documenting love in its softest form.",
-    panelTwoMeta: ["Documentary presence. Editorial sensibility.", "Deeply felt."],
-    inviteTitle: ["Let’s create", "something"],
+    panelTwoText: "Documenting the raw beauty of love.",
+    panelTwoMeta: ["A moment in time,", "a memory for eternity."],
+    inviteTitle: ["Let\u2019s create", "something"],
     inviteTitleEm: "meaningful.",
-    inviteTags: ["Weddings", "Love stories", "Portraits"],
+    inviteText: "For the celebrations, connections and chapters of life you wish to hold onto.",
+    inviteCta: "Get in touch",
     inviteLocation: ["Lausanne", "Switzerland", "Europe"],
+  },
+
+  experience: {
+    heroLabel: "Collections designed around the way you celebrate",
+    title: ["Collections designed around", "the way you celebrate."],
+    collections: [
+      {
+        number: "01",
+        title: ["Weddings"],
+        from: "From CHF 2\u2019100.-",
+        body: [
+          "A wedding is made of the moments you expect \u2014 and all the ones you never could. The anticipation before seeing each other, a glance held across the room, the way a hand reaches for another, the laughter that takes over the table. I photograph the day as it naturally unfolds, preserving the atmosphere, the energy and the beautifully imperfect moments that make the celebration unmistakably yours. The result is a collection that feels both considered and alive \u2014 an honest reflection of how it all felt.",
+        ],
+        note: "For the moments that pass quickly and stay with you forever.",
+      },
+      {
+        number: "02",
+        title: ["Elopements &", "Intimate Weddings"],
+        from: "From CHF 1\u2019200.-",
+        body: [
+          "Intimate celebrations have a way of making every feeling more present. Whether it is the two of you somewhere far from home or a handful of people gathered around one table, smaller weddings leave space for spontaneity, presence and a day shaped entirely around you. The quiet emotions often feel even closer \u2014 a voice that trembles during your vows, tears that arrive without warning, the stillness just before an embrace. I photograph it all with sensitivity, creating imagery deeply rooted in how the day felt.",
+        ],
+        note: "A quieter celebration, with nothing small about the way it feels.",
+      },
+      {
+        number: "03",
+        title: ["Civil Ceremonies"],
+        from: "From CHF 850.-",
+        body: [
+          "Civil weddings carry a charm entirely of their own \u2014 intimate, spontaneous and often beautifully understated. The nervous minutes outside city hall, exchanged glances during the ceremony, embraces on the steps, wandering through familiar streets or raising a glass together afterwards: these few hours can hold an entire story. I approach them with the same care as a full wedding day, blending candid observation with intentional portraiture to create a concise collection that feels effortless, elegant and true to the people at the heart of it.",
+        ],
+        note: "A few hours can hold an entire story.",
+      },
+      {
+        number: "04",
+        title: ["Portraits & Love Stories"],
+        from: "From CHF 290.-",
+        body: [
+          "Not every meaningful chapter needs an occasion. A proposal, an engagement, the anticipation of motherhood, the warmth of family or simply a season of life you wish to remember.",
+          "These sessions are shaped around you \u2014 choosing a place, rhythm and atmosphere that feel natural, allowing space for spontaneity, movement and genuine expression alongside a considered approach to portraiture.",
+          "With gentle guidance and a thoughtful eye for light and composition, I create imagery that feels both refined and authentic, reflecting the essence of who you are and the connections you cherish.",
+        ],
+        note: "For the chapters worth holding onto.",
+      },
+    ],
+    processLabel: "The process",
+    steps: [
+      {
+        title: "Let\u2019s connect",
+        body: "Every story begins with a conversation. Tell me a little about yourself, your plans and what you wish to remember. Together, we\u2019ll find the collection that feels right for you.",
+      },
+      {
+        title: "Making it yours",
+        body: "From the location to the finer details, we\u2019ll shape an experience that reflects your personality and feels thoughtfully prepared without becoming overly orchestrated.",
+      },
+      {
+        title: "Be in the moment",
+        body: "Enjoy the experience knowing that you can be fully present. I\u2019ll document what unfolds, offering gentle guidance whenever needed and leaving space for genuine moments to emerge.",
+      },
+      {
+        title: "Memories to keep",
+        body: "Your story is brought together in a carefully curated and edited collection of photographs \u2014 memories to return to, cherish and make part of your personal history.",
+      },
+    ],
+    closingTitle: ["Where documentary storytelling", "meets editorial sensibility."],
+    closingBody: "Preserving what was seen, what was felt, and everything words could never quite hold.",
+    closingCta: "Request the pricing guide",
   },
 
   gallery: {
@@ -82,10 +167,14 @@ export const en = {
   portfolio: {
     label: "Portfolio",
     title: "Love, documented.",
-    tagline: ["Where emotion, atmosphere", "and a refined eye meet."],
+    tagline: [
+      "A collection of unscripted moments, thoughtfully composed portraits and the subtle details that give each story its own character.",
+      "An ode to human connection, genuine emotion and the beauty of what is real.",
+    ],
     photographs: "Photographs",
-    closingLabel: "Let’s create something timeless",
+    closingLabel: "Get in touch",
     closingTitle: ["For the moments", "that remain."],
+    closingBody: "If my way of seeing resonates with yours, I would love to hear your story.",
   },
 
   story: {
@@ -94,34 +183,43 @@ export const en = {
   },
 
   about: {
-    label: "About",
+    label: "Behind the lens",
     title: ["A quiet attention to", "what remains."],
-    lead: ["I’m Emra, the photographer", "behind EM PHOTOGRAPHY."],
-    body:
-      "Based in Lausanne and working throughout Switzerland, I’m drawn to photographs that carry something beyond the moment — a sense of connection, presence, and the way people are with one another.",
-    traceTitle: ["More than a record", "of the day –", "a trace of what", "it felt like."],
-    traceBody: [
-      "Inspired by natural light, genuine connection and the beauty of what often goes unnoticed, I photograph with a sensitivity to atmosphere, rhythm and presence.",
-      "I work intuitively and with a light touch — observing closely, guiding gently when needed, and preserving what feels true to you.",
+    lead: ["My name is Emra,", "the creative eye behind EM Photography."],
+    body: [
+      "Based in Lausanne, Switzerland, I am drawn to the way photographs allow us to hold onto moments that would otherwise become distant memories.",
+      "I\u2019ve always found beauty in the little things \u2014 the way light falls across a room, the familiarity of a gesture, the atmosphere of a place and the unspoken connection between people.",
+      "Photography brings these fascinations together, allowing me to observe the world with intention and preserve something of its fleeting beauty.",
     ],
-    panelText: "Capturing how it felt.",
-    panelMeta: ["Observed with intention. Shaped with sensitivity.", "Made to remain."],
+    traceTitle: ["The art of making", "the fleeting timeless."],
+    traceBody: [
+      "To me, photography is about more than creating beautiful imagery. It is about preserving the essence of who we are, the people we love and the moments that become part of our history.",
+      "My approach is primarily documentary, with a subtle editorial influence. I observe closely, guide gently when needed and leave room for the unexpected \u2014 embracing everything from the quietest gestures to the most joyful expressions of emotion.",
+      "I see photographs as personal heirlooms \u2014 fragments of life to be cherished, revisited and passed down through generations, carrying as much meaning decades from now as they do today.",
+    ],
+    panelText:
+      "Coffee is absolutely non-negotiable, there\u2019s always room for one more perfume, and discovering new places is my endless source of inspiration.",
+    panelMeta: [
+      "Little paws have my whole heart, and I\u2019ll forever be fascinated by the softness of golden hour.",
+      "Perhaps these little things say something about the way I see the world \u2014 with curiosity, sensitivity and an appreciation for beauty in its simplest forms.",
+    ],
     verticalLabel: "A couple walking through a stone loggia",
-    inviteTitle: ["If my approach feels like you,", "I would love to hear your story."],
-    inviteNote:
-      "Share your date, location and plans, and I’ll be in touch with availability and next steps.",
+    inviteTitle: ["If my way of seeing resonates with yours,", "I would love to hear your story."],
+    cta: "Get in touch",
   },
 
   contact: {
     label: "Get in touch",
     title: ["Tell me what you", "want to remember."],
     lead:
-      "I’d love to hear what you’re imagining — where it will unfold, who will be there, and what matters most to you, whether it’s a wedding, an intimate gathering or simply a chapter of life you want to preserve.",
+      "I\u2019d love to hear what you\u2019re envisioning \u2014 where it will unfold, who will be there and what matters most to you. Whether it\u2019s a wedding, an intimate celebration or simply a chapter of life you wish to preserve.",
     photoLabel: "A couple on the terrace above the lake",
     formLabel: "Share your vision",
-    formTitle: "Thoughtful photography for the meaningful moments.",
-    formBody:
-      "Every celebration has its own rhythm. Tell me what you’re planning, what feels important to you, and the atmosphere you’re drawn to. From there, I’ll shape the coverage with care and intention.",
+    formTitle: "Thoughtful photography for meaningful moments.",
+    formBody: [
+      "Every story has its own rhythm. Tell me a little about your plans, the atmosphere you\u2019re drawn to and what you envision for your photographs.",
+      "From there, I\u2019ll shape your photographic experience with care and intention, allowing it to feel entirely your own.",
+    ],
   },
 
   form: {
@@ -131,8 +229,8 @@ export const en = {
     date: "Wedding / session date *",
     dateMissing: "Please choose a date",
     location: "Location / venue *",
-    interest: "Interest *",
-    pleaseSelect: "Please select",
+    interest: "What are you envisioning? *",
+    pleaseSelect: "Select your experience",
     message: "Tell me a little about your story *",
     responseTime: "Response within 24 hours",
     send: "Send inquiry",
@@ -140,13 +238,12 @@ export const en = {
     sent: "Thank you — your message is on its way. I answer every enquiry personally, within 24 hours.",
     failed: "The message could not be sent. Please write to me directly at",
     interests: {
-      Wedding: "Wedding",
-      Engagement: "Engagement",
-      Couple: "Couple",
-      Maternity: "Maternity",
-      Family: "Family",
-      Portrait: "Portrait",
-      Others: "Others",
+      "Wedding / Civil Ceremony": "Wedding / Civil Ceremony",
+      Elopement: "Elopement",
+      "Proposal / Engagement": "Proposal / Engagement",
+      "Couple Session": "Couple Session",
+      "Portrait Session": "Portrait Session",
+      Other: "Other",
     } as Record<string, string>,
   },
 

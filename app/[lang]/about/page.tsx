@@ -49,7 +49,11 @@ export default async function AboutPage({ params }: PageParams) {
             {t.lead[0]}
             <br className={styles.wide} /> {t.lead[1]}
           </p>
-          <p className={styles.body}>{t.body}</p>
+          {t.body.map((paragraph) => (
+            <p key={paragraph} className={styles.body}>
+              {paragraph}
+            </p>
+          ))}
         </div>
 
         {/* One tall frame, and a smaller one laid over its lower right corner,
@@ -99,10 +103,11 @@ export default async function AboutPage({ params }: PageParams) {
       {/* ---------- Ivory statement ---------- */}
       <section className="panel">
         <p className={styles.panelQuote}>{t.panelText}</p>
-        <p className={styles.panelMeta}>
-          <span className={styles.metaLine}>{t.panelMeta[0]}</span>{" "}
-          <span className={styles.metaLine}>{t.panelMeta[1]}</span>
-        </p>
+        {t.panelMeta.map((paragraph) => (
+          <p key={paragraph} className={styles.panelMeta}>
+            {paragraph}
+          </p>
+        ))}
       </section>
 
       {/* ---------- One large vertical frame, centred ---------- */}
@@ -120,9 +125,8 @@ export default async function AboutPage({ params }: PageParams) {
           <span className={styles.phrase}>{t.inviteTitle[0]}</span>{" "}
           <span className={styles.phrase}>{t.inviteTitle[1]}</span>
         </h2>
-        <p className={`${styles.body} ${styles.inviteNote}`}>{t.inviteNote}</p>
         <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.cta}`}>
-          {dict.common.enquire}
+          {t.cta}
         </Link>
       </section>
     </div>

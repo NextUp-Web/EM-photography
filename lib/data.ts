@@ -1,10 +1,11 @@
-export type NavItem = { key: "home" | "portfolio" | "about" | "contact"; href: string };
+export type NavItem = { key: "home" | "portfolio" | "experience" | "about" | "contact"; href: string };
 
-/** Public navigation — Home / Portfolio / About / Contact, in that order.
+/** Public navigation — Home / Portfolio / Experience / About / Contact, in that order.
  *  The labels are in each language's dictionary (lib/i18n). */
 export const NAV: NavItem[] = [
   { key: "home", href: "/" },
   { key: "portfolio", href: "/portfolio" },
+  { key: "experience", href: "/experience" },
   { key: "about", href: "/about" },
   { key: "contact", href: "/contact" },
 ];
@@ -544,18 +545,60 @@ export const PORTFOLIO_GRID_PHONE: number[][] = [
 ];
 
 /* ------------------------------------------------------------------
+   Experience
+
+   The page's hero, one photograph for each of the four collections
+   (in the order of the page) and the photograph that closes it — all
+   from the site's own photography.
+   ------------------------------------------------------------------ */
+
+export const EXPERIENCE_HERO: Photo = {
+  src: `${V3}/home/story-lead.webp`,
+  alt: "A bride at the balustrade looking out over the lake",
+  position: "center 8%",
+};
+
+export const EXPERIENCE_COLLECTIONS: Photo[] = [
+  {
+    src: `${V3}/portfolio/pair-couple.webp`,
+    alt: "The couple from behind, her veil the length of her dress",
+    position: "center 50%",
+  },
+  {
+    src: `${V3}/home/hero.webp`,
+    alt: "A bride and groom held close on the terrace, the lake and the mountains behind them",
+    position: "44% center",
+  },
+  {
+    src: `${V3}/about/trip-couple.webp`,
+    alt: "The couple walking away through the old town",
+    position: "center 55%",
+  },
+  {
+    src: `${V3}/home/story-embrace.webp`,
+    alt: "The couple forehead to forehead, the lake behind them",
+    position: "center 50%",
+  },
+];
+
+export const EXPERIENCE_CLOSING: Photo = {
+  src: `${V3}/portfolio/closing.webp`,
+  alt: "The lake at sunset, the mountains and a wooded point beyond",
+  position: "center 70%",
+};
+
+/* ------------------------------------------------------------------
    Contact form
    ------------------------------------------------------------------ */
 
 /** In the client's order. */
 export const INTERESTS = [
-  "Wedding",
-  "Engagement",
-  "Couple",
-  "Maternity",
-  "Family",
-  "Portrait",
-  "Others",
+  "Wedding / Civil Ceremony",
+  "Elopement",
+  "Proposal / Engagement",
+  "Couple Session",
+  "Portrait Session",
+  "Other",
 ];
 
 export const CONTACT_EMAIL = "contact@em-photography.ch";
