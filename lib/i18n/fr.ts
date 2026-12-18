@@ -184,6 +184,9 @@ export const fr: Dictionary = {
     },
   },
 
+  photoDoc: {},
+  addedDoc: {},
+
   alts: {
     "A & L at the water's edge, the village beyond them": "A & L au bord de l’eau, le village derrière eux",
     "A & L at the water's edge, the village of Lake Como beyond": "A & L au bord de l’eau, un village du lac de Côme au loin",

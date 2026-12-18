@@ -2,6 +2,7 @@ import { defineField, defineType } from "sanity";
 import { ALT_SOURCES, SECTIONS, STORIES, STORY_FIELDS, humanize, type Node } from "../../lib/sanity/model";
 import { storyKey } from "../../lib/sanity/editable";
 import { stylesField } from "./styles";
+import { addedSectionsField, photoTypes, photosField } from "./photos";
 
 /* ------------------------------------------------------------------
    One document holds every word of the site. Each text is a pair —
@@ -112,8 +113,10 @@ export const textsType = defineType({
     ...SECTIONS.map((node) => toField(node, true)),
     storiesField,
     altField,
+    photosField,
+    addedSectionsField,
   ],
 });
 
 /** Every type, shared ones first — exactly what is deployed. */
-export const schemaTypes = [...pairTypes, altItem, textsType];
+export const schemaTypes = [...pairTypes, altItem, ...photoTypes, textsType];

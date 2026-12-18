@@ -3,6 +3,7 @@
      npx tsx scripts/declaration.ts <output folder> */
 import { writeFileSync } from "node:fs";
 import { schemaTypes } from "../schemaTypes/texts";
+import { photoTypes, photosField, addedSectionsField } from "../schemaTypes/photos";
 import { seedDocument } from "../../lib/sanity/model";
 
 const strip = (v: unknown, top = true): unknown => {
@@ -25,3 +26,8 @@ const out = process.argv[2];
 writeFileSync(out + "/declaration.txt", decl);
 writeFileSync(out + "/doc.json", JSON.stringify({ title: "Textes du site", ...seedDocument() }));
 console.log("declaration", decl.length, "document", JSON.stringify(seedDocument()).length);
+
+const one = (v: unknown) => JSON.stringify(strip(JSON.parse(JSON.stringify(v)))).replace(/"([A-Za-z_][A-Za-z0-9_]*)":/g, "$1:");
+writeFileSync(out + "/photo-types.txt", photoTypes.map(one).join("\n"));
+writeFileSync(out + "/photos-field.txt", one(photosField));
+writeFileSync(out + "/sections-field.txt", one(addedSectionsField));

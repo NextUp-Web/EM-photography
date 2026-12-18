@@ -12,6 +12,7 @@ import {
 } from "@/lib/i18n";
 import Rich from "@/components/ui/Rich";
 import { tx } from "@/lib/sanity/tx";
+import AddedSections from "@/components/sections/AddedSections";
 import styles from "./page.module.css";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -127,6 +128,7 @@ export default async function AboutPage({ params }: PageParams) {
           {dict.common.enquire}
         </Link>
       </section>
+      <AddedSections dict={dict} page="about" />
     </div>
   );
 }

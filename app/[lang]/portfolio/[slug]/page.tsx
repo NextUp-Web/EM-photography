@@ -12,7 +12,7 @@ import {
   getDictionary,
   isLocale,
   localizePath,
-  localizePhoto,
+  galleryPhotos,
   type Dictionary,
   type Locale,
 } from "@/lib/i18n";
@@ -57,7 +57,7 @@ export default async function CollectionPage({ params }: Params) {
   const dict = await getDictionary(lang);
   const collection = localize(found, dict);
   const next = localize(getNextCollection(collection.slug), dict);
-  const [lead, ...rest] = collection.photos.map((photo) => localizePhoto(photo, dict));
+  const [lead, ...rest] = galleryPhotos(found.photos, dict, ["stories", storyKey(collection.slug)]);
 
   return (
     <div className="page page-opening">

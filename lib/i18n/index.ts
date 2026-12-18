@@ -4,6 +4,7 @@ import { en } from "./en";
 import { fr } from "./fr";
 import type { Locale } from "./config";
 import { fetchTexts } from "@/lib/sanity/fetch";
+import { extraPhotos, isHiddenPhoto, withEditorPhoto } from "@/lib/sanity/photos";
 import { altOverrides, localeView, mergeTexts, storyKey } from "@/lib/sanity/editable";
 
 export * from "./config";
@@ -49,9 +50,22 @@ export async function getDictionary(locale: Locale): Promise<typeof en> {
     ...merged,
     collections: stories as typeof en.collections,
     alts: { ...base.alts, ...altOverrides(doc.altTexts, locale) },
+    photoDoc: (doc.photos ?? {}) as Record<string, unknown>,
+    addedDoc: (doc.addedSections ?? {}) as Record<string, unknown>,
   };
 }
 
 /** A photograph with its description in the page's language. */
-export const localizePhoto = <P extends Photo>(photo: P, dict: typeof en): P =>
-  dict.alts[photo.alt] ? { ...photo, alt: dict.alts[photo.alt] } : photo;
+export const localizePhoto = <P extends Photo>(photo: P, dict: typeof en): P => {
+  const own = withEditorPhoto(photo, dict.photoDoc);
+  return dict.alts[photo.alt] ? { ...own, alt: dict.alts[photo.alt] } : own;
+};
+
+/**
+ * A gallery as the editor left it: the code's photographs (minus any she
+ * hid, each in her picture if she replaced it), then the ones she added.
+ */
+export const galleryPhotos = (photos: Photo[], dict: typeof en, path: string[]): Photo[] => [
+  ...photos.filter((p) => !isHiddenPhoto(p, dict.photoDoc)).map((p) => localizePhoto(p, dict)),
+  ...extraPhotos(dict.photoDoc, path, dict.locale),
+];

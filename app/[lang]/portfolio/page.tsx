@@ -1,10 +1,13 @@
 import Link from "next/link";
 import Figure from "@/components/ui/Figure";
 import Lines from "@/components/ui/Lines";
-import { PORTFOLIO_CLOSING, PORTFOLIO_GRID, PORTFOLIO_GRID_PHONE } from "@/lib/data";
+import { PORTFOLIO_CLOSING, PORTFOLIO_GRID, PORTFOLIO_GRID_PHONE, type Photo } from "@/lib/data";
+import { extraPhotos, isHiddenPhoto } from "@/lib/sanity/photos";
+import AddedSections from "@/components/sections/AddedSections";
 import {
   alternatesFor,
   getDictionary,
+  type Dictionary,
   isLocale,
   localizePath,
   localizePhoto,
@@ -33,15 +36,40 @@ export async function generateMetadata({ params }: PageParams) {
  * its title, centred, then a cascade of photographs from margin to margin,
  * and one photograph with the invitation that closes it.
  */
-/* on the desktop, item i goes to column i mod 3 */
-const desktopColumns = [0, 1, 2].map((column) =>
-  PORTFOLIO_GRID.flatMap((_, index) => (index % 3 === column ? [index] : [])),
-);
+/**
+ * The cascade as the editor left it: the code's frames (minus any she hid,
+ * each in her picture if she replaced it), then the ones she added. On the
+ * desktop item i goes to column i mod 3; on the phone the code's two
+ * columns keep their frames and added ones alternate between them.
+ */
+function cascade(dict: Dictionary) {
+  const photos: Photo[] = [];
+  const at = new Map<number, number>();
+  PORTFOLIO_GRID.forEach((photo, index) => {
+    if (isHiddenPhoto(photo, dict.photoDoc)) return;
+    at.set(index, photos.length);
+    photos.push(localizePhoto(photo, dict));
+  });
+
+  const phone = PORTFOLIO_GRID_PHONE.map((column) =>
+    column.flatMap((index) => (at.has(index) ? [at.get(index)!] : [])),
+  );
+  extraPhotos(dict.photoDoc, ["portfolio"], dict.locale).forEach((photo, n) => {
+    phone[n % 2].push(photos.length);
+    photos.push(photo);
+  });
+
+  const desktop = [0, 1, 2].map((column) =>
+    photos.flatMap((_, index) => (index % 3 === column ? [index] : [])),
+  );
+  return { photos, desktop, phone };
+}
 
 export default async function PortfolioPage({ params }: PageParams) {
   const lang = (await params).lang as Locale;
   const dict = await getDictionary(lang);
   const t = dict.portfolio;
+  const grid = cascade(dict);
 
   return (
     <div className="page">
@@ -60,7 +88,7 @@ export default async function PortfolioPage({ params }: PageParams) {
 
       {/* ---------- The cascade — three columns on the desktop, two on the
           phone, from margin to margin ---------- */}
-      {[desktopColumns, PORTFOLIO_GRID_PHONE].map((columns, layout) => (
+      {[grid.desktop, grid.phone].map((columns, layout) => (
         <section
           key={layout}
           className={`${styles.grid} ${layout === 0 ? styles.gridWide : styles.gridNarrow}`}
@@ -69,7 +97,7 @@ export default async function PortfolioPage({ params }: PageParams) {
           {columns.map((indices, column) => (
             <div key={column} className={styles.column}>
               {indices.map((index) => {
-                const photo = localizePhoto(PORTFOLIO_GRID[index], dict);
+                const photo = grid.photos[index];
                 return (
                   <Figure
                     key={photo.src}
@@ -107,6 +135,7 @@ export default async function PortfolioPage({ params }: PageParams) {
           </Link>
         </div>
       </section>
+      <AddedSections dict={dict} page="portfolio" />
     </div>
   );
 }

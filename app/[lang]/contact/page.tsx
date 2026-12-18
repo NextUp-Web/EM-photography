@@ -5,6 +5,7 @@ import { PHOTOS } from "@/lib/data";
 import { alternatesFor, getDictionary, isLocale, localizePhoto, type Locale } from "@/lib/i18n";
 import Rich from "@/components/ui/Rich";
 import { tx } from "@/lib/sanity/tx";
+import AddedSections from "@/components/sections/AddedSections";
 import styles from "./page.module.css";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -67,6 +68,7 @@ export default async function ContactPage({ params }: PageParams) {
           <ContactForm labels={dict.form} calendar={dict.datePicker} />
         </div>
       </section>
+      <AddedSections dict={dict} page="contact" />
     </div>
   );
 }

@@ -14,7 +14,7 @@ import { COLLECTIONS } from "../data";
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
 /** Keys that are settings, not sentences — they stay in the code. */
-const SKIP = new Set(["locale", "htmlLang", "ogLocale", "intl", "languageNames", "alts", "collections"]);
+const SKIP = new Set(["locale", "htmlLang", "ogLocale", "intl", "languageNames", "alts", "collections", "photoDoc", "addedDoc"]);
 
 export type Kind = "string" | "text" | "lines" | "paras";
 

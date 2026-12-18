@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   agentRules: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    /* The photographs the editor uploads in Sanity are served from its CDN. */
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" },
+    ],
   },
   async redirects() {
     return [

@@ -8,11 +8,13 @@ import {
   getDictionary,
   isLocale,
   localizePath,
+  galleryPhotos,
   localizePhoto,
   type Locale,
 } from "@/lib/i18n";
 import Rich from "@/components/ui/Rich";
 import { tx } from "@/lib/sanity/tx";
+import AddedSections from "@/components/sections/AddedSections";
 import styles from "./page.module.css";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -129,7 +131,7 @@ export default async function HomePage({ params }: PageParams) {
         </div>
 
         <SelectedStories
-          photos={SELECTED_STORIES.map(photo)}
+          photos={galleryPhotos(SELECTED_STORIES, dict, ["selected"])}
           labels={dict.gallery}
         />
       </section>
@@ -196,6 +198,7 @@ export default async function HomePage({ params }: PageParams) {
           <Dotted items={t.inviteLocation} dotClass={styles.inviteDot} />
         </p>
       </section>
+      <AddedSections dict={dict} page="home" />
     </div>
   );
 }

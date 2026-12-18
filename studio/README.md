@@ -49,3 +49,15 @@ puis **Publish**. Le site se met à jour en une minute environ.
    Dans un texte, `**mot**` = gras, `*mot*` = italique, `__mot__` = souligné.
 
 Après **Publish**, le site se met à jour en environ une minute. Le rôle Sanity **Editor** suffit.
+
+## Photos et sections de texte
+
+**Photos** (« Photos (remplacer, recadrer, masquer, ajouter) »)
+- Chaque photo du site a un emplacement fixe. Cliquer sur l'emplacement, importer une image, puis utiliser l'icône de recadrage pour choisir la zone à garder et le point important. Une image trop grande est réduite automatiquement.
+- Emplacement vide = la photo d'origine reste en place.
+- Galeries : « Masquer cette photo » retire le cadre ; « Photos ajoutées à la fin » ajoute des photos après les existantes.
+- La mise en page ne change jamais.
+
+**Sections de texte ajoutées**
+- Pleine largeur, lues de gauche à droite, affichées en bas de la page choisie (accueil, portfolio, à propos, contact).
+- Chaque section : petit titre, titre, paragraphes (EN | FR) et alignement.

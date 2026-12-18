@@ -162,6 +162,10 @@ export const en = {
   /** the collections' places, dates and openings, by slug */
   collections: {} as Record<string, { name?: string; place?: string; date?: string; intro?: string }>,
 
+  /** what the editor changed in Sanity: the photographs and the added text sections (set by getDictionary) */
+  photoDoc: {} as Record<string, unknown>,
+  addedDoc: {} as Record<string, unknown>,
+
   /** photograph descriptions, keyed by their English text */
   alts: {} as Record<string, string>,
 };
