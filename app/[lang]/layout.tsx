@@ -49,7 +49,7 @@ type LayoutParams = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: LayoutParams): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { meta } = getDictionary(lang);
+  const { meta } = await getDictionary(lang);
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -74,7 +74,7 @@ export default async function RootLayout({
 }: LayoutParams & { children: React.ReactNode }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const dict = getDictionary(lang);
+  const dict = await getDictionary(lang);
 
   return (
     <html

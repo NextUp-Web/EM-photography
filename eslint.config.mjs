@@ -8,7 +8,7 @@ const config = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   // Les scripts de fabrication et de QA sont des outils Node en CommonJS,
   // hors du périmètre de l’application.
-  { ignores: [".next/**", "node_modules/**", "scripts/**"] },
+  { ignores: [".next/**", "node_modules/**", "scripts/**", "studio/**"] },
 ];
 
 export default config;

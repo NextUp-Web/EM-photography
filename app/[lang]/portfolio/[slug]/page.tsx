@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params) {
   const { lang, slug } = await params;
   const found = getCollection(slug);
   if (!found || !isLocale(lang)) return {};
-  const dict = getDictionary(lang);
+  const dict = await getDictionary(lang);
   const collection = localize(found, dict);
 
   return {
@@ -52,7 +52,7 @@ export default async function CollectionPage({ params }: Params) {
   const found = getCollection(slug);
   if (!found) notFound();
 
-  const dict = getDictionary(lang);
+  const dict = await getDictionary(lang);
   const collection = localize(found, dict);
   const next = localize(getNextCollection(collection.slug), dict);
   const [lead, ...rest] = collection.photos.map((photo) => localizePhoto(photo, dict));
