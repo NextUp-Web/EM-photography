@@ -61,3 +61,24 @@ Après **Publish**, le site se met à jour en environ une minute. Le rôle Sanit
 **Sections de texte ajoutées**
 - Pleine largeur, lues de gauche à droite, affichées en bas de la page choisie (accueil, portfolio, à propos, contact).
 - Chaque section : petit titre, titre, paragraphes (EN | FR) et alignement.
+
+## Aperçu, versions précédentes et sécurité (éditeur à déployer une fois)
+
+Ces aides sont du code : elles demandent de déployer cet éditeur **une seule fois** depuis un ordinateur connecté à Sanity.
+
+```bash
+cd studio
+npm install
+export SANITY_STUDIO_PROJECT_ID=m9rfspm2
+npx sanity login
+npm run deploy   # nom d'adresse proposé : em-photography-editeur
+```
+
+Ce que l'éditeur apporte :
+- **Aperçu** : chaque emplacement montre la photo d'origine du site (lue sur `SANITY_STUDIO_SITE_URL`, par défaut https://em-photography.vercel.app) et la photo importée.
+- **Photo en couleurs** : une photo importée s'affiche telle quelle, jamais en noir et blanc.
+- **Sauvegarder et publier** : à chaque clic, les 2 versions précédentes de chaque texte ou photo modifié sont gardées. Les modifications sont aussi enregistrées automatiquement en brouillon pendant la saisie.
+- **Revenir en arrière, élément par élément** : sous chaque texte, « Versions précédentes » (revenir en EN + FR, EN seul ou FR seul) ; sous chaque photo, « Photos précédentes » (« Remettre celle-ci »). Seul cet élément change.
+- **Double confirmation** avant de retirer une photo, une ligne, une photo ajoutée, une section ou une description.
+- Le document ne peut ni être supprimé, ni dupliqué, ni dépublié.
+- « Annuler mes modifications » et l'historique complet du document restent disponibles en dernier recours.

@@ -1,6 +1,7 @@
 import { defineField, defineType } from "sanity";
 import { PHOTO_GROUPS, type SlotGroup } from "../../lib/sanity/photos";
 import { SECTION_PAGES } from "../../lib/sanity/sections";
+import { historyField } from "./history";
 
 /* ------------------------------------------------------------------
    Photographs and added text sections.
@@ -20,6 +21,15 @@ export const fixedPhoto = defineType({
   title: "Photo (cadre fixe)",
   type: "image",
   options: { hotspot: true },
+  fields: [defineField(historyField("photoVersion") as never)],
+});
+
+export const photoVersion = defineType({
+  name: "photoVersion",
+  title: "Photo précédente",
+  type: "image",
+  options: { hotspot: true },
+  fields: [defineField({ name: "savedAt", title: "Enregistrée le", type: "datetime" })],
 });
 
 export const slotPhoto = defineType({
@@ -34,6 +44,7 @@ export const slotPhoto = defineType({
       description: "Coché : ce cadre disparaît de la galerie.",
       type: "boolean",
     }),
+    defineField(historyField("photoVersion") as never),
   ],
 });
 
@@ -176,4 +187,4 @@ export const addedSectionsField = defineField({
   ),
 });
 
-export const photoTypes = [fixedPhoto, slotPhoto, extraPhoto, textSection];
+export const photoTypes = [photoVersion, fixedPhoto, slotPhoto, extraPhoto, textSection];

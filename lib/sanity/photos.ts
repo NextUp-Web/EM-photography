@@ -189,7 +189,8 @@ export function withEditorPhoto<P extends Photo>(photo: P, photoDoc: Doc): P {
   const found = SLOT_OF.get(photo);
   if (!found) return photo;
   const resolved = resolveImage(slotImage(photoDoc, found.group, found.slot));
-  return resolved ? { ...photo, src: resolved.src, position: resolved.position } : photo;
+    // Her picture is shown as it is: in colour, even where the original frame was monochrome.
+  return resolved ? { ...photo, src: resolved.src, position: resolved.position, bw: false } : photo;
 }
 
 /** True when the editor chose to hide this frame (galleries only). */

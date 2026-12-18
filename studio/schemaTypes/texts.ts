@@ -2,6 +2,7 @@ import { defineField, defineType } from "sanity";
 import { ALT_SOURCES, SECTIONS, STORIES, STORY_FIELDS, humanize, type Node } from "../../lib/sanity/model";
 import { storyKey } from "../../lib/sanity/editable";
 import { stylesField } from "./styles";
+import { historyField } from "./history";
 import { addedSectionsField, photoTypes, photosField } from "./photos";
 
 /* ------------------------------------------------------------------
@@ -11,6 +12,16 @@ import { addedSectionsField, photoTypes, photosField } from "./photos";
    site's own dictionary, so the Studio offers exactly the sentences
    that exist on the site, and nothing else.
    ------------------------------------------------------------------ */
+
+const textVersion = defineType({
+  name: "textVersion",
+  title: "Version précédente d'un texte",
+  type: "object",
+  fields: [
+    defineField({ name: "payload", title: "Texte (EN | FR)", type: "text" }),
+    defineField({ name: "savedAt", title: "Enregistrée le", type: "datetime" }),
+  ],
+});
 
 const pair = (name: string, title: string, of: "string" | "text" | "lines" | "paras") => {
   const side = (code: string, label: string) =>
@@ -24,7 +35,7 @@ const pair = (name: string, title: string, of: "string" | "text" | "lines" | "pa
     title,
     type: "object",
     options: { columns: 2 },
-    fields: [side("en", "Anglais (EN)"), side("fr", "Français (FR)")] as never,
+    fields: [side("en", "Anglais (EN)"), side("fr", "Français (FR)"), historyField("textVersion")] as never,
   });
 };
 
@@ -119,4 +130,4 @@ export const textsType = defineType({
 });
 
 /** Every type, shared ones first — exactly what is deployed. */
-export const schemaTypes = [...pairTypes, altItem, ...photoTypes, textsType];
+export const schemaTypes = [textVersion, ...pairTypes, altItem, ...photoTypes, textsType];

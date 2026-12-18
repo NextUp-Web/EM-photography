@@ -10,10 +10,10 @@
     "seed": "sanity exec scripts/seed.ts --with-user-token"
   },
   "dependencies": {
-    "react": "19.1.1",
-    "react-dom": "19.1.1",
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
     "sanity": "^4.0.0",
-    "styled-components": "^6.1.0"
+    "styled-components": "^6.1.15"
   },
   "devDependencies": {
     "typescript": "5.7.2",
