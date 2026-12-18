@@ -168,13 +168,14 @@ export const en = {
     label: "Portfolio",
     title: "Love, documented.",
     tagline: [
-      "A collection of unscripted moments, thoughtfully composed portraits and the subtle details that give each story its own character.",
-      "An ode to human connection, genuine emotion and the beauty of what is real.",
+      "A collection of unscripted moments, raw emotions and thoughtfully composed imagery, capturing the essence, atmosphere and energy of each story.",
+      "Photographs that invite you to remember not only how it looked, but how it felt.",
     ],
+    storiesLabel: "The stories",
+    stories: ["Weddings", "Couples", "Portraits"],
     photographs: "Photographs",
-    closingLabel: "Get in touch",
+    closingLabel: "Let\u2019s create something timeless",
     closingTitle: ["For the moments", "that remain."],
-    closingBody: "If my way of seeing resonates with yours, I would love to hear your story.",
   },
 
   story: {

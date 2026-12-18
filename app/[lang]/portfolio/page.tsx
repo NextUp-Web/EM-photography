@@ -57,6 +57,18 @@ export default async function PortfolioPage({ params }: PageParams) {
         ))}
       </section>
 
+      {/* ---------- The stories — three words under the title ---------- */}
+      <section className={styles.stories} aria-labelledby="portfolio-stories">
+        <p className="label" id="portfolio-stories">
+          {t.storiesLabel}
+        </p>
+        <ul className={styles.storyList}>
+          {t.stories.map((story) => (
+            <li key={story}>{story}</li>
+          ))}
+        </ul>
+      </section>
+
       {/* ---------- The cascade — three columns on the desktop, two on the
           phone, from margin to margin ---------- */}
       {[desktopColumns, PORTFOLIO_GRID_PHONE].map((columns, layout) => (
@@ -97,7 +109,6 @@ export default async function PortfolioPage({ params }: PageParams) {
           <h2 className={styles.closingTitle} id="portfolio-invite">
             <Lines lines={t.closingTitle} />
           </h2>
-          <p className={styles.closingBody}>{t.closingBody}</p>
           <Link
             href={localizePath("/contact", lang)}
             className={`btn btn-light ${styles.closingCta}`}

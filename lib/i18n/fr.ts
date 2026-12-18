@@ -176,13 +176,14 @@ export const fr: Dictionary = {
     label: "Portfolio",
     title: "L’amour, saisi sur le vif.",
     tagline: [
-      "Une collection d’instants spontanés, de portraits soigneusement composés et de détails subtils qui donnent à chaque histoire son caractère.",
-      "Une ode aux liens humains, aux émotions sincères et à la beauté de ce qui est vrai.",
+      "Une collection d’instants spontanés, d’émotions brutes et d’images soigneusement composées, qui saisissent l’essence, l’atmosphère et l’énergie de chaque histoire.",
+      "Des photographies qui invitent à se souvenir non seulement de ce que l’on a vu, mais de ce que l’on a ressenti.",
     ],
+    storiesLabel: "Les histoires",
+    stories: ["Mariages", "Couples", "Portraits"],
     photographs: "Photographies",
-    closingLabel: "Prenons contact",
+    closingLabel: "Créons ensemble quelque chose d’intemporel",
     closingTitle: ["Pour les instants", "qui restent."],
-    closingBody: "Si mon regard fait écho à votre sensibilité, j’aimerais découvrir votre histoire.",
   },
 
   story: {
