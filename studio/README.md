@@ -82,3 +82,14 @@ Ce que l'éditeur apporte :
 - **Double confirmation** avant de retirer une photo, une ligne, une photo ajoutée, une section ou une description.
 - Le document ne peut ni être supprimé, ni dupliqué, ni dépublié.
 - « Annuler mes modifications » et l'historique complet du document restent disponibles en dernier recours.
+
+## Aperçu du site à côté de l'éditeur (onglet « Presentation »)
+
+Dans l'éditeur, l'onglet **Presentation** affiche le site à droite et le formulaire à gauche. Les modifications (non publiées) apparaissent sur le site toutes les ~2,5 secondes ; un clic sur un texte du site ouvre son champ.
+
+À faire une seule fois :
+1. Sanity → projet EM Photography → **API → Tokens → Add API token** : rôle **Viewer** (lecture seule).
+2. Vercel → projet em-photography → **Settings → Environment Variables** : `SANITY_API_READ_TOKEN` = cette clé (Production et Preview). Redéployer.
+
+Sans cette clé, le site fonctionne normalement ; seul l'aperçu est désactivé.
+Le site public n'est pas modifié : l'aperçu n'est activé que pour la personne qui l'ouvre depuis l'éditeur.

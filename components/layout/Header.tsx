@@ -8,7 +8,8 @@ import TopLink from "@/components/ui/TopLink";
 import NavPanel from "./MobileMenu";
 import LanguageSwitch from "./LanguageSwitch";
 import { NAV } from "@/lib/data";
-import { localizePath, stripLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { localizePath, stripLocale, type Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/en";
 import styles from "./Header.module.css";
 import { tx } from "@/lib/sanity/tx";
 

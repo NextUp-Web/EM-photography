@@ -3,6 +3,9 @@ import { Bodoni_Moda, Cormorant_Garamond, Montserrat } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { draftMode } from "next/headers";
+import PreviewBridge from "@/components/PreviewBridge";
 import { SITE_URL } from "@/lib/data";
 import { LOCALES, alternatesFor, getDictionary, isLocale } from "@/lib/i18n";
 import { getStyleSheet } from "@/lib/sanity/styles";
@@ -91,6 +94,11 @@ export default async function RootLayout({
         <Header lang={lang} common={dict.common} />
         <main id="main">{children}</main>
         <Footer lang={lang} common={dict.common} />
+        {(await draftMode()).isEnabled ? (
+          <Suspense fallback={null}>
+            <PreviewBridge />
+          </Suspense>
+        ) : null}
       </body>
     </html>
   );

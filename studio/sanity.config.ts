@@ -1,5 +1,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { defineDocuments, defineLocations, presentationTool } from "sanity/presentation";
+import { SITE_URL } from "./lib/originals";
 import { schemaTypes } from "./schemaTypes/texts";
 import { PairInput } from "./components/PairInput";
 import { PhotoInput } from "./components/PhotoInput";
@@ -47,6 +49,44 @@ export default defineConfig({
   projectId,
   dataset,
   plugins: [
+    // The site on the right, the words and photos on the left: a change shows as it is typed.
+    presentationTool({
+      previewUrl: {
+        initial: SITE_URL,
+        previewMode: { enable: "/api/draft/enable", disable: "/api/draft/disable" },
+      },
+      resolve: {
+        // Whatever page is shown, the editor on the left opens the one document of the site.
+        mainDocuments: defineDocuments([
+          {
+            route: [
+              "/",
+              "/fr",
+              "/portfolio",
+              "/fr/portfolio",
+              "/portfolio/:slug",
+              "/fr/portfolio/:slug",
+              "/about",
+              "/fr/about",
+              "/contact",
+              "/fr/contact",
+            ],
+            filter: '_id == "site-texts"',
+          },
+        ]),
+        locations: {
+          texts: defineLocations({
+            locations: [
+              { title: "Accueil", href: "/" },
+              { title: "Accueil (FR)", href: "/fr" },
+              { title: "Portfolio", href: "/portfolio" },
+              { title: "À propos", href: "/about" },
+              { title: "Contact", href: "/contact" },
+            ],
+          }),
+        },
+      },
+    }),
     structureTool({
       structure: (S) =>
         S.list()
