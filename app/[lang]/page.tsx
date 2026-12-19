@@ -72,6 +72,9 @@ export default async function HomePage({ params }: PageParams) {
         <span className={styles.rule} aria-hidden="true" />
       </section>
 
+      {/* ---------- Place — one line between Philosophy and Approach ---------- */}
+      <p className={`label ${styles.place}`} {...tx("home.place")}><Rich text={t.place} /></p>
+
       {/* ---------- Approach — two frames, then text ---------- */}
       <section
         className={`${styles.split} ${styles.splitReverse}`}
@@ -98,10 +101,11 @@ export default async function HomePage({ params }: PageParams) {
             <Lines lines={t.approachTitle} />
           </h2>
           <span className={styles.rule} aria-hidden="true" />
-          <p className={styles.lead} {...tx("home.approachLead")}>
-            <Lines lines={t.approachLead} />
-          </p>
-          <p className={styles.body} {...tx("home.approachBody")}><Rich text={t.approachBody} /></p>
+          {t.approachBody.map((paragraph) => (
+            <p key={paragraph} className={styles.body} {...tx("home.approachBody")}>
+              <Rich text={paragraph} />
+            </p>
+          ))}
           <Link href={localizePath("/portfolio", lang)} className={`btn btn-dark ${styles.cta}`} {...tx("home.viewPortfolio")}>
             <Rich text={t.viewPortfolio} />
           </Link>
@@ -127,6 +131,7 @@ export default async function HomePage({ params }: PageParams) {
           <p className="label" id="stories" {...tx("home.storiesLabel")}>
             <Rich text={t.storiesLabel} />
           </p>
+          <h2 className={styles.title} {...tx("home.storiesTitle")}><Rich text={t.storiesTitle} /></h2>
           <p className={styles.body} {...tx("home.storiesBody")}><Rich text={t.storiesBody} /></p>
         </div>
 
@@ -134,6 +139,12 @@ export default async function HomePage({ params }: PageParams) {
           photos={galleryPhotos(SELECTED_STORIES, dict, ["selected"])}
           labels={dict.gallery}
         />
+
+        <div className={styles.storiesFoot}>
+          <Link href={localizePath("/portfolio", lang)} className={`btn btn-dark ${styles.cta}`} {...tx("home.storiesCta")}>
+            <Rich text={t.storiesCta} />
+          </Link>
+        </div>
       </section>
 
       {/* ---------- About — a frame, then the text ---------- */}
@@ -152,7 +163,11 @@ export default async function HomePage({ params }: PageParams) {
             <Lines lines={t.aboutTitle} />
           </h2>
           <span className={styles.rule} aria-hidden="true" />
-          <p className={styles.body} {...tx("home.aboutBody")}><Rich text={t.aboutBody} /></p>
+          {t.aboutBody.map((paragraph) => (
+            <p key={paragraph} className={styles.body} {...tx("home.aboutBody")}>
+              <Rich text={paragraph} />
+            </p>
+          ))}
           <Link href={localizePath("/about", lang)} className={`btn btn-dark ${styles.cta}`} {...tx("home.moreAboutMe")}>
             <Rich text={t.moreAboutMe} />
           </Link>
@@ -187,11 +202,9 @@ export default async function HomePage({ params }: PageParams) {
             <br />
             <em className={styles.inviteEm} {...tx("home.inviteTitleEm")}><Rich text={t.inviteTitleEm} /></em>
           </h2>
-          <p className={`label ${styles.inviteTags}`} {...tx("home.inviteTags")}>
-            <Dotted items={t.inviteTags} dotClass={styles.inviteDot} />
-          </p>
-          <Link href={localizePath("/contact", lang)} className={`btn btn-light ${styles.inviteCta}`} {...tx("common.enquire")}>
-            {dict.common.enquire}
+          <p className={`label ${styles.inviteTags}`} {...tx("home.inviteText")}><Rich text={t.inviteText} /></p>
+          <Link href={localizePath("/contact", lang)} className={`btn btn-light ${styles.inviteCta}`} {...tx("home.inviteCta")}>
+            <Rich text={t.inviteCta} />
           </Link>
         </div>
         <p className={`label ${styles.inviteLocation}`} {...tx("home.inviteLocation")}>

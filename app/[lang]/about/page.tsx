@@ -52,7 +52,11 @@ export default async function AboutPage({ params }: PageParams) {
             <Rich text={t.lead[0]} />
             <br className={styles.wide} /> <Rich text={t.lead[1]} />
           </p>
-          <p className={styles.body} {...tx("about.body")}><Rich text={t.body} /></p>
+          {t.body.map((paragraph) => (
+            <p key={paragraph} className={styles.body} {...tx("about.body")}>
+              <Rich text={paragraph} />
+            </p>
+          ))}
         </div>
 
         {/* One tall frame, and a smaller one laid over its lower right corner,
@@ -102,10 +106,11 @@ export default async function AboutPage({ params }: PageParams) {
       {/* ---------- Ivory statement ---------- */}
       <section className="panel">
         <p className={styles.panelQuote} {...tx("about.panelText")}><Rich text={t.panelText} /></p>
-        <p className={styles.panelMeta} {...tx("about.panelMeta")}>
-          <span className={styles.metaLine}><Rich text={t.panelMeta[0]} /></span>{" "}
-          <span className={styles.metaLine}><Rich text={t.panelMeta[1]} /></span>
-        </p>
+        {t.panelMeta.map((paragraph) => (
+          <p key={paragraph} className={styles.panelMeta} {...tx("about.panelMeta")}>
+            <Rich text={paragraph} />
+          </p>
+        ))}
       </section>
 
       {/* ---------- One large vertical frame, centred ---------- */}
@@ -123,9 +128,8 @@ export default async function AboutPage({ params }: PageParams) {
           <span className={styles.phrase}><Rich text={t.inviteTitle[0]} /></span>{" "}
           <span className={styles.phrase}><Rich text={t.inviteTitle[1]} /></span>
         </h2>
-        <p className={`${styles.body} ${styles.inviteNote}`} {...tx("about.inviteNote")}><Rich text={t.inviteNote} /></p>
-        <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.cta}`} {...tx("common.enquire")}>
-          {dict.common.enquire}
+        <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.cta}`} {...tx("about.cta")}>
+          <Rich text={t.cta} />
         </Link>
       </section>
       <AddedSections dict={dict} page="about" />

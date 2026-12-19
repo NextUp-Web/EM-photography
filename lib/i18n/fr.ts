@@ -17,6 +17,9 @@ export const fr: Dictionary = {
     siteDescription:
       "Photographie de mariage documentaire et éditoriale, en Suisse et dans toute l’Europe. Des images sincères, intimes et intemporelles pour les histoires d’amour d’aujourd’hui.",
     ogLocale: "fr_CH",
+    experienceTitle: "Expérience | EM Photography",
+    experienceDescription:
+      "Des collections pensées pour célébrer à votre manière — mariages, élopements, mariages civils, portraits et histoires d’amour.",
     portfolioTitle: "Portfolio | EM Photography",
     portfolioDescription:
       "L’amour, tel qu’il est — une sélection de mariages et d’histoires de couples en Suisse, en Italie et dans toute l’Europe.",
@@ -32,7 +35,13 @@ export const fr: Dictionary = {
 
   common: {
     skipToContent: "Aller au contenu",
-    nav: { home: "Accueil", portfolio: "Portfolio", about: "À propos", contact: "Contact" },
+    nav: {
+      home: "Accueil",
+      portfolio: "Portfolio",
+      experience: "Expérience",
+      about: "À propos",
+      contact: "Contact",
+    },
     primaryNav: "Navigation principale",
     footerNav: "Navigation du pied de page",
     openMenu: "Ouvrir le menu",
@@ -54,29 +63,109 @@ export const fr: Dictionary = {
   home: {
     heroLabel: "EM Photography",
     philosophyLabel: "Philosophie",
+    /* kept in English, at the client's request */
     philosophyTitle: ["Where refined imagery", "meets genuine emotion."],
-    approachLabel: "Approche",
-    approachTitle: ["Pour tout ce que les mots", "ne sauraient dire."],
-    approachLead: ["Les détails discrets.", "Les instants qui se jouent entre deux."],
-    approachBody:
-      "Je photographie les histoires avec une sensibilité documentaire et un regard éditorial raffiné — attentive aux gestes subtils, aux expressions fugaces et aux détails qui façonnent discrètement la journée.",
-    viewPortfolio: "Voir le portfolio",
-    panelOneLines: ["Pour celles et ceux qui aiment les photographies", "qui en révèlent davantage à mesure qu’on les regarde."],
+    place: "Basée à Lausanne \u2022 Disponible dans le monde entier",
+    approachLabel: "Mon approche",
+    approachTitle: ["Pour tout ce que les mots", "ne sauraient exprimer."],
+    approachBody: [
+      "Les regards furtifs, les mains qui se cherchent, les éclats de rire qui résonnent dans une pièce. Souvent, les plus beaux instants sont ceux que rien ne laissait prévoir.",
+      "Ancrée dans le reportage documentaire et empreinte d’une subtile sensibilité éditoriale, mon approche consiste à saisir la vie telle qu’elle se déroule, avec une attention particulière à la lumière, à la composition et aux petits détails.",
+      "J’aspire à créer des images intemporelles qui préservent non seulement l’essence d’un instant, mais aussi l’émotion de l’avoir vécu.",
+    ],
+    viewPortfolio: "Découvrir mon travail",
+    panelOneLines: [
+      "Pour celles et ceux qui aiment les photographies",
+      "qui en révèlent davantage à mesure qu’on les regarde.",
+    ],
     panelOneMeta: "La beauté de regarder de plus près.",
-    storiesLabel: "Sélection d’histoires",
+    storiesLabel: "Histoires choisies",
+    storiesTitle: "Des histoires à garder en mémoire.",
     storiesBody:
-      "Une collection d’images naturelle, pensée avec soin et profondément liée à l’atmosphère de votre célébration — qui se dévoile chapitre après chapitre, chacun avec son propre rythme et sa propre émotion.",
-    aboutLabel: "À propos",
-    aboutTitle: ["Une attention discrète", "à ce qui demeure."],
-    aboutBody:
-      "Sensible aux photographies qui portent quelque chose au-delà de l’instant — un lien, une présence, une manière d’être ensemble. Je cherche à créer des images sincères et naturelles, fidèles aux personnes qu’elles montrent et à ce qui comptait vraiment à cet instant.",
-    moreAboutMe: "Quelques mots sur moi",
-    panelTwoText: "Photographier l’amour dans ce qu’il a de plus doux.",
-    panelTwoMeta: ["Documentary presence. Editorial sensibility.", "Deeply felt."],
-    inviteTitle: ["Créons ensemble", "quelque chose"],
-    inviteTitleEm: "qui compte.",
-    inviteTags: ["Mariages", "Histoires d’amour", "Portraits"],
+      "Chaque histoire possède sa propre beauté. Des instants de complicité aux émotions les plus spontanées, chaque photographie s’inscrit dans un récit plus vaste : des souvenirs précieux, à retrouver et à revivre longtemps après que l’instant s’est envolé.",
+    storiesCta: "Découvrir le portfolio",
+    aboutLabel: "Derrière l’objectif",
+    aboutTitle: ["La beauté des choses", "en apparence ordinaires."],
+    aboutBody: [
+      "À l’origine d’EM Photography, il y a une fascination pour les liens humains, les instants éphémères et la beauté du quotidien.",
+      "Basée à Lausanne, en Suisse, je cultive un regard sensible et curieux, attiré par des images à la fois sincères et soigneusement composées.",
+      "Créer des photographies dans lesquelles vous vous reconnaissez pleinement, voilà ce qui anime mon travail.",
+    ],
+    moreAboutMe: "En savoir plus sur moi",
+    panelTwoText: "Saisir la beauté de l’amour à l’état pur.",
+    panelTwoMeta: ["Un instant suspendu dans le temps,", "un souvenir pour l’éternité."],
+    inviteTitle: ["Créons ensemble", "des souvenirs"],
+    inviteTitleEm: "qui ont du sens.",
+    inviteText: "Pour les célébrations, les liens et les chapitres de vie dont vous souhaitez garder une trace.",
+    inviteCta: "Me contacter",
     inviteLocation: ["Lausanne", "Suisse", "Europe"],
+  },
+
+  experience: {
+    heroLabel: "Des collections pensées pour célébrer à votre manière",
+    title: ["Des collections pensées", "pour célébrer à votre manière."],
+    collections: [
+      {
+        number: "01",
+        title: ["Mariages"],
+        from: "À partir de CHF 2’100.-",
+        body: [
+          "Un mariage est fait des instants que l’on attend — et de tous ceux que l’on n’aurait jamais pu imaginer. L’impatience avant de se retrouver, un regard échangé à travers la pièce, la main qui cherche l’autre, les rires qui s’emparent de la table. Je photographie la journée telle qu’elle se déroule, en préservant l’atmosphère, l’énergie et ces instants merveilleusement imparfaits qui rendent la célébration unique. Il en résulte une collection à la fois soignée et vivante — un reflet sincère de ce que vous avez ressenti.",
+        ],
+        note: "Pour ces instants qui passent si vite et restent en nous pour toujours.",
+      },
+      {
+        number: "02",
+        title: ["Elopements &", "mariages intimes"],
+        from: "À partir de CHF 1’200.-",
+        body: [
+          "Les célébrations intimes donnent à chaque émotion une présence plus forte. Qu’il s’agisse de vous deux, loin de chez vous, ou de quelques proches réunis autour d’une même table, les petits mariages laissent place à la spontanéité, à la présence et à une journée entièrement façonnée autour de vous. Les émotions silencieuses semblent souvent plus proches encore — une voix qui tremble pendant les vœux, des larmes qui surgissent sans prévenir, le silence juste avant une étreinte. Je photographie tout cela avec sensibilité, pour des images profondément ancrées dans ce que cette journée vous a fait ressentir.",
+        ],
+        note: "Une célébration plus intime, où rien n’est petit dans ce que l’on ressent.",
+      },
+      {
+        number: "03",
+        title: ["Mariages civils"],
+        from: "À partir de CHF 850.-",
+        body: [
+          "Les mariages civils possèdent un charme qui leur est propre : intimes, spontanés et souvent d’une élégante simplicité. L’attente nerveuse devant la mairie, les regards échangés pendant la cérémonie, les embrassades sur les marches, la promenade dans des rues familières ou le verre levé ensemble ensuite : ces quelques heures peuvent contenir toute une histoire. J’y apporte le même soin qu’à une journée de mariage complète, en mêlant observation spontanée et portraits composés pour créer une collection concise, naturelle, élégante et fidèle à ceux qui en sont le cœur.",
+        ],
+        note: "Quelques heures peuvent raconter toute une histoire.",
+      },
+      {
+        number: "04",
+        title: ["Portraits & histoires d’amour"],
+        from: "À partir de CHF 290.-",
+        body: [
+          "Il n’est pas toujours nécessaire d’attendre une occasion particulière pour immortaliser un chapitre de sa vie. Une demande en mariage, des fiançailles, l’attente d’un enfant, la complicité familiale ou simplement l’envie de garder une trace du présent.",
+          "Chaque séance se construit autour de vous, dans un lieu, un rythme et une atmosphère qui vous ressemblent, laissant place à la spontanéité, au mouvement et à la sincérité des émotions, tout en apportant un regard soigné à l’art du portrait.",
+          "À travers un accompagnement délicat et une attention particulière à la lumière et à la composition, je crée des images à la fois raffinées et authentiques, qui révèlent votre singularité et la beauté des liens qui vous unissent.",
+        ],
+        note: "Pour ces chapitres de vie que l’on souhaite garder précieusement.",
+      },
+    ],
+    processLabel: "Le déroulement",
+    steps: [
+      {
+        title: "Faisons connaissance",
+        body: "Toute histoire commence par une conversation. Parlez-moi de vous, de vos projets et des souvenirs que vous souhaitez préserver. Ensemble, nous trouverons la collection qui vous correspond.",
+      },
+      {
+        title: "Une expérience à votre image",
+        body: "Du choix du lieu aux plus petits détails, nous imaginons une expérience qui vous ressemble, préparée avec soin sans jamais être trop orchestrée.",
+      },
+      {
+        title: "Vivez pleinement l’instant",
+        body: "Profitez de ces moments en toute sérénité. Je photographie ce qui se déroule, vous guide avec douceur lorsque c’est nécessaire et laisse les émotions s’exprimer librement.",
+      },
+      {
+        title: "Des souvenirs à garder",
+        body: "Votre histoire prend forme dans une collection de photographies soigneusement sélectionnées et retouchées : des souvenirs à redécouvrir, à chérir et à inscrire dans votre histoire personnelle.",
+      },
+    ],
+    closingTitle: ["Quand le reportage documentaire", "rencontre la sensibilité éditoriale."],
+    closingBody: "Préserver ce que l’on a vu, ce que l’on a ressenti et tout ce que les mots ne sauraient retenir.",
+    closingCta: "Demander le guide des tarifs",
   },
 
   gallery: {
@@ -86,11 +175,16 @@ export const fr: Dictionary = {
 
   portfolio: {
     label: "Portfolio",
-    title: "L’amour, tel qu’il est.",
-    tagline: ["Là où se rencontrent l’émotion,", "l’atmosphère et un regard raffiné."],
+    title: "L’amour, saisi sur le vif.",
+    tagline: [
+      "Une collection d’instants spontanés, d’émotions brutes et d’images soigneusement composées, qui saisissent l’essence, l’atmosphère et l’énergie de chaque histoire.",
+      "Des photographies qui invitent à se souvenir non seulement de ce que l’on a vu, mais de ce que l’on a ressenti.",
+    ],
+    storiesLabel: "Les histoires",
+    stories: ["Mariages", "Couples", "Portraits"],
     photographs: "Photographies",
     closingLabel: "Créons ensemble quelque chose d’intemporel",
-    closingTitle: ["Pour les instants", "qui demeurent."],
+    closingTitle: ["Pour les instants", "qui restent."],
   },
 
   story: {
@@ -99,34 +193,43 @@ export const fr: Dictionary = {
   },
 
   about: {
-    label: "À propos",
-    title: ["Une attention discrète", "à ce qui demeure."],
-    lead: ["Je suis Emra, la photographe", "derrière EM PHOTOGRAPHY."],
-    body:
-      "Basée à Lausanne et travaillant dans toute la Suisse, je suis sensible aux photographies qui portent quelque chose au-delà de l’instant — un lien, une présence, une manière d’être ensemble.",
-    traceTitle: ["Plus qu’un souvenir", "de la journée,", "une trace de ce qu’elle", "vous a fait ressentir."],
-    traceBody: [
-      "Inspirée par la lumière naturelle, les liens sincères et la beauté de ce qui passe souvent inaperçu, je photographie avec une attention particulière à l’atmosphère, au rythme et à la présence.",
-      "Je travaille de manière intuitive et avec discrétion — en observant attentivement, en guidant avec douceur lorsque c’est nécessaire et en préservant ce qui vous ressemble.",
+    label: "Derrière l’objectif",
+    title: ["Un regard attentif", "à ce qui demeure."],
+    lead: ["Emra, photographe et", "créatrice d’EM Photography."],
+    body: [
+      "Basée à Lausanne, en Suisse, je suis sensible à la capacité des photographies à préserver des instants qui, sans elles, ne seraient bientôt que de lointains souvenirs.",
+      "J’ai toujours trouvé de la beauté dans les petites choses : la lumière qui traverse une pièce, un geste familier, l’atmosphère d’un lieu ou cette complicité silencieuse entre deux personnes.",
+      "La photographie réunit ces fascinations. Elle m’invite à observer le monde avec attention et à conserver quelque chose de sa beauté éphémère.",
     ],
-    panelText: "Saisir l’émotion, telle qu’elle a été vécue.",
-    panelMeta: ["Intention dans le regard. Une approche sensible.", "Des images faites pour durer."],
+    traceTitle: ["L’art de rendre", "l’éphémère intemporel."],
+    traceBody: [
+      "À mes yeux, photographier ne se résume pas à créer de belles images. C’est préserver une part de ce que nous sommes, des personnes que nous aimons et des instants qui façonnent notre histoire.",
+      "Mon approche est avant tout documentaire, avec une légère influence éditoriale. J’observe attentivement, je vous guide avec douceur lorsque cela s’y prête et je laisse place à l’imprévu, des gestes les plus discrets aux manifestations de joie les plus éclatantes.",
+      "Je considère les photographies comme un héritage intime : des fragments de vie à chérir, à redécouvrir et à transmettre de génération en génération, porteurs d’autant de sens dans plusieurs décennies qu’aujourd’hui.",
+    ],
+    panelText:
+      "Le café est absolument non négociable, il y a toujours de la place pour un parfum de plus, et la découverte de nouveaux horizons est pour moi une source inépuisable d’inspiration.",
+    panelMeta: [
+      "Les petites pattes occupent une place immense dans mon cœur, et je ne cesserai jamais d’être fascinée par la douceur des dernières lueurs du jour.",
+      "Ces petites choses en disent peut-être long sur ma façon de voir le monde : avec curiosité, sensibilité et un amour de la beauté dans ce qu’elle a de plus simple.",
+    ],
     verticalLabel: "Un couple marchant sous une loggia de pierre",
-    inviteTitle: ["Si mon approche vous ressemble,", "je serais ravie de découvrir votre histoire."],
-    inviteNote:
-      "Indiquez-moi votre date, le lieu et vos projets : je vous répondrai avec mes disponibilités et les prochaines étapes.",
+    inviteTitle: ["Si mon regard fait écho au vôtre,", "j’aimerais découvrir votre histoire."],
+    cta: "Me contacter",
   },
 
   contact: {
-    label: "Prendre contact",
-    title: ["Dites-moi ce que vous", "souhaitez garder en mémoire."],
+    label: "Prenons contact",
+    title: ["Racontez-moi ce dont vous", "souhaitez vous souvenir."],
     lead:
-      "J’aimerais découvrir ce que vous imaginez — où cela se déroulera, qui sera présent et ce qui compte le plus pour vous, qu’il s’agisse d’un mariage, d’une célébration intime ou simplement d’un chapitre de votre vie que vous souhaitez préserver.",
+      "J’aimerais découvrir ce que vous imaginez — le lieu, les personnes qui seront à vos côtés et ce qui compte véritablement pour vous. Qu’il s’agisse d’un mariage, d’une célébration intimiste ou simplement d’un chapitre de vie dont vous souhaitez garder une trace.",
     photoLabel: "Un couple sur la terrasse au-dessus du lac",
-    formLabel: "Parlez-moi de votre projet",
-    formTitle: "Une photographie pensée avec soin pour les moments qui comptent.",
-    formBody:
-      "Chaque célébration a son propre rythme. Parlez-moi de ce que vous préparez, de ce qui compte pour vous et de l’atmosphère qui vous attire. À partir de là, je construirai le reportage avec soin et intention.",
+    formLabel: "Partagez votre vision",
+    formTitle: "Un regard sensible sur les instants qui comptent.",
+    formBody: [
+      "Chaque histoire a son propre rythme. Parlez-moi de vos projets, de l’atmosphère qui vous inspire et de ce que vous imaginez pour vos photographies.",
+      "À partir de là, je façonnerai avec soin et sensibilité une expérience photographique qui vous ressemble.",
+    ],
   },
 
   form: {
@@ -136,8 +239,8 @@ export const fr: Dictionary = {
     date: "Date du mariage / de la séance *",
     dateMissing: "Veuillez choisir une date",
     location: "Ville / lieu de réception *",
-    interest: "Prestation *",
-    pleaseSelect: "Veuillez choisir",
+    interest: "Qu’avez-vous en tête ? *",
+    pleaseSelect: "Choisir votre prestation",
     message: "Parlez-moi un peu de votre histoire *",
     responseTime: "Réponse sous 24 heures",
     send: "Envoyer la demande",
@@ -145,13 +248,12 @@ export const fr: Dictionary = {
     sent: "Merci — votre message est bien parti. Je réponds personnellement à chaque demande, sous 24 heures.",
     failed: "Le message n’a pas pu être envoyé. Écrivez-moi directement à",
     interests: {
-      Wedding: "Mariage",
-      Engagement: "Fiançailles",
-      Couple: "Couple",
-      Maternity: "Maternité",
-      Family: "Famille",
-      Portrait: "Portrait",
-      Others: "Autres",
+      "Wedding / Civil Ceremony": "Mariage / Mariage civil",
+      Elopement: "Elopement",
+      "Proposal / Engagement": "Demande en mariage / Fiançailles",
+      "Couple Session": "Séance en couple",
+      "Portrait Session": "Séance de portrait",
+      Other: "Autre",
     },
   },
 

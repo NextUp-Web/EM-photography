@@ -11,6 +11,7 @@ const SECTION_TITLES: Record<string, string> = {
   meta: "Google",
   common: "Menu/boutons",
   home: "Accueil",
+  experience: "Experience",
   gallery: "Galerie",
   portfolio: "Portfolio",
   story: "Reportages",
@@ -30,7 +31,8 @@ function targetTitle(path: string): string {
     value = story ? (story.en as Record<string, Json>)[parts[2]] : undefined;
   } else {
     value = parts.reduce<Json | undefined>(
-      (node, key) => (node && typeof node === "object" && !Array.isArray(node) ? (node as Record<string, Json>)[key] : undefined),
+      (node, key) =>
+        Array.isArray(node) ? node[Number(key)] : node && typeof node === "object" ? (node as Record<string, Json>)[key] : undefined,
       en as unknown as Json,
     );
   }

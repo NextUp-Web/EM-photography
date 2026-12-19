@@ -1,5 +1,14 @@
 import type { Photo } from "../data";
-import { COLLECTIONS, PHOTOS, PORTFOLIO_CLOSING, PORTFOLIO_GRID, SELECTED_STORIES } from "../data";
+import {
+  COLLECTIONS,
+  EXPERIENCE_CLOSING,
+  EXPERIENCE_COLLECTIONS,
+  EXPERIENCE_HERO,
+  PHOTOS,
+  PORTFOLIO_CLOSING,
+  PORTFOLIO_GRID,
+  SELECTED_STORIES,
+} from "../data";
 import { storyKey } from "./editable";
 
 /* ------------------------------------------------------------------
@@ -80,6 +89,20 @@ export const PHOTO_GROUPS: SlotGroup[] = [
       photo,
       hideable: true,
     })),
+  },
+  {
+    path: ["experience"],
+    title: "Page Experience — photos fixes",
+    slots: [
+      { field: "hero", title: `Photo d'ouverture — ${glance(EXPERIENCE_HERO)}`, photo: EXPERIENCE_HERO, hideable: false },
+      ...EXPERIENCE_COLLECTIONS.map((photo, i) => ({
+        field: `c${i + 1}`,
+        title: `Collection ${i + 1} — ${glance(photo)}`,
+        photo,
+        hideable: false,
+      })),
+      { field: "closing", title: `Grande photo de fin — ${glance(EXPERIENCE_CLOSING)}`, photo: EXPERIENCE_CLOSING, hideable: false },
+    ],
   },
   named("about"),
   named("contact"),

@@ -32,14 +32,23 @@ function kindOf(value: Json): Kind | null {
   return null;
 }
 
-function walk(enValue: Record<string, Json>, frValue: Record<string, Json> | undefined): Node[] {
+function walk(enValue: Record<string, Json>, frValue: Record<string, Json> | undefined, top = false): Node[] {
   const nodes: Node[] = [];
   for (const [name, value] of Object.entries(enValue)) {
-    if (SKIP.has(name) || typeof value === "function") continue;
+    if ((top && SKIP.has(name)) || typeof value === "function") continue;
     const kind = kindOf(value);
     const other = frValue?.[name];
     if (kind) {
       nodes.push({ name, kind, en: value, fr: other ?? value });
+    } else if (Array.isArray(value) && value.length > 0 && value.every((v) => v && typeof v === "object" && !Array.isArray(v))) {
+      /* a list of blocks (collections, steps): one group per item, named by its position */
+      const others = Array.isArray(other) ? other : [];
+      const children = value.map<Node>((item, index) => ({
+        name: String(index),
+        kind: "group",
+        children: walk(item as Record<string, Json>, others[index] as Record<string, Json> | undefined),
+      }));
+      nodes.push({ name, kind: "group", children });
     } else if (value && typeof value === "object" && !Array.isArray(value)) {
       const children = walk(value, (other && typeof other === "object" ? other : undefined) as Record<string, Json> | undefined);
       if (children.length) nodes.push({ name, kind: "group", children });
@@ -49,7 +58,7 @@ function walk(enValue: Record<string, Json>, frValue: Record<string, Json> | und
 }
 
 /** Every editable section of the dictionary, as a tree. */
-export const SECTIONS: Node[] = walk(en as unknown as Record<string, Json>, fr as unknown as Record<string, Json>);
+export const SECTIONS: Node[] = walk(en as unknown as Record<string, Json>, fr as unknown as Record<string, Json>, true);
 
 /** The stories: name, place, date and opening, in each language. */
 export const STORY_FIELDS = ["name", "place", "date", "intro"] as const;

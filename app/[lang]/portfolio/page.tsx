@@ -80,10 +80,25 @@ export default async function PortfolioPage({ params }: PageParams) {
           <Rich text={t.title} />
         </h1>
         <span className={styles.rule} aria-hidden="true" />
-        <p className={`label ${styles.tagline}`} {...tx("portfolio.tagline")}>
-          <Rich text={t.tagline[0]} />
-          <br className={styles.wide} /> <Rich text={t.tagline[1]} />
+        {t.tagline.map((paragraph) => (
+          <p key={paragraph} className={styles.tagline} {...tx("portfolio.tagline")}>
+            <Rich text={paragraph} />
+          </p>
+        ))}
+      </section>
+
+      {/* ---------- The stories — three words under the title ---------- */}
+      <section className={styles.stories} aria-labelledby="portfolio-stories">
+        <p className="label" id="portfolio-stories" {...tx("portfolio.storiesLabel")}>
+          <Rich text={t.storiesLabel} />
         </p>
+        <ul className={styles.storyList}>
+          {t.stories.map((story) => (
+            <li key={story} {...tx("portfolio.stories")}>
+              <Rich text={story} />
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ---------- The cascade — three columns on the desktop, two on the

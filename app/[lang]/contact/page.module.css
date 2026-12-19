@@ -60,6 +60,10 @@
   color: var(--color-body);
 }
 
+.body + .body {
+  margin-top: var(--step-s);
+}
+
 /* The opening block — label, title and lead — centred. */
 .centred {
   text-align: center;

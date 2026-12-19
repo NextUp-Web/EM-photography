@@ -157,14 +157,12 @@
   padding-left: 0.3em;
   line-height: 1.6;
   text-transform: uppercase;
-  white-space: nowrap;
+  max-width: 62ch;
+  margin-inline: auto;
   color: #45413c;
 }
 
-/* "Made to remain." on a line of its own, both lines centred */
-.metaLine {
-  display: block;
-}
+
 
 /* ---------- One large vertical frame, centred ---------- */
 
@@ -185,6 +183,10 @@
   max-width: 46ch;
   margin: var(--step-m) auto 0;
   text-wrap: balance;
+}
+
+.panelMeta + .panelMeta {
+  margin-top: var(--step-s);
 }
 
 .cta {
@@ -224,7 +226,9 @@
   /* the two lines beneath stay two lines on the phone: the longer one
      sets its size to fit the width */
   .panelMeta {
-    font-size: min(0.5265rem, (100vw - 80px) / 45);
+    font-size: 0.5265rem;
+    letter-spacing: 0.22em;
+    line-height: 1.9;
   }
 
   .portrait {

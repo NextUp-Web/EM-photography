@@ -62,7 +62,11 @@ export default async function ContactPage({ params }: PageParams) {
         <h2 className={`${styles.title} ${styles.caps}`} id="enquiry" {...tx("contact.formTitle")}>
           <Rich text={t.formTitle} />
         </h2>
-        <p className={styles.body} {...tx("contact.formBody")}><Rich text={t.formBody} /></p>
+        {t.formBody.map((paragraph) => (
+          <p key={paragraph} className={styles.body} {...tx("contact.formBody")}>
+            <Rich text={paragraph} />
+          </p>
+        ))}
 
         <div className={styles.form}>
           <ContactForm labels={dict.form} calendar={dict.datePicker} />

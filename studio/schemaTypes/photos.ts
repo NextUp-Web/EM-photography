@@ -165,6 +165,7 @@ export const photosField = defineField({
 
 const PAGE_TITLES: Record<string, string> = {
   home: "Page Accueil",
+  experience: "Page Experience",
   portfolio: "Page Portfolio",
   about: "Page À propos",
   contact: "Page Contact",

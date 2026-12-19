@@ -9,7 +9,7 @@ import type { Dictionary } from "../i18n/en";
    already exists on the page.
    ------------------------------------------------------------------ */
 
-export const SECTION_PAGES = ["home", "portfolio", "about", "contact"] as const;
+export const SECTION_PAGES = ["home", "experience", "portfolio", "about", "contact"] as const;
 export type SectionPage = (typeof SECTION_PAGES)[number];
 
 export type AddedSection = {
