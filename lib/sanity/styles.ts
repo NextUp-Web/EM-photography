@@ -1,7 +1,7 @@
-import { fetchTexts } from "./fetch";
 
 export { tx } from "./tx";
 import { COLORS, FONT_FAMILIES } from "./styles-options";
+import { orderRules } from "./layout";
 
 /* ------------------------------------------------------------------
    Text formatting chosen in Sanity.
@@ -124,9 +124,13 @@ export function hiddenMarkers(doc: unknown): string[] {
 }
 
 /** The stylesheet for every style the editor has set, and what she hid. */
-export function buildStyleSheet(styles: unknown, doc?: { hiddenBlocks?: unknown } | null): string {
+export function buildStyleSheet(
+  styles: unknown,
+  doc?: { hiddenBlocks?: unknown; blockOrder?: unknown } | null,
+): string {
   const rules: string[] = [];
   if (doc) {
+    rules.push(...orderRules(doc));
     for (const marker of hiddenMarkers(doc)) {
       if (/^[a-zA-Z0-9_.-]+$/.test(marker)) rules.push(`html body [data-t="${marker}"]{display:none!important}`);
     }
@@ -144,10 +148,4 @@ export function buildStyleSheet(styles: unknown, doc?: { hiddenBlocks?: unknown 
     rules.push(`html body [data-t="${target}"]{${css.map((line) => `${line}!important`).join(";")}}`);
   }
   return rules.join("\n");
-}
-
-/** The editor's styles for a language, as a ready stylesheet ("" if none). */
-export async function getStyleSheet(): Promise<string> {
-  const doc = (await fetchTexts()) as { styles?: unknown; hiddenBlocks?: unknown } | null;
-  return buildStyleSheet(doc?.styles, doc);
 }

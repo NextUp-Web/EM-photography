@@ -2,6 +2,8 @@ import Lines from "@/components/ui/Lines";
 import Rich from "@/components/ui/Rich";
 import { addedSections, type SectionPage } from "@/lib/sanity/sections";
 import type { Dictionary } from "@/lib/i18n";
+import GridSections from "./GridSections";
+import { orderOfSlot } from "@/lib/sanity/layout";
 import styles from "./AddedSections.module.css";
 
 /**
@@ -19,7 +21,9 @@ export default function AddedSections({
   after?: string;
 }) {
   const sections = addedSections(dict, page, after);
-  if (sections.length === 0) return null;
+  const order = orderOfSlot(dict.layoutDoc, page, after ?? "end");
+  const grid = <GridSections layout={dict.layoutDoc} page={page} locale={dict.locale === "fr" ? "fr" : "en"} after={after} />;
+  if (sections.length === 0) return grid;
 
   return (
     <>
@@ -27,7 +31,7 @@ export default function AddedSections({
         <section
           key={section.key}
           className={styles.band}
-          style={{ textAlign: section.align }}
+          style={{ textAlign: section.align, order }}
           data-added-section={page}
           data-b={`${page}.added.${section.key}`}
         >
@@ -48,6 +52,7 @@ export default function AddedSections({
           ))}
         </section>
       ))}
+      {grid}
     </>
   );
 }

@@ -27,7 +27,7 @@ const INPUTS: Record<string, unknown> = {
   fixedPhoto: PhotoInput,
   slotPhoto: PhotoInput,
 };
-const ITEMS = new Set(["extraPhoto", "textSection", "altItem"]);
+const ITEMS = new Set(["extraPhoto", "textSection", "altItem", "gridSection", "gridText", "gridImage", "gridButton", "gridRule", "gridSpace"]);
 
 const confirmLines = (field: Loose): Loose =>
   field.type === "array" && Array.isArray(field.of)

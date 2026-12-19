@@ -52,6 +52,7 @@ export async function getDictionary(locale: Locale): Promise<typeof en> {
     alts: { ...base.alts, ...altOverrides(doc.altTexts, locale) },
     photoDoc: (doc.photos ?? {}) as Record<string, unknown>,
     addedDoc: (doc.addedSections ?? {}) as Record<string, unknown>,
+    layoutDoc: { blockOrder: doc.blockOrder, gridSections: doc.gridSections } as Record<string, unknown>,
   };
 }
 

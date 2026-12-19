@@ -287,6 +287,7 @@ export const fr: Dictionary = {
   },
 
   photoDoc: {},
+  layoutDoc: {} as Record<string, unknown>,
   addedDoc: {},
 
   alts: {

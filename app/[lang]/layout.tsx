@@ -8,7 +8,7 @@ import { draftMode } from "next/headers";
 import FrameBridge from "@/components/FrameBridge";
 import { SITE_URL } from "@/lib/data";
 import { LOCALES, alternatesFor, getDictionary, isLocale } from "@/lib/i18n";
-import { getStyleSheet } from "@/lib/sanity/styles";
+import { getStyleSheet } from "@/lib/sanity/stylesheet";
 import "../globals.css";
 
 /* One family for the whole site — Cormorant Garamond, the face of the

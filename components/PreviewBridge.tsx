@@ -80,6 +80,21 @@ export default function PreviewBridge({ draft, framed }: PreviewBridgeProps) {
     if (optimistic) setLive(optimistic);
   }, [optimistic]);
 
+  // In the Studio's frame: the 12 columns and the middle axis drawn over the free sections.
+  useEffect(() => {
+    if (!framed) return;
+    document.documentElement.classList.add("em-guides");
+    return () => document.documentElement.classList.remove("em-guides");
+  }, [framed]);
+
+  // A free section or the order of the sections changed: the page is drawn again from the draft.
+  const layoutKey = live ? JSON.stringify([live.gridSections ?? null, live.addedSections ?? null]) : "";
+  useEffect(() => {
+    if (!layoutKey || !draft) return;
+    const timer = window.setTimeout(() => router.refresh(), 700);
+    return () => window.clearTimeout(timer);
+  }, [layoutKey, draft, router]);
+
   useEffect(() => {
     if (!live) return;
     const lang = document.documentElement.lang.toLowerCase().startsWith("fr")

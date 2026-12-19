@@ -4,6 +4,7 @@ import { storyKey } from "../../lib/sanity/editable";
 import { stylesField } from "./styles";
 import { historyField } from "./history";
 import { ALL_BLOCKS } from "../../lib/sanity/blocks";
+import { blockOrderField, gridSectionsField, layoutTypes } from "./layout";
 import { addedSectionsField, photoTypes, photosField } from "./photos";
 
 /* ------------------------------------------------------------------
@@ -142,8 +143,10 @@ export const textsType = defineType({
     altField,
     photosField,
     addedSectionsField,
+    gridSectionsField,
+    blockOrderField,
   ],
 });
 
 /** Every type, shared ones first — exactly what is deployed. */
-export const schemaTypes = [textVersion, ...pairTypes, altItem, ...photoTypes, textsType];
+export const schemaTypes = [textVersion, ...pairTypes, altItem, ...photoTypes, ...layoutTypes, textsType];
