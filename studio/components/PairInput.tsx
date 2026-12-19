@@ -18,17 +18,17 @@ export function PairInput(props: ObjectInputProps) {
   };
 
   return (
-    <Stack space={2}>
+    <Stack gap={2}>
       {props.renderDefault(props)}
       {versions.length > 0 && (
         <details>
           <summary style={{ cursor: "pointer", fontSize: 12, opacity: 0.7 }}>
             Versions précédentes ({versions.length})
           </summary>
-          <Stack space={2} paddingTop={2}>
+          <Stack gap={2} paddingTop={2}>
             {versions.map((v, i) => (
               <Card key={i} padding={3} radius={2} border tone="transparent">
-                <Stack space={3}>
+                <Stack gap={3}>
                   <Text size={0} muted>
                     Version enregistrée le {when(v.raw.savedAt)}
                   </Text>

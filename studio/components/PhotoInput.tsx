@@ -54,7 +54,7 @@ export function PhotoInput(props: ObjectInputProps) {
   };
 
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       {original && (
         <Card padding={2} radius={2} border tone="transparent">
           <Flex gap={3} align="center">
@@ -63,7 +63,7 @@ export function PhotoInput(props: ObjectInputProps) {
               alt="Photo d'origine du site"
               style={{ width: 96, height: 96, objectFit: "cover", borderRadius: 3 }}
             />
-            <Stack space={2}>
+            <Stack gap={2}>
               <Text size={1}>
                 <strong>Photo d'origine du site</strong>
               </Text>
@@ -86,7 +86,7 @@ export function PhotoInput(props: ObjectInputProps) {
               const src = thumb(v.asset?._ref, cdn, 240);
               return (
                 <Card key={i} padding={2} radius={2} border tone="transparent" style={{ width: 150 }}>
-                  <Stack space={2}>
+                  <Stack gap={2}>
                     {src ? <img src={src} alt="" style={{ width: "100%", height: 100, objectFit: "cover", borderRadius: 3 }} /> : <Box style={{ height: 100 }} />}
                     <Text size={0} muted>
                       Enregistrée le {when(v.savedAt)}
