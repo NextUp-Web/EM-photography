@@ -68,20 +68,20 @@ export default async function ExperiencePage({ params }: PageParams) {
             aria-labelledby={`collection-${collection.number}`}
           >
             <div className={styles.text}>
-              <p className={`label ${styles.number}`} {...tx(`experience.collections.${index}.number`)}>
+              <p className={`label ${styles.number}`} {...tx(`experience.collections.i${index}.number`)}>
                 {collection.number}
                 <span className={styles.numberRule} aria-hidden="true" />
               </p>
-              <h2 className={styles.title} id={`collection-${collection.number}`} {...tx(`experience.collections.${index}.title`)}>
+              <h2 className={styles.title} id={`collection-${collection.number}`} {...tx(`experience.collections.i${index}.title`)}>
                 <Lines lines={collection.title} />
               </h2>
-              <p className={styles.from} {...tx(`experience.collections.${index}.from`)}><Rich text={collection.from} /></p>
+              <p className={styles.from} {...tx(`experience.collections.i${index}.from`)}><Rich text={collection.from} /></p>
               {collection.body.map((paragraph) => (
-                <p key={paragraph} className={styles.body} {...tx(`experience.collections.${index}.body`)}>
+                <p key={paragraph} className={styles.body} {...tx(`experience.collections.i${index}.body`)}>
                   <Rich text={paragraph} />
                 </p>
               ))}
-              <p className={styles.note} {...tx(`experience.collections.${index}.note`)}><Rich text={collection.note} /></p>
+              <p className={styles.note} {...tx(`experience.collections.i${index}.note`)}><Rich text={collection.note} /></p>
             </div>
 
             <Figure
@@ -103,10 +103,10 @@ export default async function ExperiencePage({ params }: PageParams) {
         <ol className={styles.steps}>
           {t.steps.map((step, index) => (
             <li key={step.title} className={styles.step}>
-              <p className={styles.stepTitle} {...tx(`experience.steps.${index}.title`)}>
+              <p className={styles.stepTitle} {...tx(`experience.steps.i${index}.title`)}>
                 <span className={styles.stepNumber}>{`0${index + 1}`}</span> {"\u2014"} <Rich text={step.title} />
               </p>
-              <p className={styles.stepBody} {...tx(`experience.steps.${index}.body`)}><Rich text={step.body} /></p>
+              <p className={styles.stepBody} {...tx(`experience.steps.i${index}.body`)}><Rich text={step.body} /></p>
             </li>
           ))}
         </ol>

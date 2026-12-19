@@ -66,7 +66,7 @@ const toField = (node: Node, top: boolean): ReturnType<typeof defineField> =>
   node.kind === "group"
     ? defineField({
         name: node.name,
-        title: top ? (SECTION_TITLES[node.name] ?? humanize(node.name)) : /^\d+$/.test(node.name) ? `Bloc ${Number(node.name) + 1}` : humanize(node.name),
+        title: top ? (SECTION_TITLES[node.name] ?? humanize(node.name)) : /^i\d+$/.test(node.name) ? `Bloc ${Number(node.name.slice(1)) + 1}` : humanize(node.name),
         type: "object",
         options: { collapsible: true, collapsed: true },
         fields: node.children.map((child) => toField(child, false)),

@@ -44,7 +44,7 @@ function walk(enValue: Record<string, Json>, frValue: Record<string, Json> | und
       /* a list of blocks (collections, steps): one group per item, named by its position */
       const others = Array.isArray(other) ? other : [];
       const children = value.map<Node>((item, index) => ({
-        name: String(index),
+        name: `i${index}`,
         kind: "group",
         children: walk(item as Record<string, Json>, others[index] as Record<string, Json> | undefined),
       }));

@@ -32,7 +32,7 @@ function targetTitle(path: string): string {
   } else {
     value = parts.reduce<Json | undefined>(
       (node, key) =>
-        Array.isArray(node) ? node[Number(key)] : node && typeof node === "object" ? (node as Record<string, Json>)[key] : undefined,
+        Array.isArray(node) ? node[Number(key.replace(/^i/, ""))] : node && typeof node === "object" ? (node as Record<string, Json>)[key] : undefined,
       en as unknown as Json,
     );
   }

@@ -601,6 +601,9 @@ export const INTERESTS = [
   "Other",
 ];
 
+/** A field name for an option in the editor: "Proposal / Engagement" → "Proposal_Engagement". */
+export const interestKey = (option: string) => option.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "");
+
 export const CONTACT_EMAIL = "contact@em-photography.ch";
 export const SITE_URL = "https://em-photography.ch";
 export const COPYRIGHT_YEAR = 2026;

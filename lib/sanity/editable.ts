@@ -42,10 +42,10 @@ export function mergeTexts<T>(defaults: T, override: unknown): T {
   }
 
   if (Array.isArray(defaults)) {
-    /* a list of blocks is edited as { "0": {…}, "1": {…} } — one entry per position */
+    /* a list of blocks is edited as { i0: {…}, i1: {…} } — one entry per position */
     if (override && typeof override === "object" && !Array.isArray(override)) {
       const byPosition = override as Record<string, unknown>;
-      return defaults.map((item, index) => mergeTexts(item, byPosition[String(index)])) as T;
+      return defaults.map((item, index) => mergeTexts(item, byPosition[`i${index}`])) as T;
     }
     if (!Array.isArray(override) || override.length === 0) return defaults;
     const sample = defaults[defaults.length - 1];

@@ -19,8 +19,8 @@ roots.forEach(walk);
 /* Markers built from a loop variable: expand them to their real paths. */
 for (const key of ["home", "experience", "portfolio", "about", "contact"]) found.add(`common.nav.${key}`);
 for (let i = 0; i < 4; i++) {
-  for (const field of ["number", "title", "from", "body", "note"]) found.add(`experience.collections.${i}.${field}`);
-  for (const field of ["title", "body"]) found.add(`experience.steps.${i}.${field}`);
+  for (const field of ["number", "title", "from", "body", "note"]) found.add(`experience.collections.i${i}.${field}`);
+  for (const field of ["title", "body"]) found.add(`experience.steps.i${i}.${field}`);
 }
 for (const slug of ["i_and_e", "m_and_j", "a_and_l"])
   for (const field of ["name", "place", "date", "intro"]) found.add(`stories.${slug}.${field}`);

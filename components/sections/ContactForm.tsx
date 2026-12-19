@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CONTACT_EMAIL, INTERESTS } from "@/lib/data";
+import { CONTACT_EMAIL, INTERESTS, interestKey } from "@/lib/data";
 import type { Dictionary } from "@/lib/i18n";
 import DatePicker from "./DatePicker";
 import { tx } from "@/lib/sanity/tx";
@@ -150,7 +150,7 @@ export default function ContactForm({ labels, calendar }: ContactFormProps) {
             </option>
             {INTERESTS.map((option) => (
               <option key={option} value={option}>
-                {labels.interests[option] ?? option}
+                {labels.interests[interestKey(option)] ?? option}
               </option>
             ))}
           </select>
