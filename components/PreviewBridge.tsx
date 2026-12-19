@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { createDataAttribute, enableVisualEditing, type HistoryAdapterNavigate } from "@sanity/visual-editing";
 
-/* Only mounted for an editor in the Studio's preview (Draft Mode).
+/* Only mounted for an editor in the Studio's preview — in Draft Mode, or simply inside the Studio's
+   frame (a browser that blocks the cookie of a framed site still connects, and click-to-edit works).
    - connects the page to the Studio so it can show click-to-edit outlines;
    - marks every editable text with the field it comes from;
    - re-reads the editor's draft every few seconds, so a change shows up as it is typed. */
@@ -19,11 +20,17 @@ const fieldOf = (marker: string, lang: string) => {
   return `${parts.join(".")}.${lang}`;
 };
 
-export default function PreviewBridge() {
+type PreviewBridgeProps = {
+  /** Draft Mode is on: the editor's unpublished words are shown and re-read as she types. */
+  draft: boolean;
+  /** The page sits in the Studio's frame. */
+  framed: boolean;
+};
+
+export default function PreviewBridge({ draft, framed }: PreviewBridgeProps) {
   const router = useRouter();
   const pathname = usePathname();
   const search = useSearchParams().toString();
-  const inFrame = typeof window !== "undefined" && window.self !== window.top;
 
   // The connection to the Studio, and the Studio steering this frame.
   useEffect(() => {
@@ -79,13 +86,14 @@ export default function PreviewBridge() {
 
   // The draft is re-read while the tab is on screen.
   useEffect(() => {
+    if (!draft) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") router.refresh();
     }, REFRESH_MS);
     return () => window.clearInterval(timer);
-  }, [router]);
+  }, [router, draft]);
 
-  if (inFrame) return null;
+  if (framed || !draft) return null;
   return (
     // eslint-disable-next-line @next/next/no-html-link-for-pages -- a route handler, not a page
     <a
