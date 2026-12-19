@@ -1,4 +1,5 @@
 import type { Dictionary } from "../i18n/en";
+import { BLOCK_KEYS } from "./blocks";
 
 /* ------------------------------------------------------------------
    Text sections the editor may add — and nothing else about the layout.
@@ -18,6 +19,8 @@ export type AddedSection = {
   title: string[];
   body: string[];
   align: "left" | "center" | "right";
+  /** The page section it follows ("home.approach"), or "end" for the bottom of the page. */
+  after: string;
 };
 
 const pick = (value: unknown, locale: string): unknown =>
@@ -28,7 +31,7 @@ const lines = (value: unknown) =>
   Array.isArray(value) ? value.map(text).filter(Boolean) : [];
 
 /** The sections the editor added to a page, in her order, in the page's language. */
-export function addedSections(dict: Dictionary, page: SectionPage): AddedSection[] {
+export function addedSections(dict: Dictionary, page: SectionPage, after = "end"): AddedSection[] {
   const list = dict.addedDoc?.[page];
   if (!Array.isArray(list)) return [];
   const out: AddedSection[] = [];
@@ -39,7 +42,9 @@ export function addedSections(dict: Dictionary, page: SectionPage): AddedSection
       title: lines(pick(item?.title, dict.locale)),
       body: lines(pick(item?.body, dict.locale)),
       align: item?.align === "center" || item?.align === "right" ? item.align : "left",
+      after: typeof item?.after === "string" && BLOCK_KEYS.has(item.after) && item.after.startsWith(`${page}.`) ? item.after : "end",
     };
+    if (section.after !== after) return;
     if (section.label || section.title.length || section.body.length) out.push(section);
   });
   return out;

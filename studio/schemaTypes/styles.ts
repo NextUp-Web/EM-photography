@@ -37,9 +37,9 @@ function targetTitle(path: string): string {
     );
   }
   if (Array.isArray(value)) value = value.filter((v) => typeof v === "string").join(" ");
-  const preview = typeof value === "string" ? value.replace(/\*/g, "").slice(0, 34) : "";
+  const preview = typeof value === "string" ? value.replace(/\*/g, "").slice(0, 90) : "";
   const label = parts.slice(1).join(" › ");
-  return `${SECTION_TITLES[parts[0]] ?? parts[0]} › ${label}${preview ? ` — « ${preview}${preview.length >= 34 ? "…" : ""} »` : ""}`;
+  return `${SECTION_TITLES[parts[0]] ?? parts[0]} › ${label}${preview ? ` — « ${preview}${preview.length >= 90 ? "…" : ""} »` : ""}`;
 }
 
 const choice = (items: [string, string][]) => ({

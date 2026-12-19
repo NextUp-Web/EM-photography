@@ -74,7 +74,7 @@ export default async function PortfolioPage({ params }: PageParams) {
   return (
     <div className="page">
       {/* ---------- Opening — the title, centred ---------- */}
-      <section className={styles.intro} aria-labelledby="portfolio-title">
+      <section data-b="portfolio.intro" className={styles.intro} aria-labelledby="portfolio-title">
         <p className="label" {...tx("portfolio.label")}><Rich text={t.label} /></p>
         <h1 className={styles.title} id="portfolio-title" {...tx("portfolio.title")}>
           <Rich text={t.title} />
@@ -88,7 +88,9 @@ export default async function PortfolioPage({ params }: PageParams) {
       </section>
 
       {/* ---------- The stories — three words under the title ---------- */}
-      <section className={styles.stories} aria-labelledby="portfolio-stories">
+      <AddedSections dict={dict} page="portfolio" after="portfolio.intro" />
+
+      <section data-b="portfolio.stories" className={styles.stories} aria-labelledby="portfolio-stories">
         <p className="label" id="portfolio-stories" {...tx("portfolio.storiesLabel")}>
           <Rich text={t.storiesLabel} />
         </p>
@@ -103,8 +105,10 @@ export default async function PortfolioPage({ params }: PageParams) {
 
       {/* ---------- The cascade — three columns on the desktop, two on the
           phone, from margin to margin ---------- */}
+      <AddedSections dict={dict} page="portfolio" after="portfolio.stories" />
+
       {[grid.desktop, grid.phone].map((columns, layout) => (
-        <section
+        <section data-b="portfolio.grid"
           key={layout}
           className={`${styles.grid} ${layout === 0 ? styles.gridWide : styles.gridNarrow}`}
           aria-label={t.photographs}
@@ -128,7 +132,9 @@ export default async function PortfolioPage({ params }: PageParams) {
       ))}
 
       {/* ---------- The invitation — one rectangle, margin to margin ---------- */}
-      <section className={styles.closing} aria-labelledby="portfolio-invite">
+      <AddedSections dict={dict} page="portfolio" after="portfolio.grid" />
+
+      <section data-b="portfolio.closing" className={styles.closing} aria-labelledby="portfolio-invite">
         <Figure
           photo={localizePhoto(PORTFOLIO_CLOSING, dict)}
           ratio={2.2}

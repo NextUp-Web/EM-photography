@@ -102,10 +102,40 @@ function declarations(style: TextStyle): string[] {
   return css;
 }
 
-/** The stylesheet for every style the editor has set. */
-export function buildStyleSheet(styles: unknown): string {
-  if (!Array.isArray(styles)) return "";
+/** Every text the editor hid: the marker of each { hidden: true } pair in the document. */
+export function hiddenMarkers(doc: unknown): string[] {
+  const out: string[] = [];
+  const walk = (value: unknown, path: string[]) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return;
+    const record = value as Record<string, unknown>;
+    if (record.hidden === true && ("en" in record || "fr" in record)) {
+      const parts = [...path];
+      if (parts[0] === "stories" && parts[1]) parts[1] = parts[1].replace(/_/g, "-");
+      out.push(parts.join("."));
+      return;
+    }
+    for (const [key, inner] of Object.entries(record)) {
+      if (key.startsWith("_") || key === "history" || key === "styles" || key === "photos" || key === "addedSections" || key === "altTexts") continue;
+      walk(inner, [...path, key]);
+    }
+  };
+  walk(doc, []);
+  return out;
+}
+
+/** The stylesheet for every style the editor has set, and what she hid. */
+export function buildStyleSheet(styles: unknown, doc?: { hiddenBlocks?: unknown } | null): string {
   const rules: string[] = [];
+  if (doc) {
+    for (const marker of hiddenMarkers(doc)) {
+      if (/^[a-zA-Z0-9_.-]+$/.test(marker)) rules.push(`html body [data-t="${marker}"]{display:none!important}`);
+    }
+    const blocks = Array.isArray(doc.hiddenBlocks) ? doc.hiddenBlocks : [];
+    for (const key of blocks) {
+      if (typeof key === "string" && /^[a-zA-Z0-9_.]+$/.test(key)) rules.push(`html body [data-b="${key}"]{display:none!important}`);
+    }
+  }
+  if (!Array.isArray(styles)) return rules.join("\n");
   for (const entry of styles as TextStyle[]) {
     const target = entry?.target;
     if (typeof target !== "string" || !/^[a-zA-Z0-9_.]+$/.test(target)) continue;
@@ -118,6 +148,6 @@ export function buildStyleSheet(styles: unknown): string {
 
 /** The editor's styles for a language, as a ready stylesheet ("" if none). */
 export async function getStyleSheet(): Promise<string> {
-  const doc = (await fetchTexts()) as { styles?: unknown } | null;
-  return buildStyleSheet(doc?.styles);
+  const doc = (await fetchTexts()) as { styles?: unknown; hiddenBlocks?: unknown } | null;
+  return buildStyleSheet(doc?.styles, doc);
 }

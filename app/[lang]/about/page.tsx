@@ -41,7 +41,7 @@ export default async function AboutPage({ params }: PageParams) {
   return (
     <div className="page">
       {/* ---------- A quiet attention — text 5, frames 7 ---------- */}
-      <section className={styles.opening} aria-labelledby="about-title">
+      <section data-b="about.opening" className={styles.opening} aria-labelledby="about-title">
         <div className={styles.text}>
           <p className={`label ${styles.eyebrow}`} {...tx("about.label")}><Rich text={t.label} /></p>
           <h1 className={styles.display} id="about-title" {...tx("about.title")}>
@@ -82,7 +82,9 @@ export default async function AboutPage({ params }: PageParams) {
       </section>
 
       {/* ---------- More than a record — frame 7, text 5 ---------- */}
-      <section className={styles.trace} aria-labelledby="about-trace">
+      <AddedSections dict={dict} page="about" after="about.opening" />
+
+      <section data-b="about.trace" className={styles.trace} aria-labelledby="about-trace">
         <Figure
           photo={localizePhoto(PHOTOS.aboutTrace, dict)}
           ratio={1.16}
@@ -104,7 +106,9 @@ export default async function AboutPage({ params }: PageParams) {
       </section>
 
       {/* ---------- Ivory statement ---------- */}
-      <section className="panel">
+      <AddedSections dict={dict} page="about" after="about.trace" />
+
+      <section data-b="about.panel1" className="panel">
         <p className={styles.panelQuote} {...tx("about.panelText")}><Rich text={t.panelText} /></p>
         {t.panelMeta.map((paragraph) => (
           <p key={paragraph} className={styles.panelMeta} {...tx("about.panelMeta")}>
@@ -114,7 +118,9 @@ export default async function AboutPage({ params }: PageParams) {
       </section>
 
       {/* ---------- One large vertical frame, centred ---------- */}
-      <section className={styles.portrait} aria-label={t.verticalLabel}>
+      <AddedSections dict={dict} page="about" after="about.panel1" />
+
+      <section data-b="about.portrait" className={styles.portrait} aria-label={t.verticalLabel}>
         <Figure
           photo={localizePhoto(PHOTOS.aboutVertical, dict)}
           ratio={0.75}
@@ -123,7 +129,9 @@ export default async function AboutPage({ params }: PageParams) {
       </section>
 
       {/* ---------- The invitation ---------- */}
-      <section className="panel" aria-labelledby="about-invite">
+      <AddedSections dict={dict} page="about" after="about.portrait" />
+
+      <section data-b="about.invite" className="panel" aria-labelledby="about-invite">
         <h2 className={`${styles.title} ${styles.inviteTitle}`} id="about-invite" {...tx("about.inviteTitle")}>
           <span className={styles.phrase}><Rich text={t.inviteTitle[0]} /></span>{" "}
           <span className={styles.phrase}><Rich text={t.inviteTitle[1]} /></span>

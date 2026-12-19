@@ -3,6 +3,7 @@ import { ALT_SOURCES, SECTIONS, STORIES, STORY_FIELDS, humanize, type Node } fro
 import { storyKey } from "../../lib/sanity/editable";
 import { stylesField } from "./styles";
 import { historyField } from "./history";
+import { ALL_BLOCKS } from "../../lib/sanity/blocks";
 import { addedSectionsField, photoTypes, photosField } from "./photos";
 
 /* ------------------------------------------------------------------
@@ -35,7 +36,12 @@ const pair = (name: string, title: string, of: "string" | "text" | "lines" | "pa
     title,
     type: "object",
     options: { columns: 2 },
-    fields: [side("en", "Anglais (EN)"), side("fr", "Français (FR)"), historyField("textVersion")] as never,
+    fields: [
+      side("en", "Anglais (EN)"),
+      side("fr", "Français (FR)"),
+      { name: "hidden", title: "Masqué sur le site", type: "boolean", hidden: true },
+      historyField("textVersion"),
+    ] as never,
   });
 };
 
@@ -122,6 +128,15 @@ export const textsType = defineType({
   fields: [
     defineField({ name: "title", title: "Document", type: "string", readOnly: true }),
     stylesField,
+    defineField({
+      name: "hiddenBlocks",
+      title: "Masquer des sections de page (réversible)",
+      description:
+        "Cochez une section pour la retirer du site. Rien n'est effacé : décochez-la pour la faire revenir, avec ses textes et ses photos. Cliquez ensuite sur « Sauvegarder et publier ».",
+      type: "array",
+      of: [{ type: "string" }],
+      options: { list: ALL_BLOCKS.map((b) => ({ value: b.key, title: `${b.key.split(".")[0].toUpperCase()} — ${b.title}` })), layout: "grid" } as never,
+    }),
     ...SECTIONS.map((node) => toField(node, true)),
     storiesField,
     altField,

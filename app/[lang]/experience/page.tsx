@@ -43,7 +43,7 @@ export default async function ExperiencePage({ params }: PageParams) {
   return (
     <div className="page">
       {/* ---------- Hero — the title over the photograph ---------- */}
-      <section className={styles.hero} aria-label={t.heroLabel}>
+      <section data-b="experience.hero" className={styles.hero} aria-label={t.heroLabel}>
         <Figure
           photo={localizePhoto(EXPERIENCE_HERO, dict)}
           ratio={1.7}
@@ -60,7 +60,9 @@ export default async function ExperiencePage({ params }: PageParams) {
       </section>
 
       {/* ---------- The collections — text and photograph, alternating ---------- */}
-      <div className={styles.collections}>
+      <AddedSections dict={dict} page="experience" after="experience.hero" />
+
+      <div data-b="experience.collections" className={styles.collections}>
         {t.collections.map((collection, index) => (
           <section
             key={collection.number}
@@ -96,7 +98,9 @@ export default async function ExperiencePage({ params }: PageParams) {
       </div>
 
       {/* ---------- The process — four steps, side by side ---------- */}
-      <section className={styles.process} aria-labelledby="process">
+      <AddedSections dict={dict} page="experience" after="experience.collections" />
+
+      <section data-b="experience.process" className={styles.process} aria-labelledby="process">
         <p className="label" id="process" {...tx("experience.processLabel")}>
           <Rich text={t.processLabel} />
         </p>
@@ -113,7 +117,9 @@ export default async function ExperiencePage({ params }: PageParams) {
       </section>
 
       {/* ---------- The closing invitation — one photograph, margin to margin ---------- */}
-      <section className={styles.closing} aria-labelledby="experience-invite">
+      <AddedSections dict={dict} page="experience" after="experience.process" />
+
+      <section data-b="experience.closing" className={styles.closing} aria-labelledby="experience-invite">
         <Figure
           photo={localizePhoto(EXPERIENCE_CLOSING, dict)}
           ratio={2.2}

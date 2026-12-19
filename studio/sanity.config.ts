@@ -62,6 +62,8 @@ export default defineConfig({
             route: [
               "/",
               "/fr",
+              "/experience",
+              "/fr/experience",
               "/portfolio",
               "/fr/portfolio",
               "/portfolio/:slug",
@@ -79,9 +81,14 @@ export default defineConfig({
             locations: [
               { title: "Accueil", href: "/" },
               { title: "Accueil (FR)", href: "/fr" },
+              { title: "Expérience", href: "/experience" },
+              { title: "Expérience (FR)", href: "/fr/experience" },
               { title: "Portfolio", href: "/portfolio" },
+              { title: "Portfolio (FR)", href: "/fr/portfolio" },
               { title: "À propos", href: "/about" },
+              { title: "À propos (FR)", href: "/fr/about" },
               { title: "Contact", href: "/contact" },
+              { title: "Contact (FR)", href: "/fr/contact" },
             ],
           }),
         },

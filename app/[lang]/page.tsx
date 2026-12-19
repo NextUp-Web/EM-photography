@@ -44,7 +44,7 @@ export default async function HomePage({ params }: PageParams) {
   return (
     <div className={styles.home}>
       {/* ---------- Hero — a tall monochrome frame, a colour frame over its corner ---------- */}
-      <section className={styles.hero} aria-label={t.heroLabel}>
+      <section data-b="home.hero" className={styles.hero} aria-label={t.heroLabel}>
         <Figure
           photo={photo(PHOTOS.homeHeroMain)}
           ratio={1.05}
@@ -64,7 +64,9 @@ export default async function HomePage({ params }: PageParams) {
       </section>
 
       {/* ---------- Philosophy ---------- */}
-      <section className={styles.intro} aria-labelledby="philosophy">
+      <AddedSections dict={dict} page="home" after="home.hero" />
+
+      <section data-b="home.philosophy" className={styles.intro} aria-labelledby="philosophy">
         <p className="label" {...tx("home.philosophyLabel")}><Rich text={t.philosophyLabel} /></p>
         <h1 className={`${styles.title} ${styles.caps}`} id="philosophy" {...tx("home.philosophyTitle")}>
           <Lines lines={t.philosophyTitle} />
@@ -73,10 +75,14 @@ export default async function HomePage({ params }: PageParams) {
       </section>
 
       {/* ---------- Place — one line between Philosophy and Approach ---------- */}
-      <p className={`label ${styles.place}`} {...tx("home.place")}><Rich text={t.place} /></p>
+      <AddedSections dict={dict} page="home" after="home.philosophy" />
+
+      <p data-b="home.place" className={`label ${styles.place}`} {...tx("home.place")}><Rich text={t.place} /></p>
 
       {/* ---------- Approach — two frames, then text ---------- */}
-      <section
+      <AddedSections dict={dict} page="home" after="home.place" />
+
+      <section data-b="home.approach"
         className={`${styles.split} ${styles.splitReverse}`}
         aria-labelledby="approach"
       >
@@ -113,7 +119,9 @@ export default async function HomePage({ params }: PageParams) {
       </section>
 
       {/* ---------- Ivory statement ---------- */}
-      <section className="panel">
+      <AddedSections dict={dict} page="home" after="home.approach" />
+
+      <section data-b="home.panel1" className="panel">
         {/* Set in the second panel's face and size exactly: two lines on the
             desktop, one flowing measure on the phone. */}
         <p className={`${styles.quoteText} ${styles.quoteTextOne}`} {...tx("home.panelOneLines")}>
@@ -126,7 +134,9 @@ export default async function HomePage({ params }: PageParams) {
       </section>
 
       {/* ---------- Selected stories ---------- */}
-      <section className={styles.stories} aria-labelledby="stories">
+      <AddedSections dict={dict} page="home" after="home.panel1" />
+
+      <section data-b="home.stories" className={styles.stories} aria-labelledby="stories">
         <div className={styles.storiesHead}>
           <p className="label" id="stories" {...tx("home.storiesLabel")}>
             <Rich text={t.storiesLabel} />
@@ -148,7 +158,9 @@ export default async function HomePage({ params }: PageParams) {
       </section>
 
       {/* ---------- About — a frame, then the text ---------- */}
-      <section className={styles.split} aria-labelledby="about-preview">
+      <AddedSections dict={dict} page="home" after="home.stories" />
+
+      <section data-b="home.aboutPreview" className={styles.split} aria-labelledby="about-preview">
         <Figure
           photo={photo(PHOTOS.aboutPortrait)}
           ratio={1.2}
@@ -175,7 +187,9 @@ export default async function HomePage({ params }: PageParams) {
       </section>
 
       {/* ---------- Ivory statement ---------- */}
-      <section className="panel">
+      <AddedSections dict={dict} page="home" after="home.aboutPreview" />
+
+      <section data-b="home.panel2" className="panel">
         {/* Set exactly as the first ivory panel above. */}
         <p className={`${styles.quoteText} ${styles.quoteTextOne}`} {...tx("home.panelTwoText")}>
           <Rich text={t.panelTwoText} />
@@ -188,7 +202,9 @@ export default async function HomePage({ params }: PageParams) {
 
       {/* ---------- The invitation — one monochrome photograph from margin
           to margin, the words over its left side, centred on its height ---------- */}
-      <section className={styles.invite} aria-labelledby="invite">
+      <AddedSections dict={dict} page="home" after="home.panel2" />
+
+      <section data-b="home.invite" className={styles.invite} aria-labelledby="invite">
         <Figure
           photo={photo(PHOTOS.homeInvite)}
           ratio={2.2}

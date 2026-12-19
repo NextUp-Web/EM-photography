@@ -35,7 +35,7 @@ export default async function ContactPage({ params }: PageParams) {
   return (
     <div className="page">
       {/* ---------- Get in touch ---------- */}
-      <section
+      <section data-b="contact.hero"
         className={`${styles.column} ${styles.centred}`}
         aria-labelledby="contact-title"
       >
@@ -46,7 +46,9 @@ export default async function ContactPage({ params }: PageParams) {
         <p className={styles.lead} {...tx("contact.lead")}><Rich text={t.lead} /></p>
       </section>
 
-      <section aria-label={t.photoLabel}>
+      <AddedSections dict={dict} page="contact" after="contact.hero" />
+
+      <section data-b="contact.photo" aria-label={t.photoLabel}>
         <Figure
           photo={localizePhoto(PHOTOS.contactHero, dict)}
           ratio={1.97}
@@ -57,7 +59,9 @@ export default async function ContactPage({ params }: PageParams) {
       </section>
 
       {/* ---------- Inquiry — the words, then the form ---------- */}
-      <section className={styles.column} aria-labelledby="enquiry">
+      <AddedSections dict={dict} page="contact" after="contact.photo" />
+
+      <section data-b="contact.enquiry" className={styles.column} aria-labelledby="enquiry">
         <p className="label" {...tx("contact.formLabel")}><Rich text={t.formLabel} /></p>
         <h2 className={`${styles.title} ${styles.caps}`} id="enquiry" {...tx("contact.formTitle")}>
           <Rich text={t.formTitle} />

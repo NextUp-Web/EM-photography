@@ -1,6 +1,7 @@
 import { defineField, defineType } from "sanity";
 import { PHOTO_GROUPS, type SlotGroup } from "../../lib/sanity/photos";
 import { SECTION_PAGES } from "../../lib/sanity/sections";
+import { ALL_BLOCKS } from "../../lib/sanity/blocks";
 import { historyField } from "./history";
 
 /* ------------------------------------------------------------------
@@ -76,6 +77,16 @@ export const textSection = defineType({
   title: "Section de texte",
   type: "object",
   fields: [
+    defineField({
+      name: "after",
+      title: "Où placer cette section ?",
+      description: "Juste après la section choisie — prenez une section de CETTE page. Sans choix, ou un autre choix : tout en bas de la page.",
+      type: "string",
+      options: {
+        list: [{ value: "end", title: "Tout en bas de la page" }, ...ALL_BLOCKS.map((b) => ({ value: b.key, title: `Après : ${b.title}` }))],
+        layout: "dropdown",
+      },
+    }),
     defineField({ name: "label", title: "Petit titre (facultatif)", type: "pairString" }),
     defineField({ name: "title", title: "Titre (une ligne par entrée)", type: "pairLines" }),
     defineField({ name: "body", title: "Paragraphes", type: "pairParas" }),
@@ -175,13 +186,13 @@ export const addedSectionsField = defineField({
   name: "addedSections",
   title: "Sections de texte ajoutées",
   description:
-    "Ajoutez des sections de texte pleine largeur, lues de gauche à droite. Elles s'affichent en bas de la page choisie, après la dernière section existante.",
+    "Ajoutez des sections de texte pleine largeur, lues de gauche à droite, où vous voulez : entre deux sections existantes (par exemple entre deux blocs d'images) ou tout en bas. Supprimez-en une avec le menu ⋯ de sa ligne (double confirmation).",
   type: "object",
   options: { collapsible: true, collapsed: true },
   fields: SECTION_PAGES.map((page) =>
     defineField({
       name: page,
-      title: `En bas de la ${PAGE_TITLES[page].toLowerCase()}`,
+      title: `Sections de texte ajoutées — ${PAGE_TITLES[page]}`,
       type: "array",
       of: [{ type: "textSection" }],
     }),

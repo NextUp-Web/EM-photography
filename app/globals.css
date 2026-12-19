@@ -421,6 +421,51 @@
     }
   }
 
+  /* ---- Bullets, rules and vertical separators an editor can type in a text ---- */
+
+  .rich-item {
+    display: block;
+    margin-block: 0.35em;
+  }
+
+  .rich-dot {
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-right: 0.7em;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+    vertical-align: 0.22em;
+  }
+
+  /* the line itself follows the text's alignment: left, centred or right */
+  .rich-rule {
+    display: block;
+    margin-block: 0.9em;
+    line-height: 0;
+    text-align: inherit;
+  }
+
+  .rich-rule::after {
+    content: "";
+    display: inline-block;
+    width: 3.5rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.35;
+  }
+
+  .rich-bar {
+    display: inline-block;
+    width: 1px;
+    height: 1em;
+    margin-inline: 0.9em;
+    vertical-align: -0.12em;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

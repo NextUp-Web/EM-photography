@@ -17,9 +17,56 @@ export function PairInput(props: ObjectInputProps) {
     if (patches.length) props.onChange(patches);
   };
 
+  const hidden = (props.value as { hidden?: boolean } | undefined)?.hidden === true;
+  const toggleHidden = () => {
+    if (!hidden) {
+      if (!window.confirm("Masquer ce texte sur le site ? Il n'est pas effacé : vous pourrez le réafficher.")) return;
+      if (!window.confirm("Dernière confirmation : retirer ce texte du site après « Sauvegarder et publier » ?")) return;
+      props.onChange(set(true, ["hidden"]));
+    } else {
+      props.onChange(set(false, ["hidden"]));
+    }
+  };
+
+  const kind = props.schemaType.name;
+  const current = props.value as { en?: unknown; fr?: unknown } | undefined;
+  const append = (addition: string) => {
+    const patches = (["en", "fr"] as const).map((code) => {
+      const text = typeof current?.[code] === "string" ? (current[code] as string) : "";
+      return set(`${text}${addition}`, [code]);
+    });
+    props.onChange(patches);
+  };
+  const canInsert = kind === "pairText" || kind === "pairString";
+
   return (
     <Stack gap={2}>
       {props.renderDefault(props)}
+      {canInsert && (
+        <Flex gap={2} wrap="wrap" align="center">
+          <Text size={0} muted>Ajouter à la fin (EN et FR) :</Text>
+          {kind === "pairText" && <Button mode="bleed" fontSize={1} padding={2} text="• Puce" onClick={() => append("\n- ")} />}
+          {kind === "pairText" && <Button mode="bleed" fontSize={1} padding={2} text="— Trait" onClick={() => append("\n---\n")} />}
+          <Button mode="bleed" fontSize={1} padding={2} text="| Séparateur vertical" onClick={() => append(" | ")} />
+        </Flex>
+      )}
+      <Flex gap={2} align="center">
+        <Button
+          mode="ghost"
+          tone={hidden ? "positive" : "critical"}
+          fontSize={1}
+          padding={2}
+          text={hidden ? "Réafficher ce texte sur le site" : "Masquer ce texte sur le site"}
+          onClick={toggleHidden}
+        />
+        {hidden && <Text size={1} muted>Masqué sur le site</Text>}
+      </Flex>
+      <details>
+        <summary style={{ cursor: "pointer", fontSize: 12, opacity: 0.7 }}>Aide : gras, puces, séparateurs</summary>
+        <Text size={1} muted style={{ whiteSpace: "pre-wrap" }}>
+          {"**gras**  *italique*  __souligné__\nUne ligne qui commence par « - » : une puce.\nUne ligne « --- » : un trait fin.\n« mot | mot » : un séparateur vertical entre deux mots.\nUn retour à la ligne reste un retour à la ligne."}
+        </Text>
+      </details>
       {versions.length > 0 && (
         <details>
           <summary style={{ cursor: "pointer", fontSize: 12, opacity: 0.7 }}>

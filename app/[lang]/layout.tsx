@@ -87,7 +87,7 @@ export default async function RootLayout({
       className={`${cormorant.variable} ${bodoni.variable} ${montserrat.variable}`}
     >
       <body>
-        {textStyles ? <style dangerouslySetInnerHTML={{ __html: textStyles }} /> : null}
+        {textStyles ? <style id="em-text-styles" dangerouslySetInnerHTML={{ __html: textStyles }} /> : null}
         <a className="skip-link" href="#main">
           {dict.common.skipToContent}
         </a>

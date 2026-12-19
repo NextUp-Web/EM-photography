@@ -8,8 +8,17 @@ import styles from "./AddedSections.module.css";
  * The text sections the editor added to a page: full-width bands, read
  * from left to right, set after the page's last section.
  */
-export default function AddedSections({ dict, page }: { dict: Dictionary; page: SectionPage }) {
-  const sections = addedSections(dict, page);
+export default function AddedSections({
+  dict,
+  page,
+  after,
+}: {
+  dict: Dictionary;
+  page: SectionPage;
+  /** The page section these bands follow; none = the bottom of the page. */
+  after?: string;
+}) {
+  const sections = addedSections(dict, page, after);
   if (sections.length === 0) return null;
 
   return (
@@ -20,6 +29,7 @@ export default function AddedSections({ dict, page }: { dict: Dictionary; page: 
           className={styles.band}
           style={{ textAlign: section.align }}
           data-added-section={page}
+          data-b={`${page}.added.${section.key}`}
         >
           {section.label ? (
             <p className="label">

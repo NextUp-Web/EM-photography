@@ -18,7 +18,7 @@ type Anything = unknown;
 
 const isPair = (value: Anything): value is Record<string, unknown> => {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const keys = Object.keys(value).filter((k) => !k.startsWith("_") && k !== "history");
+  const keys = Object.keys(value).filter((k) => !k.startsWith("_") && k !== "history" && k !== "hidden");
   return keys.length > 0 && keys.every((k) => k === "en" || k === "fr");
 };
 
