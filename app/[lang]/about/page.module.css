@@ -162,6 +162,14 @@
   color: #45413c;
 }
 
+/* on the desktop the three short lines hold one line, as written */
+@media (min-width: 861px) {
+  .panelMeta {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
 
 
 /* ---------- One large vertical frame, centred ---------- */

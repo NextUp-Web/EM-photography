@@ -207,27 +207,28 @@ export const en = {
   about: {
     label: "Behind the lens",
     title: ["A quiet attention to", "what remains."],
-    lead: ["My name is Emra,", "the creative eye behind EM Photography."],
+    lead: ["Hello, I am Emra."],
     body: [
-      "Based in Lausanne, Switzerland, I am drawn to the way photographs allow us to hold onto moments that would otherwise become distant memories.",
+      "Based in Lausanne, Switzerland, I am drawn to the timeless nature of photography \u2014 its ability to preserve fleeting moments and allow us to revisit the emotions we once felt.",
       "I\u2019ve always found beauty in the little things \u2014 the way light falls across a room, the familiarity of a gesture, the atmosphere of a place and the unspoken connection between people.",
-      "Photography brings these fascinations together, allowing me to observe the world with intention and preserve something of its fleeting beauty.",
+      "Photography brings these fascinations together, allowing me to preserve the beauty of genuine emotions and capture everything words cannot say.",
     ],
     traceTitle: ["The art of making", "the fleeting timeless."],
     traceBody: [
-      "To me, photography is about more than creating beautiful imagery. It is about preserving the essence of who we are, the people we love and the moments that become part of our history.",
-      "My approach is primarily documentary, with a subtle editorial influence. I observe closely, guide gently when needed and leave room for the unexpected \u2014 embracing everything from the quietest gestures to the most joyful expressions of emotion.",
+      "The hidden beauty of new horizons, the way the world softens in the golden evening light and the timeless elegance of bygone eras are an endless source of inspiration \u2014 shaping the way I see and photograph the world.",
+      "My approach is primarily documentary, with a subtle editorial influence. I observe closely, guide gently when needed and leave room for the unexpected \u2014 capturing everything from the quietest gestures to the most joyful expressions of emotion.",
       "I see photographs as personal heirlooms \u2014 fragments of life to be cherished, revisited and passed down through generations, carrying as much meaning decades from now as they do today.",
     ],
-    panelText:
-      "Coffee is absolutely non-negotiable, there\u2019s always room for one more perfume, and discovering new places is my endless source of inspiration.",
-    panelMeta: [
-      "Little paws have my whole heart, and I\u2019ll forever be fascinated by the softness of golden hour.",
-      "Perhaps these little things say something about the way I see the world \u2014 with curiosity, sensitivity and an appreciation for beauty in its simplest forms.",
-    ],
+    panelText: "A refined eye for the unspoken.",
+    panelMeta: ["Observed with care.", "Shaped with intention.", "Made to remain."],
     verticalLabel: "A couple walking through a stone loggia",
-    inviteTitle: ["If my way of seeing resonates with yours,", "I would love to hear your story."],
-    cta: "Get in touch",
+    /* the title on two lines, then the note under it */
+    inviteTitle: [
+      "If my way of seeing resonates with yours,",
+      "I would love to hear your story.",
+      "Share your date, location and plans, and I\u2019ll be in touch with availability and next steps.",
+    ],
+    cta: "Enquire",
   },
 
   contact: {

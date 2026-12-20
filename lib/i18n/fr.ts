@@ -213,28 +213,28 @@ export const fr: Dictionary = {
 
   about: {
     label: "Derrière l’objectif",
-    title: ["Un regard attentif", "à ce qui demeure."],
-    lead: ["Emra, photographe et", "créatrice d’EM Photography."],
+    title: ["Une attention discrète", "à ce qui demeure."],
+    lead: ["Hello, moi c’est Emra."],
     body: [
-      "Basée à Lausanne, en Suisse, je suis sensible à la capacité des photographies à préserver des instants qui, sans elles, ne seraient bientôt que de lointains souvenirs.",
-      "J’ai toujours trouvé de la beauté dans les petites choses : la lumière qui traverse une pièce, un geste familier, l’atmosphère d’un lieu ou cette complicité silencieuse entre deux personnes.",
-      "La photographie réunit ces fascinations. Elle m’invite à observer le monde avec attention et à conserver quelque chose de sa beauté éphémère.",
+      "Basée à Lausanne, en Suisse, je suis fascinée par le caractère intemporel de la photographie \u2014 sa capacité à préserver les instants éphémères et à nous faire revivre les émotions ressenties.",
+      "J’ai toujours trouvé de la beauté dans les petites choses \u2014 la manière dont la lumière traverse une pièce, la familiarité d’un geste, l’atmosphère d’un lieu et les liens silencieux qui unissent les personnes.",
+      "La photographie réunit ces fascinations, me permettant de préserver la beauté des émotions sincères et d’immortaliser tout ce que les mots ne sauraient exprimer.",
     ],
     traceTitle: ["L’art de rendre", "l’éphémère intemporel."],
     traceBody: [
-      "À mes yeux, photographier ne se résume pas à créer de belles images. C’est préserver une part de ce que nous sommes, des personnes que nous aimons et des instants qui façonnent notre histoire.",
-      "Mon approche est avant tout documentaire, avec une légère influence éditoriale. J’observe attentivement, je vous guide avec douceur lorsque cela s’y prête et je laisse place à l’imprévu, des gestes les plus discrets aux manifestations de joie les plus éclatantes.",
+      "La beauté cachée de nouveaux horizons, la façon dont le monde s’adoucit sous la lumière dorée du soir et l’élégance intemporelle des époques passées sont une source infinie d’inspiration \u2014 façonnant mon regard et ma manière de photographier le monde.",
+      "Mon approche est avant tout documentaire, avec une légère influence éditoriale. J’observe attentivement, guide avec douceur lorsque cela s’y prête et laisse place à l’inattendu \u2014 immortalisant aussi bien les gestes les plus discrets que les expressions les plus joyeuses de l’émotion.",
       "Je considère les photographies comme un héritage intime : des fragments de vie à chérir, à redécouvrir et à transmettre de génération en génération, porteurs d’autant de sens dans plusieurs décennies qu’aujourd’hui.",
     ],
-    panelText:
-      "Le café est absolument non négociable, il y a toujours de la place pour un parfum de plus, et la découverte de nouveaux horizons est pour moi une source inépuisable d’inspiration.",
-    panelMeta: [
-      "Les petites pattes occupent une place immense dans mon cœur, et je ne cesserai jamais d’être fascinée par la douceur des dernières lueurs du jour.",
-      "Ces petites choses en disent peut-être long sur ma façon de voir le monde : avec curiosité, sensibilité et un amour de la beauté dans ce qu’elle a de plus simple.",
-    ],
+    panelText: "Un regard délicat sur l’indicible.",
+    panelMeta: ["Observé avec sensibilité.", "Façonné avec intention.", "Créé pour durer."],
     verticalLabel: "Un couple marchant sous une loggia de pierre",
-    inviteTitle: ["Si mon regard fait écho au vôtre,", "j’aimerais découvrir votre histoire."],
-    cta: "Me contacter",
+    inviteTitle: [
+      "Si mon regard fait écho au vôtre,",
+      "j’aimerais découvrir votre histoire.",
+      "Partagez la date, le lieu et votre projet, et je vous informerai de mes disponibilités et des prochaines étapes.",
+    ],
+    cta: "Prendre contact",
   },
 
   contact: {

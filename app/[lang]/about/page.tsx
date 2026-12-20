@@ -49,8 +49,17 @@ export default async function AboutPage({ params }: PageParams) {
           </h1>
           <span className={styles.rule} aria-hidden="true" />
           <p className={styles.lead} {...tx("about.lead")}>
-            <Rich text={t.lead[0]} />
-            <br className={styles.wide} /> <Rich text={t.lead[1]} />
+            {/* one line or several, as the editor wrote them */}
+            {t.lead.map((line, index) => (
+              <span key={index}>
+                {index > 0 ? (
+                  <>
+                    <br className={styles.wide} />{" "}
+                  </>
+                ) : null}
+                <Rich text={line} />
+              </span>
+            ))}
           </p>
           {t.body.map((paragraph) => (
             <p key={paragraph} className={styles.body} {...tx("about.body")}>
@@ -110,11 +119,15 @@ export default async function AboutPage({ params }: PageParams) {
 
       <section data-b="about.panel1" className="panel">
         <p className={styles.panelQuote} {...tx("about.panelText")}><Rich text={t.panelText} /></p>
-        {t.panelMeta.map((paragraph) => (
-          <p key={paragraph} className={styles.panelMeta} {...tx("about.panelMeta")}>
-            <Rich text={paragraph} />
-          </p>
-        ))}
+        {/* every line the editor wrote, one after the other on one line */}
+        <p className={styles.panelMeta} {...tx("about.panelMeta")}>
+          {t.panelMeta.map((line, index) => (
+            <span key={index}>
+              {index > 0 ? " " : null}
+              <Rich text={line} />
+            </span>
+          ))}
+        </p>
       </section>
 
       {/* ---------- One large vertical frame, centred ---------- */}
@@ -134,8 +147,14 @@ export default async function AboutPage({ params }: PageParams) {
       <section data-b="about.invite" className="panel" aria-labelledby="about-invite">
         <h2 className={`${styles.title} ${styles.inviteTitle}`} id="about-invite" {...tx("about.inviteTitle")}>
           <span className={styles.phrase}><Rich text={t.inviteTitle[0]} /></span>{" "}
-          <span className={styles.phrase}><Rich text={t.inviteTitle[1]} /></span>
+          <span className={styles.phrase}><Rich text={t.inviteTitle[1] ?? ""} /></span>
         </h2>
+        {/* any further line is the note under the title, before the button */}
+        {t.inviteTitle.slice(2).map((note) => (
+          <p key={note} className={`${styles.body} ${styles.inviteNote}`} {...tx("about.inviteTitle")}>
+            <Rich text={note} />
+          </p>
+        ))}
         <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.cta}`} {...tx("about.cta")}>
           <Rich text={t.cta} />
         </Link>
