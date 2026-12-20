@@ -15,6 +15,7 @@ import {
 import Rich from "@/components/ui/Rich";
 import { tx } from "@/lib/sanity/tx";
 import AddedSections from "@/components/sections/AddedSections";
+import Reviews from "@/components/sections/Reviews";
 import styles from "./page.module.css";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -77,7 +78,8 @@ export default async function HomePage({ params }: PageParams) {
       {/* ---------- Place — one line between Philosophy and Approach ---------- */}
       <AddedSections dict={dict} page="home" after="home.philosophy" />
 
-      <p data-b="home.place" className={`label ${styles.place}`} {...tx("home.place")}><Rich text={t.place} /></p>
+      {/* set exactly as the Philosophy title above: same face, size and capitals */}
+      <p data-b="home.place" className={`${styles.title} ${styles.caps} ${styles.place}`} {...tx("home.place")}><Rich text={t.place} /></p>
 
       {/* ---------- Approach — two frames, then text ---------- */}
       <AddedSections dict={dict} page="home" after="home.place" />
@@ -195,14 +197,45 @@ export default async function HomePage({ params }: PageParams) {
           <Rich text={t.panelTwoText} />
         </p>
         <p className={`${styles.quoteMeta} ${styles.quoteMetaOne} ${styles.quoteMetaTwo}`} {...tx("home.panelTwoMeta")}>
-          <span className={styles.metaLine}><Rich text={t.panelTwoMeta[0]} /></span>{" "}
-          <span className={styles.metaLine}><Rich text={t.panelTwoMeta[1]} /></span>
+          {/* every line the editor wrote; on the phone the last one goes
+              to a line of its own */}
+          {t.panelTwoMeta.length > 1 ? (
+            <>
+              <span className={styles.metaLine}>
+                {t.panelTwoMeta.slice(0, -1).map((line, index) => (
+                  <span key={index}>
+                    {index > 0 ? " " : null}
+                    <Rich text={line} />
+                  </span>
+                ))}
+              </span>{" "}
+              <span className={styles.metaLine}><Rich text={t.panelTwoMeta[t.panelTwoMeta.length - 1]} /></span>
+            </>
+          ) : (
+            <span className={styles.metaLine}><Rich text={t.panelTwoMeta[0] ?? ""} /></span>
+          )}
         </p>
+      </section>
+
+      {/* ---------- Kind words — the clients' reviews, one at a time,
+          centred on the page ---------- */}
+      <AddedSections dict={dict} page="home" after="home.panel2" />
+
+      <section data-b="home.kindWords" className={styles.kindWords} aria-labelledby="kind-words">
+        <Reviews
+          reviews={t.kindWords}
+          path="home.kindWords"
+          label={
+            <p className="label" id="kind-words" {...tx("home.kindWordsLabel")}>
+              <Rich text={t.kindWordsLabel} />
+            </p>
+          }
+        />
       </section>
 
       {/* ---------- The invitation — one monochrome photograph from margin
           to margin, the words over its left side, centred on its height ---------- */}
-      <AddedSections dict={dict} page="home" after="home.panel2" />
+      <AddedSections dict={dict} page="home" after="home.kindWords" />
 
       <section data-b="home.invite" className={styles.invite} aria-labelledby="invite">
         <Figure
@@ -213,8 +246,9 @@ export default async function HomePage({ params }: PageParams) {
           className={styles.inviteFigure}
         />
         <div className={styles.inviteText}>
+          <p className={`label ${styles.inviteTags} ${styles.inviteBooking}`} {...tx("home.booking")}><Rich text={t.booking} /></p>
           <h2 className={`${styles.title} ${styles.caps}`} id="invite" {...tx("home.inviteTitle")}>
-            <Lines lines={t.inviteTitle} />
+            {t.inviteTitle.join(" ")}
             <br />
             <em className={styles.inviteEm} {...tx("home.inviteTitleEm")}><Rich text={t.inviteTitleEm} /></em>
           </h2>
@@ -223,25 +257,8 @@ export default async function HomePage({ params }: PageParams) {
             <Rich text={t.inviteCta} />
           </Link>
         </div>
-        <p className={`label ${styles.inviteLocation}`} {...tx("home.inviteLocation")}>
-          <Dotted items={t.inviteLocation} dotClass={styles.inviteDot} />
-        </p>
       </section>
       <AddedSections dict={dict} page="home" />
     </div>
   );
-}
-
-/** Words set in a line with a middle dot between each. */
-function Dotted({ items, dotClass }: { items: readonly string[]; dotClass: string }) {
-  return items.map((item, index) => (
-    <span key={item}>
-      {index > 0 ? (
-        <span className={dotClass} aria-hidden="true">
-          &middot;
-        </span>
-      ) : null}
-      {item}
-    </span>
-  ));
 }

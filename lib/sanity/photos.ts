@@ -1,11 +1,9 @@
 import type { Photo } from "../data";
 import {
   COLLECTIONS,
-  EXPERIENCE_CLOSING,
   EXPERIENCE_COLLECTIONS,
-  EXPERIENCE_HERO,
+  EXPERIENCE_REVIEWS,
   PHOTOS,
-  PORTFOLIO_CLOSING,
   PORTFOLIO_GRID,
   SELECTED_STORIES,
 } from "../data";
@@ -94,14 +92,13 @@ export const PHOTO_GROUPS: SlotGroup[] = [
     path: ["experience"],
     title: "Page Experience — photos fixes",
     slots: [
-      { field: "hero", title: `Photo d'ouverture — ${glance(EXPERIENCE_HERO)}`, photo: EXPERIENCE_HERO, hideable: false },
       ...EXPERIENCE_COLLECTIONS.map((photo, i) => ({
         field: `c${i + 1}`,
         title: `Collection ${i + 1} — ${glance(photo)}`,
         photo,
         hideable: false,
       })),
-      { field: "closing", title: `Grande photo de fin — ${glance(EXPERIENCE_CLOSING)}`, photo: EXPERIENCE_CLOSING, hideable: false },
+      { field: "reviews", title: `Photo des avis clients — ${glance(EXPERIENCE_REVIEWS)}`, photo: EXPERIENCE_REVIEWS, hideable: false },
     ],
   },
   named("about"),
@@ -117,12 +114,6 @@ export const PHOTO_GROUPS: SlotGroup[] = [
         photo,
         hideable: true,
       })),
-      {
-        field: "closing",
-        title: `Grande photo de fin — ${glance(PORTFOLIO_CLOSING)}`,
-        photo: PORTFOLIO_CLOSING,
-        hideable: false,
-      },
     ],
   },
   ...COLLECTIONS.map<SlotGroup>((collection) => ({

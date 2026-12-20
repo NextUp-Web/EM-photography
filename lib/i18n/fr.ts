@@ -94,6 +94,13 @@ export const fr: Dictionary = {
     moreAboutMe: "En savoir plus sur moi",
     panelTwoText: "Saisir la beauté de l’amour à l’état pur.",
     panelTwoMeta: ["Un instant suspendu dans le temps,", "un souvenir pour l’éternité."],
+    kindWordsLabel: "Kind words",
+    kindWords: [
+      { quote: "Avis client à venir \u2014 texte à remplacer dans l’éditeur.", names: "Prénom + Prénom" },
+      { quote: "Avis client à venir \u2014 texte à remplacer dans l’éditeur.", names: "Prénom + Prénom" },
+      { quote: "Avis client à venir \u2014 texte à remplacer dans l’éditeur.", names: "Prénom + Prénom" },
+    ],
+    booking: "Réservations 2027\u20132028",
     inviteTitle: ["Créons ensemble", "des souvenirs"],
     inviteTitleEm: "qui ont du sens.",
     inviteText: "Pour les célébrations, les liens et les chapitres de vie dont vous souhaitez garder une trace.",
@@ -103,7 +110,11 @@ export const fr: Dictionary = {
 
   experience: {
     heroLabel: "Des collections pensées pour célébrer à votre manière",
-    title: ["Des collections pensées", "pour célébrer à votre manière."],
+    title: [
+      "Expérience",
+      "Chaque chapitre de vie est unique, tout comme la manière dont vous choisissez de la célébrer. Où que votre histoire vous mène, chaque collection est soigneusement pensée pour immortaliser les instants les plus précieux \u2014 des souvenirs intemporels que vous chérirez toute votre vie.",
+    ],
+    intro: "Des collections pensées pour célébrer à votre manière.",
     collections: [
       {
         number: "01",
@@ -144,6 +155,14 @@ export const fr: Dictionary = {
         note: "Pour ces chapitres de vie que l’on souhaite garder précieusement.",
       },
     ],
+    reviews: [
+      { quote: "Avis client à venir \u2014 texte à remplacer dans l’éditeur.", names: "Prénom + Prénom" },
+      { quote: "Avis client à venir \u2014 texte à remplacer dans l’éditeur.", names: "Prénom + Prénom" },
+      { quote: "Avis client à venir \u2014 texte à remplacer dans l’éditeur.", names: "Prénom + Prénom" },
+    ],
+    previousReview: "Avis précédent",
+    nextReview: "Avis suivant",
+    reviewsLabel: "Kind words",
     processLabel: "Le déroulement",
     steps: [
       {

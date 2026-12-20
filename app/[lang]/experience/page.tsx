@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Figure from "@/components/ui/Figure";
+import Reviews from "@/components/sections/Reviews";
 import Lines from "@/components/ui/Lines";
-import { EXPERIENCE_CLOSING, EXPERIENCE_COLLECTIONS, EXPERIENCE_HERO } from "@/lib/data";
+import { EXPERIENCE_COLLECTIONS, EXPERIENCE_REVIEWS } from "@/lib/data";
 import {
   alternatesFor,
   getDictionary,
@@ -30,10 +31,11 @@ export async function generateMetadata({ params }: PageParams) {
 
 /**
  * On the site's system: one column on the shared measure, sections
- * separated by --gap-section, type from the one scale. A hero with the
- * page's title, four collections — text and photograph side by side,
- * alternating — the four steps of the process in a row, and one
- * photograph with the closing invitation.
+ * separated by --gap-section, type from the one scale. The page opens as
+ * the portfolio does — its title, centred, and the words under it — then
+ * four collections, text and photograph side by side, alternating; the
+ * clients' reviews over one photograph; the pricing guide; and the four
+ * steps of the process in a row.
  */
 export default async function ExperiencePage({ params }: PageParams) {
   const lang = (await params).lang as Locale;
@@ -42,21 +44,20 @@ export default async function ExperiencePage({ params }: PageParams) {
 
   return (
     <div className="page">
-      {/* ---------- Hero — the title over the photograph ---------- */}
-      <section data-b="experience.hero" className={styles.hero} aria-label={t.heroLabel}>
-        <Figure
-          photo={localizePhoto(EXPERIENCE_HERO, dict)}
-          ratio={1.7}
-          mobileRatio={0.8}
-          sizes="100vw"
-          priority
-        />
-        <div className={styles.heroText}>
-          <h1 className={styles.heroTitle} {...tx("experience.title")}>
-            <Phrases lines={t.title} className={styles.phrase} />
-          </h1>
-          <span className={styles.heroLine} aria-hidden="true" />
-        </div>
+      {/* ---------- Opening — the title, centred, as on the portfolio ---------- */}
+      <section data-b="experience.hero" className={styles.intro} aria-labelledby="experience-title">
+        <h1 className={styles.introTitle} id="experience-title" {...tx("experience.title")}>
+          <Rich text={t.title[0]} />
+        </h1>
+        <span className={styles.rule} aria-hidden="true" />
+        <p className={styles.tagline} {...tx("experience.intro")}>
+          <Rich text={t.intro} />
+        </p>
+        {t.title.slice(1).map((paragraph) => (
+          <p key={paragraph} className={styles.tagline} {...tx("experience.title")}>
+            <Rich text={paragraph} />
+          </p>
+        ))}
       </section>
 
       {/* ---------- The collections — text and photograph, alternating ---------- */}
@@ -77,7 +78,6 @@ export default async function ExperiencePage({ params }: PageParams) {
               <h2 className={styles.title} id={`collection-${collection.number}`} {...tx(`experience.collections.i${index}.title`)}>
                 <Lines lines={collection.title} />
               </h2>
-              <p className={styles.from} {...tx(`experience.collections.i${index}.from`)}><Rich text={collection.from} /></p>
               {collection.body.map((paragraph) => (
                 <p key={paragraph} className={styles.body} {...tx(`experience.collections.i${index}.body`)}>
                   <Rich text={paragraph} />
@@ -97,8 +97,30 @@ export default async function ExperiencePage({ params }: PageParams) {
         ))}
       </div>
 
-      {/* ---------- The process — four steps, side by side ---------- */}
+      {/* ---------- Kind words — the reviews over one photograph ---------- */}
       <AddedSections dict={dict} page="experience" after="experience.collections" />
+
+      <section data-b="experience.reviews" className={styles.reviews} aria-label={t.reviewsLabel}>
+        <Reviews
+          reviews={t.reviews}
+          path="experience.reviews"
+          photo={localizePhoto(EXPERIENCE_REVIEWS, dict)}
+          previousLabel={t.previousReview}
+          nextLabel={t.nextReview}
+        />
+      </section>
+
+      {/* ---------- The pricing guide ---------- */}
+      <AddedSections dict={dict} page="experience" after="experience.reviews" />
+
+      <div data-b="experience.pricing" className={styles.pricing}>
+        <Link href={localizePath("/contact", lang)} className="btn btn-dark" {...tx("experience.closingCta")}>
+          <Rich text={t.closingCta} />
+        </Link>
+      </div>
+
+      {/* ---------- The process — four steps, side by side ---------- */}
+      <AddedSections dict={dict} page="experience" after="experience.pricing" />
 
       <section data-b="experience.process" className={styles.process} aria-labelledby="process">
         <p className="label" id="process" {...tx("experience.processLabel")}>
@@ -116,39 +138,9 @@ export default async function ExperiencePage({ params }: PageParams) {
         </ol>
       </section>
 
-      {/* ---------- The closing invitation — one photograph, margin to margin ---------- */}
       <AddedSections dict={dict} page="experience" after="experience.process" />
-
-      <section data-b="experience.closing" className={styles.closing} aria-labelledby="experience-invite">
-        <Figure
-          photo={localizePhoto(EXPERIENCE_CLOSING, dict)}
-          ratio={2.2}
-          mobileRatio={0.95}
-          sizes="100vw"
-          className={styles.closingFigure}
-        />
-        <div className={styles.closingText}>
-          <span className={styles.closingLine} aria-hidden="true" />
-          <h2 className={styles.closingTitle} id="experience-invite" {...tx("experience.closingTitle")}>
-            <Phrases lines={t.closingTitle} className={styles.phrase} />
-          </h2>
-          <p className={styles.closingBody} {...tx("experience.closingBody")}><Rich text={t.closingBody} /></p>
-          <Link href={localizePath("/contact", lang)} className={`btn btn-light ${styles.closingCta}`} {...tx("experience.closingCta")}>
-            <Rich text={t.closingCta} />
-          </Link>
-        </div>
-      </section>
       <AddedSections dict={dict} page="experience" />
     </div>
   );
 }
 
-/** A title in lines: one line each on the desktop, one flowing measure on the phone. */
-function Phrases({ lines, className }: { lines: readonly string[]; className: string }) {
-  return lines.map((line, index) => (
-    <span key={line}>
-      {index > 0 ? " " : null}
-      <span className={className}>{line}</span>
-    </span>
-  ));
-}

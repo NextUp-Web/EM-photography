@@ -86,6 +86,13 @@ export const en = {
     moreAboutMe: "More about me",
     panelTwoText: "Documenting the raw beauty of love.",
     panelTwoMeta: ["A moment in time,", "a memory for eternity."],
+    kindWordsLabel: "Kind words",
+    kindWords: [
+      { quote: "Client review to come \u2014 text to be replaced in the editor.", names: "First name + First name" },
+      { quote: "Client review to come \u2014 text to be replaced in the editor.", names: "First name + First name" },
+      { quote: "Client review to come \u2014 text to be replaced in the editor.", names: "First name + First name" },
+    ],
+    booking: "Booking 2027\u20132028",
     inviteTitle: ["Let\u2019s create", "something"],
     inviteTitleEm: "meaningful.",
     inviteText: "For the celebrations, connections and chapters of life you wish to hold onto.",
@@ -95,7 +102,12 @@ export const en = {
 
   experience: {
     heroLabel: "Collections designed around the way you celebrate",
-    title: ["Collections designed around", "the way you celebrate."],
+    /* the page's title, then the paragraph under the opening line */
+    title: [
+      "Experience",
+      "Every chapter of life is unique, and so is the way you choose to celebrate it. Wherever your story may take you, each collection is thoughtfully designed to capture the moments that matter most \u2014 creating timeless memories you will cherish forever.",
+    ],
+    intro: "Collections designed around the way you celebrate.",
     collections: [
       {
         number: "01",
@@ -136,6 +148,14 @@ export const en = {
         note: "For the chapters worth holding onto.",
       },
     ],
+    reviews: [
+      { quote: "Client review to come \u2014 text to be replaced in the editor.", names: "First name + First name" },
+      { quote: "Client review to come \u2014 text to be replaced in the editor.", names: "First name + First name" },
+      { quote: "Client review to come \u2014 text to be replaced in the editor.", names: "First name + First name" },
+    ],
+    previousReview: "Previous review",
+    nextReview: "Next review",
+    reviewsLabel: "Kind words",
     processLabel: "The process",
     steps: [
       {

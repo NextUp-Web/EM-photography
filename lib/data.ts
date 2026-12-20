@@ -581,6 +581,14 @@ export const EXPERIENCE_COLLECTIONS: Photo[] = [
   },
 ];
 
+/** the one photograph the clients' reviews are set over, monochrome */
+export const EXPERIENCE_REVIEWS: Photo = {
+  src: `${V3}/portfolio/pair-veil.webp`,
+  alt: "The veil lifted and lit from behind under a stone loggia",
+  position: "center 45%",
+  bw: true,
+};
+
 export const EXPERIENCE_CLOSING: Photo = {
   src: `${V3}/portfolio/closing.webp`,
   alt: "The lake at sunset, the mountains and a wooded point beyond",

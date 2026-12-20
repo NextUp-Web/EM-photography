@@ -54,7 +54,7 @@ export default function Footer({ lang, common }: FooterProps) {
             rel="noreferrer noopener"
             aria-label={`${common.instagram} — @${INSTAGRAM_HANDLE}`}
           >
-            <InstagramGlyph size={22} />
+            <InstagramGlyph size={18} />
           </a>
           <a
             className={styles.social}
@@ -63,7 +63,7 @@ export default function Footer({ lang, common }: FooterProps) {
             rel="noreferrer noopener"
             aria-label={common.whatsapp}
           >
-            <WhatsAppGlyph size={22} />
+            <WhatsAppGlyph size={18} />
           </a>
         </div>
 

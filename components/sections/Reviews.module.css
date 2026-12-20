@@ -1,0 +1,158 @@
+/* ============================================================
+   Reviews — one at a time, the next fading in where the last
+   one was. Every review sits in the same cell of one grid, so
+   the block takes the height of the longest and never jumps.
+   ============================================================ */
+
+.stack {
+  display: grid;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.7s var(--ease),
+    visibility 0s linear 0.7s;
+}
+
+.active {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.7s var(--ease) 0.15s,
+    visibility 0s;
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.names {
+  margin-top: var(--step-m);
+  font-family: var(--font-display);
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ---------- Plain — centred on the page, on its own white ---------- */
+
+.plain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--step-m);
+  text-align: center;
+}
+
+.plain .quote {
+  max-width: 52ch;
+  font-size: var(--t-lead);
+  color: var(--color-ink);
+}
+
+.plain .names {
+  font-size: var(--t-body);
+  color: var(--color-meta);
+}
+
+/* ---------- Over one photograph, as in the reference ---------- */
+
+.framed {
+  position: relative;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.figure {
+  background: var(--soft-black);
+}
+
+/* a soft shade over the whole frame, so the white words always read */
+.figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 24, 22, 0.34);
+  pointer-events: none;
+}
+
+.over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 7cqw;
+  color: var(--warm-white);
+}
+
+.framed .quote {
+  font-size: max(0.95rem, 4.1cqw);
+  font-weight: 300;
+  line-height: 1.38;
+  color: var(--warm-white);
+}
+
+.framed .names {
+  margin-top: 6cqw;
+  font-size: max(0.8rem, 3.1cqw);
+  color: var(--warm-white);
+}
+
+/* the arrows either side, the number between them, at the frame's foot */
+.controls {
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  bottom: 6cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--warm-white);
+  cursor: pointer;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.arrow:hover,
+.arrow:focus-visible {
+  opacity: 0.6;
+}
+
+.count {
+  font-family: var(--font-display);
+  font-size: max(0.8rem, 3cqw);
+  letter-spacing: 0.08em;
+  color: var(--warm-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .active {
+    transition: none;
+  }
+}

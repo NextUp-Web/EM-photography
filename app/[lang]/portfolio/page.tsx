@@ -1,7 +1,5 @@
-import Link from "next/link";
 import Figure from "@/components/ui/Figure";
-import Lines from "@/components/ui/Lines";
-import { PORTFOLIO_CLOSING, PORTFOLIO_GRID, PORTFOLIO_GRID_PHONE, type Photo } from "@/lib/data";
+import { PORTFOLIO_GRID, PORTFOLIO_GRID_PHONE, type Photo } from "@/lib/data";
 import { extraPhotos, isHiddenPhoto } from "@/lib/sanity/photos";
 import AddedSections from "@/components/sections/AddedSections";
 import {
@@ -9,7 +7,6 @@ import {
   getDictionary,
   type Dictionary,
   isLocale,
-  localizePath,
   localizePhoto,
   type Locale,
 } from "@/lib/i18n";
@@ -33,8 +30,7 @@ export async function generateMetadata({ params }: PageParams) {
 /**
  * On the home page's system: one column on the site's measure, sections
  * separated by --gap-section, type from the one scale. The page opens on
- * its title, centred, then a cascade of photographs from margin to margin,
- * and one photograph with the invitation that closes it.
+ * its title, centred, then a cascade of photographs from margin to margin.
  */
 /**
  * The cascade as the editor left it: the code's frames (minus any she hid,
@@ -87,25 +83,9 @@ export default async function PortfolioPage({ params }: PageParams) {
         ))}
       </section>
 
-      {/* ---------- The stories — three words under the title ---------- */}
-      <AddedSections dict={dict} page="portfolio" after="portfolio.intro" />
-
-      <section data-b="portfolio.stories" className={styles.stories} aria-labelledby="portfolio-stories">
-        <p className="label" id="portfolio-stories" {...tx("portfolio.storiesLabel")}>
-          <Rich text={t.storiesLabel} />
-        </p>
-        <ul className={styles.storyList}>
-          {t.stories.map((story) => (
-            <li key={story} {...tx("portfolio.stories")}>
-              <Rich text={story} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* ---------- The cascade — three columns on the desktop, two on the
           phone, from margin to margin ---------- */}
-      <AddedSections dict={dict} page="portfolio" after="portfolio.stories" />
+      <AddedSections dict={dict} page="portfolio" after="portfolio.intro" />
 
       {[grid.desktop, grid.phone].map((columns, layout) => (
         <section data-b="portfolio.grid"
@@ -131,31 +111,7 @@ export default async function PortfolioPage({ params }: PageParams) {
         </section>
       ))}
 
-      {/* ---------- The invitation — one rectangle, margin to margin ---------- */}
       <AddedSections dict={dict} page="portfolio" after="portfolio.grid" />
-
-      <section data-b="portfolio.closing" className={styles.closing} aria-labelledby="portfolio-invite">
-        <Figure
-          photo={localizePhoto(PORTFOLIO_CLOSING, dict)}
-          ratio={2.2}
-          mobileRatio={0.8}
-          sizes="100vw"
-          className={styles.closingFigure}
-        />
-        <div className={styles.closingText}>
-          <p className={`label ${styles.closingLabel}`} {...tx("portfolio.closingLabel")}><Rich text={t.closingLabel} /></p>
-          <h2 className={styles.closingTitle} id="portfolio-invite" {...tx("portfolio.closingTitle")}>
-            <Lines lines={t.closingTitle} />
-          </h2>
-          <Link
-            href={localizePath("/contact", lang)}
-            className={`btn btn-light ${styles.closingCta}`}
-            {...tx("common.enquire")}
-          >
-            {dict.common.enquire}
-          </Link>
-        </div>
-      </section>
       <AddedSections dict={dict} page="portfolio" />
     </div>
   );

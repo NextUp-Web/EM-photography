@@ -14,7 +14,7 @@
 
   width: min(var(--measure-max), 100% - 2 * var(--measure-gutter));
   margin-inline: auto;
-  padding: var(--gap-section) 0 var(--gap-section);
+  padding: calc(var(--gap-section) * 0.6) 0;
   background: var(--color-page);
 }
 
@@ -30,8 +30,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--step-l);
-  margin-top: var(--gap-section);
+  gap: var(--step-m);
+  margin-top: calc(var(--gap-section) * 0.6);
   text-align: center;
 }
 
@@ -172,9 +172,18 @@
 /* On the phone the line stays whole: the two places and the dot centred
    together on one line, the size following the width of the screen. */
 @media (max-width: 860px) {
-  /* the French links run longer: a little closer, still on one line */
+  /* on the phone the five links stand in two centred rows: three, then two */
+  .nav,
   :global(html[lang="fr-CH"]) .nav {
-    column-gap: 14px;
+    width: min(100%, 360px);
+    margin-inline: auto;
+    gap: 16px 0;
+  }
+
+  .nav > li {
+    flex: 0 0 33.333%;
+    display: flex;
+    justify-content: center;
   }
 
   .place {

@@ -3,39 +3,23 @@
 
    On the site's system (globals.css): one column on the shared
    measure, sections separated by --gap-section, type from the one
-   scale. The hero carries the title; the four collections set text
-   and photograph side by side, alternating; the four steps of the
-   process stand in a row; one photograph closes the page.
+   scale. The page opens on its title, centred, as the portfolio does;
+   the four collections set text and photograph side by side,
+   alternating; the reviews stand over one photograph, then the
+   pricing guide and the four steps of the process in a row.
    ============================================================ */
 
-/* a title's line: its own line on the desktop, flowing on the phone */
-.phrase {
-  display: block;
-}
+/* ---------- Opening — the title, centred, as on the portfolio ---------- */
 
-/* ---------- Hero ---------- */
-
-.hero {
-  position: relative;
-}
-
-.heroText {
-  position: absolute;
-  top: clamp(20px, 4.4cqw, 64px);
-  left: 0;
-  right: 0;
+.intro {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-inline: var(--step-l);
   text-align: center;
 }
 
-.hero {
-  container-type: inline-size;
-}
-
-.heroTitle {
+/* the portfolio's title, in capitals */
+.introTitle {
   font-family: var(--font-display);
   font-size: var(--t-display);
   font-weight: 400;
@@ -45,13 +29,30 @@
   color: var(--color-ink);
 }
 
-/* the short vertical line under the title */
-.heroLine {
+/* the short rule under the title, as on the portfolio */
+.rule {
   display: block;
-  width: 1px;
-  height: clamp(20px, 2.4cqw, 34px);
+  width: 48px;
+  height: 1px;
   margin-top: var(--step-m);
-  background: var(--color-ink);
+  background: var(--warm-grey);
+}
+
+/* the portfolio's paragraph, exactly */
+.tagline {
+  max-width: 58ch;
+  font-family: var(--font-display);
+  font-size: var(--t-body);
+  line-height: 1.7;
+  color: var(--color-body);
+}
+
+.rule + .tagline {
+  margin-top: var(--step-m);
+}
+
+.tagline + .tagline {
+  margin-top: var(--step-s);
 }
 
 /* ---------- The collections ---------- */
@@ -105,7 +106,7 @@
 .title {
   margin-top: var(--step-m);
   font-family: var(--font-display);
-  font-size: var(--t-display);
+  font-size: var(--t-statement);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: 0.02em;
@@ -113,23 +114,15 @@
   color: var(--color-ink);
 }
 
-.from {
-  margin-top: var(--step-s);
-  font-family: var(--font-display);
-  font-size: var(--t-lead);
-  line-height: 1.5;
-  color: var(--color-ink);
-}
-
 .body {
   max-width: 56ch;
   font-family: var(--font-display);
-  font-size: var(--t-body);
+  font-size: calc(var(--t-body) * 0.92);
   line-height: 1.7;
   color: var(--color-body);
 }
 
-.from + .body {
+.title + .body {
   margin-top: var(--step-m);
 }
 
@@ -140,10 +133,23 @@
 .note {
   margin-top: var(--step-m);
   font-family: var(--font-display);
-  font-size: var(--t-body);
+  font-size: calc(var(--t-body) * 0.92);
   font-style: italic;
   line-height: 1.5;
   color: var(--color-ink);
+}
+
+/* ---------- The reviews — more air between them and the collections ---------- */
+
+.reviews {
+  margin-top: calc(var(--gap-section) * 0.5);
+}
+
+/* ---------- The pricing guide, above the process ---------- */
+
+.pricing {
+  display: flex;
+  justify-content: center;
 }
 
 /* ---------- The process ---------- */
@@ -189,73 +195,6 @@
   color: var(--color-body);
 }
 
-/* ---------- The closing invitation ---------- */
-
-.closing {
-  position: relative;
-}
-
-.closingFigure {
-  background: var(--soft-black);
-}
-
-/* a soft shade gathered behind the words, as on the portfolio's closing */
-.closingFigure::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 60% 70% at 50% 50%,
-    rgba(25, 24, 22, 0.55) 0%,
-    rgba(25, 24, 22, 0.36) 55%,
-    rgba(25, 24, 22, 0.18) 100%
-  );
-  pointer-events: none;
-}
-
-.closingText {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--panel-pad) var(--measure-gutter);
-  text-align: center;
-  color: var(--warm-white);
-}
-
-.closingLine {
-  display: block;
-  width: 1px;
-  height: 28px;
-  background: var(--warm-white);
-}
-
-.closingTitle {
-  margin-top: var(--step-s);
-  font-family: var(--font-display);
-  font-size: var(--t-display);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--warm-white);
-}
-
-.closingBody {
-  margin-top: var(--step-s);
-  font-family: var(--font-display);
-  font-size: var(--t-body);
-  font-style: italic;
-  line-height: 1.5;
-  color: var(--warm-white);
-}
-
-.closingCta {
-  margin-top: var(--step-l);
-}
-
 /* ============================================================
    Tablet and phone
    ============================================================ */
@@ -268,19 +207,10 @@
 }
 
 @media (max-width: 860px) {
-  .heroTitle,
-  .closingTitle,
+  .introTitle,
+  .tagline,
   .title {
     text-wrap: balance;
-  }
-
-  .heroTitle .phrase,
-  .closingTitle .phrase {
-    display: inline;
-  }
-
-  .heroText {
-    top: 20px;
   }
 
   /* one column: the photograph, then its words, every time */
@@ -311,13 +241,5 @@
   .steps {
     grid-template-columns: 1fr;
     gap: var(--step-l);
-  }
-
-  .heroTitle {
-    font-size: var(--t-title);
-  }
-
-  .closingTitle {
-    font-size: var(--t-title);
   }
 }
