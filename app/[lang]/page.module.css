@@ -284,7 +284,7 @@
    further right, clear of the words */
 @media (min-width: 861px) {
   .inviteFigure img {
-    transform: scale(1.45);
+    transform: scale(1.5);
     transform-origin: 0% 40%;
   }
 }
@@ -508,7 +508,7 @@
   }
 
   .inviteText {
-    top: 8.4cqw;
+    top: 4cqw;
     left: 7.8cqw;
     right: 8cqw;
     transform: none;
@@ -542,7 +542,7 @@
   }
 
   .inviteCta {
-    margin-top: 3.65cqw;
+    margin-top: 2.6cqw;
     min-width: 28.5cqw;
     min-height: 10.45cqw;
     /* room either side for a longer word, as in French */
