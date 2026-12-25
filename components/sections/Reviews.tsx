@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FocusEvent, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Figure from "@/components/ui/Figure";
 import Rich from "@/components/ui/Rich";
 import { tx } from "@/lib/sanity/tx";
@@ -20,28 +20,37 @@ type ReviewsProps = {
   label?: ReactNode;
 };
 
-/** How long each review stays before the next one fades in. */
-const HOLD_MS = 6000;
+/* How long a review stays: the time to read it, at an easy 230 words a
+   minute or so, plus the moment it takes to fade in. Never under 3 s. */
+const MS_PER_WORD = 260;
+const FADE_MS = 600;
+const MIN_MS = 3000;
+
+function holdFor(review: Review) {
+  const words = `${review.quote} ${review.names}`.trim().split(/\s+/).length;
+  return Math.max(MIN_MS, words * MS_PER_WORD + FADE_MS);
+}
 
 /**
  * Client reviews, one at a time, in the same place: the review fades out
- * as the next fades in, and the next comes by itself after a pause. Set
+ * as the next fades in, and the next comes by itself, in an endless loop. Set
  * plain (centred on the page) or over one fixed photograph, with an arrow
  * either side and the number between them.
  */
 export default function Reviews({ reviews, path, photo, previousLabel, nextLabel, label }: ReviewsProps) {
   const count = reviews.length;
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-
   const go = useCallback((step: number) => setCurrent((index) => (index + step + count) % count), [count]);
 
+  /* Round and round, never held: not by a mouse, a finger or the arrows,
+     which only start the count again on the review they bring up. */
+  const hold = count ? holdFor(reviews[current % count]) : 0;
+
   useEffect(() => {
-    if (paused || count < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setTimeout(() => go(1), HOLD_MS);
+    if (count < 2) return;
+    const timer = window.setTimeout(() => go(1), hold);
     return () => window.clearTimeout(timer);
-  }, [current, paused, count, go]);
+  }, [current, hold, count, go]);
 
   const slides = (
     <div className={styles.stack}>
@@ -66,22 +75,9 @@ export default function Reviews({ reviews, path, photo, previousLabel, nextLabel
     </div>
   );
 
-  /* Held still under a mouse or for a keyboard reader only: a finger has no
-     "leave", so a tap on a phone would stop the reviews for good. */
-  const pause = {
-    onPointerEnter: (event: PointerEvent) => {
-      if (event.pointerType === "mouse") setPaused(true);
-    },
-    onPointerLeave: () => setPaused(false),
-    onFocus: (event: FocusEvent) => {
-      if (event.target.matches(":focus-visible")) setPaused(true);
-    },
-    onBlur: () => setPaused(false),
-  };
-
   if (!photo) {
     return (
-      <div className={styles.plain} {...pause}>
+      <div className={styles.plain}>
         {label}
         {slides}
       </div>
@@ -89,7 +85,7 @@ export default function Reviews({ reviews, path, photo, previousLabel, nextLabel
   }
 
   return (
-    <div className={styles.framed} {...pause}>
+    <div className={styles.framed}>
       <Figure photo={photo} ratio={0.62} mobileRatio={0.57} sizes="(max-width: 860px) 100vw, 560px" className={styles.figure} />
       <div className={styles.over}>
         {slides}
@@ -97,7 +93,7 @@ export default function Reviews({ reviews, path, photo, previousLabel, nextLabel
           <button type="button" className={styles.arrow} onClick={() => go(-1)} aria-label={previousLabel}>
             <Arrow flip />
           </button>
-          <p className={styles.count} aria-live="polite">
+          <p className={styles.count}>
             {current + 1} / {count}
           </p>
           <button type="button" className={styles.arrow} onClick={() => go(1)} aria-label={nextLabel}>
