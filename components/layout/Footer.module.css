@@ -198,11 +198,23 @@
   }
 }
 
+/* ---------- Under the home page, on every screen ----------
+
+   The closing lines light and grey, so that only the links speak. */
+:global(body:has([data-b="home.hero"])) .place,
+:global(body:has([data-b="home.hero"])) .legal {
+  font-weight: 500;
+  color: var(--color-meta);
+}
+
+:global(body:has([data-b="home.hero"])) .legal {
+  font-size: 0.66rem;
+}
+
 /* ---------- Under the home page, on the desktop ----------
 
    The same centred column, quieter: more air between the monogram, the
-   links and the marks, then the three closing lines kept together, light
-   and grey, so that only the links speak. */
+   links and the marks, then the three closing lines kept together. */
 @media (min-width: 861px) {
   :global(body:has([data-b="home.hero"])) .footer {
     padding-bottom: 44px;
@@ -213,11 +225,8 @@
     margin-top: 44px;
   }
 
-  :global(body:has([data-b="home.hero"])) .place,
-  :global(body:has([data-b="home.hero"])) .legal {
+  :global(body:has([data-b="home.hero"])) .place {
     font-size: 0.66rem;
-    font-weight: 500;
-    color: var(--color-meta);
   }
 
   :global(body:has([data-b="home.hero"])) .legal,

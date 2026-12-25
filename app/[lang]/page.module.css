@@ -64,6 +64,11 @@
   margin-top: var(--step-s);
 }
 
+/* a line break the phone alone takes */
+.phoneBreak {
+  display: none;
+}
+
 /* the footer's monogram, a size smaller under this page */
 :global(body):has(.home) {
   --footer-logo-size: clamp(58px, 4.4vw, 66px);
@@ -364,13 +369,41 @@
     text-wrap: balance;
   }
 
-  /* The type goes above the couple on the phone — the frame, the words
-     and their sizes as the phone mockup draws them, each a share of the
-     frame's width (100cqw). */
+  /* The two ivory statements share one size: the longest line of the two,
+     in ems, always fits the width of the screen. */
+  .statement :global(.section-title) {
+    --line: 23;
+    font-size: min(var(--t-panel), (100vw - 2 * var(--measure-gutter)) / var(--line));
+  }
+
+  :global(html[lang="fr-CH"]) .statement :global(.section-title) {
+    --line: 25;
+  }
+
+  .phoneBreak {
+    display: inline;
+  }
+
+  /* the French is too long for two lines: it turns where it balances */
+  :global(html[lang="fr-CH"]) .phoneBreak {
+    display: none;
+  }
+
+  :global(html[lang="fr-CH"]) .trio {
+    letter-spacing: 0.2em;
+  }
+
+  /* three short sentences: two side by side, the third centred beneath */
+  .trio > span:nth-child(3):last-child {
+    display: block;
+  }
+
+  /* The type stands above the couple on the phone, lowered towards the
+     middle of the frame, clear of their faces. */
   .inviteFigure img {
     /* the couple stands below the words and the button, clear of both */
     object-position: 52% 0% !important;
-    transform: scale(1.6);
+    transform: scale(1.85);
     transform-origin: 40% 0%;
   }
 
@@ -383,16 +416,26 @@
   .inviteFigure::after {
     background: linear-gradient(
       to bottom,
-      rgba(25, 24, 22, 0.5) 0%,
-      rgba(25, 24, 22, 0.26) 40%,
-      rgba(25, 24, 22, 0) 58%
+      rgba(25, 24, 22, 0.42) 0%,
+      rgba(25, 24, 22, 0.36) 45%,
+      rgba(25, 24, 22, 0) 68%
     );
   }
 
   .inviteText {
-    top: 4cqw;
+    top: 36%;
     left: 7.8cqw;
-    right: 8cqw;
-    transform: none;
+    right: 7.8cqw;
+  }
+
+  /* a line longer in French: a little higher, clear of the couple */
+  :global(html[lang="fr-CH"]) .inviteText {
+    top: 34%;
+  }
+
+  /* its sentence on two lines */
+  .inviteText :global(.panel-sub) {
+    max-width: none;
+    letter-spacing: 0.14em;
   }
 }

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Figure from "@/components/ui/Figure";
 import SelectedStories from "@/components/sections/SelectedStories";
@@ -37,6 +38,13 @@ export async function generateMetadata({ params }: PageParams) {
  */
 const placeLines = (text: string): string[] =>
   text.includes("\n") ? [text] : text.split(/\s+(?=(?:based|basée)\s)/i);
+
+/**
+ * The first ivory title in two halves, turned before the relative clause
+ * ("…photographs" / "that reveal more…"), wherever the editor split it.
+ */
+const panelHalves = (lines: readonly string[]): string[] =>
+  lines.join(" ").split(/\s+(?=(?:that|qui en)\s)/i);
 
 /**
  * The home page is one column of sections on one measure: every section
@@ -132,10 +140,14 @@ export default async function HomePage({ params }: PageParams) {
       {/* ---------- Ivory statement ---------- */}
       <AddedSections dict={dict} page="home" after="home.approach" />
 
-      <section data-b="home.panel1" className="panel">
+      <section data-b="home.panel1" className={`panel ${styles.statement}`}>
         <p className="section-title" {...tx("home.panelOneLines")}>
-          <Rich text={t.panelOneLines[0]} />{" "}
-          <Rich text={t.panelOneLines[1]} />
+          {panelHalves(t.panelOneLines).map((half, index) => (
+            <Fragment key={index}>
+              {index > 0 ? <> <br className={styles.phoneBreak} /></> : null}
+              <Rich text={half} />
+            </Fragment>
+          ))}
         </p>
         <p className={`panel-sub ${styles.closeSub}`} {...tx("home.panelOneMeta")}>
           <Rich text={t.panelOneMeta} />
@@ -199,11 +211,11 @@ export default async function HomePage({ params }: PageParams) {
       {/* ---------- Ivory statement ---------- */}
       <AddedSections dict={dict} page="home" after="home.aboutPreview" />
 
-      <section data-b="home.panel2" className="panel">
+      <section data-b="home.panel2" className={`panel ${styles.statement}`}>
         <p className="section-title" {...tx("home.panelTwoText")}>
           <Rich text={t.panelTwoText} />
         </p>
-        <p className={`panel-sub ${styles.closeSub}`} {...tx("home.panelTwoMeta")}>
+        <p className={`panel-sub ${styles.closeSub} ${styles.trio}`} {...tx("home.panelTwoMeta")}>
           <Sentences lines={t.panelTwoMeta} />
         </p>
       </section>
@@ -241,8 +253,8 @@ export default async function HomePage({ params }: PageParams) {
         <Figure
           photo={photo(PHOTOS.homeInvite)}
           ratio={2.2}
-          mobileRatio={0.66}
-          sizes="100vw"
+          mobileRatio={0.62}
+          sizes="(max-width: 860px) 200vw, 100vw"
           className={styles.inviteFigure}
         />
         <div className={styles.inviteText}>
