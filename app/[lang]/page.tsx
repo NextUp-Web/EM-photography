@@ -241,7 +241,7 @@ export default async function HomePage({ params }: PageParams) {
         <Figure
           photo={photo(PHOTOS.homeInvite)}
           ratio={2.2}
-          mobileRatio={0.7}
+          mobileRatio={0.66}
           sizes="100vw"
           className={styles.inviteFigure}
         />

@@ -91,8 +91,8 @@
   --lh-display: 1.15;
 
   /* One case for every title of the site. */
-  --title-case: none;
-  --title-tracking: 0;
+  --title-case: uppercase;
+  --title-tracking: 0.02em;
   --lh-body: 1.7;
 
   /* ---- Layout ---- */
@@ -146,8 +146,8 @@
     --measure-gutter: 20px;
 
     --t-display: 1.75rem;
-    --t-title: 1.45rem;
-    --t-panel: 1.22rem;
+    --t-title: 1.25rem;
+    --t-panel: 1.08rem;
     --t-statement: 1.2rem;
     --t-lead: 1.05rem;
     --t-body: 1rem;

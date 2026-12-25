@@ -41,9 +41,15 @@
    screen, with twice the sections' usual distance above and below. */
 .place {
   margin-block: var(--home-gap);
-  font-size: min(var(--t-title), (100vw - 2 * var(--measure-gutter)) / 14.9);
+  /* its longer line, in ems: never wider than the column */
+  --line: 19.8;
+  font-size: min(var(--t-title), (100vw - 2 * var(--measure-gutter)) / var(--line));
   text-align: center;
   white-space: nowrap;
+}
+
+:global(html[lang="fr-CH"]) .place {
+  --line: 22;
 }
 
 /* paragraphs beside a photograph */
