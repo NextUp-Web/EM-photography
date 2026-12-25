@@ -19,14 +19,14 @@
 
 .pair {
   display: grid;
-  grid-template-columns: minmax(0, 24rem) minmax(0, 28rem);
+  grid-template-columns: minmax(0, 24rem) minmax(0, 25.5rem);
   justify-content: center;
   column-gap: calc(var(--col-gap) * 1.25);
   align-items: center;
 }
 
 .mirrored {
-  grid-template-columns: minmax(0, 28rem) minmax(0, 24rem);
+  grid-template-columns: minmax(0, 25.5rem) minmax(0, 24rem);
 }
 
 .text {
@@ -35,11 +35,41 @@
   align-items: flex-start;
 }
 
+/* The titles beside the photographs keep the case they are written in,
+   as on the home page, the portfolio and the experience page. */
+.sentence {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* the line beneath the ivory title, as close to it as on the home page */
+.closeSub {
+  margin-top: var(--step-s);
+}
+
 /* ---------- One large vertical frame, centred ---------- */
 
 .portrait {
   width: 50%;
   margin-inline: auto;
+}
+
+/* The invitation is set as sentences, not capitals: its title, and the
+   note under it, on two lines. */
+.inviteTitle {
+  font-size: var(--t-title);
+  letter-spacing: 0;
+  line-height: var(--lh-display);
+  text-transform: none;
+}
+
+.inviteNote {
+  max-width: 56ch;
+  font-size: calc(var(--t-body) * 1.05);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.7;
+  text-transform: none;
 }
 
 /* Each half of the invitation holds its own line on the desktop and
@@ -55,6 +85,10 @@
 @media (max-width: 860px) {
   .wide {
     display: none;
+  }
+
+  .sentence {
+    font-size: 1.45rem;
   }
 
   .phrase {

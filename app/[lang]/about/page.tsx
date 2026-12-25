@@ -45,7 +45,7 @@ export default async function AboutPage({ params }: PageParams) {
       <section data-b="about.opening" className={styles.pair} aria-labelledby="about-title">
         <div className={styles.text}>
           <p className="label" {...tx("about.label")}><Rich text={t.label} /></p>
-          <h1 className="section-title" id="about-title" {...tx("about.title")}>
+          <h1 className={`section-title ${styles.sentence}`} id="about-title" {...tx("about.title")}>
             <Lines lines={t.title} />
           </h1>
           <span className="rule" aria-hidden="true" />
@@ -72,7 +72,7 @@ export default async function AboutPage({ params }: PageParams) {
         <Figure
           photo={localizePhoto(PHOTOS.aboutLead, dict)}
           ratio={0.8}
-          sizes="(max-width: 860px) 100vw, 28rem"
+          sizes="(max-width: 860px) 100vw, 25.5rem"
           priority
         />
       </section>
@@ -84,11 +84,11 @@ export default async function AboutPage({ params }: PageParams) {
         <Figure
           photo={localizePhoto(PHOTOS.aboutTrace, dict)}
           ratio={0.8}
-          sizes="(max-width: 860px) 100vw, 28rem"
+          sizes="(max-width: 860px) 100vw, 25.5rem"
         />
 
         <div className={styles.text}>
-          <h2 className="section-title" id="about-trace" {...tx("about.traceTitle")}>
+          <h2 className={`section-title ${styles.sentence}`} id="about-trace" {...tx("about.traceTitle")}>
             <Lines lines={t.traceTitle} />
           </h2>
           <span className="rule" aria-hidden="true" />
@@ -106,7 +106,7 @@ export default async function AboutPage({ params }: PageParams) {
       <section data-b="about.panel1" className="panel">
         <p className="section-title" {...tx("about.panelText")}><Rich text={t.panelText} /></p>
         {/* every line the editor wrote, one after the other on one line */}
-        <p className="panel-sub" {...tx("about.panelMeta")}>
+        <p className={`panel-sub ${styles.closeSub}`} {...tx("about.panelMeta")}>
           <Sentences lines={t.panelMeta} />
         </p>
       </section>
@@ -126,13 +126,13 @@ export default async function AboutPage({ params }: PageParams) {
       <AddedSections dict={dict} page="about" after="about.portrait" />
 
       <section data-b="about.invite" className="panel" aria-labelledby="about-invite">
-        <h2 className="section-title" id="about-invite" {...tx("about.inviteTitle")}>
+        <h2 className={`section-title ${styles.inviteTitle}`} id="about-invite" {...tx("about.inviteTitle")}>
           <span className={styles.phrase}><Rich text={t.inviteTitle[0]} /></span>{" "}
           <span className={styles.phrase}><Rich text={t.inviteTitle[1] ?? ""} /></span>
         </h2>
         {/* any further line is the note under the title, before the button */}
         {t.inviteTitle.slice(2).map((note) => (
-          <p key={note} className="panel-sub" {...tx("about.inviteTitle")}>
+          <p key={note} className={`panel-sub ${styles.inviteNote}`} {...tx("about.inviteTitle")}>
             <Rich text={note} />
           </p>
         ))}
