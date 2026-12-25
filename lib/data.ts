@@ -407,8 +407,8 @@ const WIDE = 1.33;
  * The cascade under the title, in reading order. Three shapes — tall,
  * square, wide — repeat in a rotating pattern (tall · square · wide, then
  * wide · tall · square, then square · wide · tall) and colour alternates
- * with monochrome. PORTFOLIO_GRID_WIDE and PORTFOLIO_GRID_PHONE place them
- * in columns.
+ * with monochrome. On the desktop item i goes to column i mod 3, so every
+ * column receives the same shapes and the columns end level.
  */
 export const PORTFOLIO_GRID: Photo[] = [
   // tall · square · wide
@@ -527,18 +527,6 @@ export const PORTFOLIO_GRID: Photo[] = [
     position: "center 50%",
     ratio: TALL,
   },
-];
-
-/**
- * The photographs on the desktop, in four columns (indices into
- * PORTFOLIO_GRID). The shapes are shared out so the columns end level, and
- * colour and monochrome alternate down each column and across the first row.
- */
-export const PORTFOLIO_GRID_WIDE: number[][] = [
-  [0, 1, 4, 15],
-  [3, 8, 7, 14, 11],
-  [2, 5, 12, 13, 16],
-  [9, 6, 17, 10],
 ];
 
 /**

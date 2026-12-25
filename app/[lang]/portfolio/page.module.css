@@ -34,10 +34,10 @@
   }
 }
 
-/* ---------- The cascade — margin to margin ----------
+/* ---------- The cascade — centred on the page ----------
 
-   Each column stacks its own frames; the shapes are shared out
-   so they end level. Four columns on the desktop, two on the phone — the
+   Each column stacks its own frames; every column holds the same shapes,
+   so they end level. Three columns on the desktop, two on the phone — the
    page carries both and shows one. */
 
 .grid {
@@ -48,12 +48,13 @@
 }
 
 .gridWide {
-  grid-template-columns: repeat(4, 1fr);
-}
+  /* A little narrower than the page and tied to the screen's height, so
+     that six photographs are in view at once under the bar. */
+  --column: calc((100svh - var(--header-h) - 32px - var(--grid-gap)) / 1.9);
 
-/* the last few pixels between the columns, shared by their frames */
-.level .column > * {
-  flex: 1 0 auto;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, max(760px, var(--column) * 3 + var(--grid-gap) * 2));
+  margin-inline: auto;
 }
 
 .gridNarrow {
