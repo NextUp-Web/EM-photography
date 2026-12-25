@@ -22,13 +22,14 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
 });
 
-/* The two ivory statements on the home page are set in the faces main
-   sets them in, at the client's request: Bodoni Moda for the sentence,
-   Montserrat for the tracked line beneath it. Nothing else uses them. */
+/* The site itself is set in Cormorant alone. These two are declared only
+   because the editor offers them for a text she restyles by hand, so they
+   are fetched when used and never preloaded. */
 const bodoni = Bodoni_Moda({
   subsets: ["latin"],
   weight: ["400"],
   display: "swap",
+  preload: false,
   variable: "--font-bodoni",
 });
 
@@ -36,6 +37,7 @@ const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["500"],
   display: "swap",
+  preload: false,
   variable: "--font-montserrat",
 });
 

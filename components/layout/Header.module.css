@@ -46,9 +46,8 @@
   opacity: 0.7;
 }
 
-/* EM PHOTOGRAPHY over WEDDING & PORTRAIT PHOTOGRAPHER — the supplied
-   lockup, as wide as the typed name was on the desktop, growing a little
-   with the bar and never past 340px. */
+/* EM PHOTOGRAPHY, the name alone, growing a little with the bar and
+   never past 340px. */
 .wordmarkImage {
   display: block;
   width: clamp(260px, 21cqw, 340px);

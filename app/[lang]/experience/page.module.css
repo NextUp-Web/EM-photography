@@ -9,7 +9,7 @@
    pricing guide and the four steps of the process in a row.
    ============================================================ */
 
-/* ---------- Opening — the title, centred, as on the portfolio ---------- */
+/* ---------- Opening — centred, as on the portfolio ---------- */
 
 .intro {
   display: flex;
@@ -18,41 +18,8 @@
   text-align: center;
 }
 
-/* the portfolio's title, in capitals */
-.introTitle {
-  font-family: var(--font-display);
-  font-size: var(--t-display);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-}
-
-/* the short rule under the title, as on the portfolio */
-.rule {
-  display: block;
-  width: 48px;
-  height: 1px;
-  margin-top: var(--step-m);
-  background: var(--warm-grey);
-}
-
-/* the portfolio's paragraph, exactly */
-.tagline {
+.intro :global(.copy) {
   max-width: 58ch;
-  font-family: var(--font-display);
-  font-size: var(--t-body);
-  line-height: 1.7;
-  color: var(--color-body);
-}
-
-.rule + .tagline {
-  margin-top: var(--step-m);
-}
-
-.tagline + .tagline {
-  margin-top: var(--step-s);
 }
 
 /* ---------- The collections ---------- */
@@ -103,40 +70,12 @@
   background: var(--warm-grey);
 }
 
-.title {
-  margin-top: var(--step-m);
-  font-family: var(--font-display);
-  font-size: var(--t-statement);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-}
-
-.body {
-  max-width: 56ch;
-  font-family: var(--font-display);
-  font-size: calc(var(--t-body) * 0.92);
-  line-height: 1.7;
-  color: var(--color-body);
-}
-
-.title + .body {
+.text :global(.section-title) {
   margin-top: var(--step-m);
 }
 
-.body + .body {
-  margin-top: var(--step-s);
-}
-
-.note {
+.text :global(.section-title + .copy) {
   margin-top: var(--step-m);
-  font-family: var(--font-display);
-  font-size: calc(var(--t-body) * 0.92);
-  font-style: italic;
-  line-height: 1.5;
-  color: var(--color-ink);
 }
 
 /* ---------- The reviews — more air between them and the collections ---------- */
@@ -207,9 +146,7 @@
 }
 
 @media (max-width: 860px) {
-  .introTitle,
-  .tagline,
-  .title {
+  .intro :global(.copy) {
     text-wrap: balance;
   }
 
@@ -221,10 +158,6 @@
 
   .collections {
     gap: var(--gap-section);
-  }
-
-  .reverse .photo {
-    order: 0;
   }
 
   .photo {

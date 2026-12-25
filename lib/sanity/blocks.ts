@@ -13,12 +13,13 @@ export const BLOCKS: Record<BlockPage, { key: string; title: string }[]> = {
   home: [
     { key: "home.hero", title: "Les deux grandes images du début" },
     { key: "home.philosophy", title: "Philosophy — Where refined imagery meets genuine emotion" },
-    { key: "home.place", title: "Ligne « Wedding & Portrait Photographer based in Switzerland »" },
+    { key: "home.place", title: "Wedding & Portrait Photographer / based in Lausanne, Switzerland (2 lignes)" },
     { key: "home.approach", title: "The approach (images et texte)" },
     { key: "home.panel1", title: "Premier panneau ivoire" },
     { key: "home.stories", title: "Selected stories" },
     { key: "home.aboutPreview", title: "Aperçu À propos" },
     { key: "home.panel2", title: "Second panneau ivoire" },
+    { key: "home.experience", title: "Bouton « Discover the experience »" },
     { key: "home.kindWords", title: "Kind words (avis clients qui défilent)" },
     { key: "home.invite", title: "Invitation finale (bouton)" },
   ],
@@ -32,6 +33,7 @@ export const BLOCKS: Record<BlockPage, { key: string; title: string }[]> = {
   portfolio: [
     { key: "portfolio.intro", title: "Introduction" },
     { key: "portfolio.grid", title: "Grille de photos" },
+    { key: "portfolio.end", title: "Panneau ivoire sous la grille (bouton)" },
   ],
   about: [
     { key: "about.opening", title: "Behind the lens" },

@@ -3,10 +3,7 @@
 
    On the home page's system (globals.css, app/page.module.css):
    one column on the shared measure, sections separated by
-   --gap-section, type from the one scale — display for the
-   page's title, title (in caps, as the home page's Philosophy
-   headline) for the inquiry, lead and body for the text, the
-   tracked label for the small caps.
+   --gap-section, type from the site's own objects.
 
    The photograph runs the full measure; the words and the form
    sit on a narrower column centred inside it.
@@ -17,51 +14,8 @@
   margin-inline: auto;
 }
 
-/* ---------- Type — the home page's steps ---------- */
-
-.display,
-.title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--color-ink);
-}
-
-.display {
-  margin-top: var(--step-s);
-  font-size: var(--t-display);
-}
-
-.title {
-  margin-top: var(--step-s);
-  font-size: var(--t-title);
-}
-
-.caps {
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-
-.lead {
-  font-family: var(--font-display);
-  font-size: var(--t-lead);
-  line-height: 1.5;
-  margin-top: var(--step-m);
-  max-width: 52ch;
-  color: var(--color-body);
-}
-
-.body {
-  margin-top: var(--step-m);
+.column :global(.copy) {
   max-width: 62ch;
-  font-family: var(--font-display);
-  font-size: var(--t-body);
-  line-height: 1.7;
-  color: var(--color-body);
-}
-
-.body + .body {
-  margin-top: var(--step-s);
 }
 
 /* The opening block — label, title and lead — centred. */
@@ -69,19 +23,17 @@
   text-align: center;
 }
 
-.centred .lead {
+.centred :global(.rule),
+.centred :global(.copy) {
   margin-inline: auto;
+}
+
+.centred :global(.copy) {
+  max-width: 58ch;
 }
 
 /* ---------- The form ---------- */
 
 .form {
   margin-top: var(--step-l);
-}
-
-@media (max-width: 860px) {
-  .display,
-  .title {
-    text-wrap: balance;
-  }
 }

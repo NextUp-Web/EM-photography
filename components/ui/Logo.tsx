@@ -6,7 +6,7 @@ import styles from "./Logo.module.css";
  * both vector tracings of the client's artwork, sharp at any size.
  */
 const SIZES = {
-  lockup: { width: 697, height: 661 },
+  lockup: { width: 608, height: 543 },
   mark: { width: 480, height: 560 },
 };
 

@@ -37,8 +37,6 @@
 
 .name {
   margin-top: var(--step-m);
-  font-size: var(--t-display);
-  line-height: 1.15;
 }
 
 .place {
@@ -93,8 +91,6 @@
 
 .nextName {
   display: block;
-  font-size: var(--t-title);
-  line-height: 1.15;
 }
 
 .nextPlace {

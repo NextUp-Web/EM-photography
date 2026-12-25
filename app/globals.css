@@ -4,10 +4,9 @@
    EM PHOTOGRAPHY — design tokens
 
    Art direction, from the client's own brief:
-     · display, sub-heads, body copy and buttons — Bodoni Moda
-       (Didot-class editorial serif), Regular and Italic;
-     · small uppercase titles, navigation and labels — Montserrat,
-       widely tracked.
+     · one family, Cormorant Garamond, for every title, paragraph,
+       label, menu and button;
+     · small capitals, widely tracked, for labels and buttons.
    Palette is the client's own: warm white, ivory, soft black,
    warm grey — nothing else.
 
@@ -44,16 +43,18 @@
 
   /* ---- Type scale — one for the whole site ----
 
-     Five sizes and nothing else, from the page's opening line down:
-       display    the one title a page opens on (About, Portfolio,
-                  Contact, a story)
-       title      section titles
-       statement  the lines set in the ivory panels
-       lead       the short lines under a title, introductions
-       body       paragraphs, form fields
-     plus the small tracked label. Only weight and italic vary. */
+     Every page is written with the same few objects (see "Type
+     primitives" below), never with sizes of its own:
+       title      every title, on every page (.section-title)
+       panel      the same title set on ivory, a step smaller
+       body       every paragraph (.copy), form fields
+       label      the small tracked caps: over a title (.label), and
+                  under one on ivory (.panel-sub)
+     display, statement and lead serve the menu, the reviews and the
+     sections added in the editor. */
   --t-display: clamp(1.8rem, 2.5vw, 2.4rem);
   --t-title: clamp(1.5rem, 1.95vw, 1.9rem);
+  --t-panel: clamp(1.3rem, 1.65vw, 1.6rem);
   --t-statement: clamp(1.15rem, 1.4vw, 1.4rem);
   --t-lead: clamp(1rem, 1.08vw, 1.08rem);
   --t-body: clamp(0.95rem, 1vw, 1rem);
@@ -88,6 +89,10 @@
   --ls-btn: 0.26em;
 
   --lh-display: 1.15;
+
+  /* One case for every title of the site. */
+  --title-case: none;
+  --title-tracking: 0;
   --lh-body: 1.7;
 
   /* ---- Layout ---- */
@@ -125,6 +130,8 @@
   --step-l: 30px;
   --col-gap: clamp(40px, 5vw, 72px);
   --panel-pad: clamp(40px, 4vw, 56px);
+  /* the air above and below the words of an ivory band */
+  --panel-air: clamp(76px, 7.4vw, 120px);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --dur: 420ms;
@@ -140,6 +147,7 @@
 
     --t-display: 1.75rem;
     --t-title: 1.45rem;
+    --t-panel: 1.22rem;
     --t-statement: 1.2rem;
     --t-lead: 1.05rem;
     --t-body: 1rem;
@@ -153,6 +161,7 @@
     --gap-section: 64px;
     --step-l: 28px;
     --panel-pad: 40px;
+    --panel-air: 68px;
     --lh-body: 1.7;
 
     --section: clamp(76px, 19vw, 112px);
@@ -275,11 +284,17 @@
     padding-top: var(--gap-section);
   }
 
-  /* The ivory panel — the same object on every page. */
+  /* The ivory band — the same object on every page: from one edge of the
+     screen to the other, a title and the line beneath it, centred. */
   .panel {
-    padding: var(--panel-pad) var(--measure-gutter);
+    margin-inline: calc(-1 * var(--measure-gutter));
+    padding: var(--panel-air) var(--measure-gutter);
     background: var(--ivory);
     text-align: center;
+  }
+
+  .panel .btn {
+    margin-top: var(--step-l);
   }
 
   /* The short rule under a title. */
@@ -296,7 +311,7 @@
 
   /* ---------- Type primitives ---------- */
 
-  /* Editorial headline — Bodoni Moda, quiet tracking, open leading. */
+  /* Editorial headline — quiet tracking, open leading. */
   .display {
     font-family: var(--font-display);
     font-weight: 400;
@@ -324,6 +339,56 @@
     text-transform: uppercase;
   }
 
+  /* The title — the same on every page: face, size, leading, case. */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: var(--t-title);
+    font-weight: 400;
+    line-height: var(--lh-display);
+    letter-spacing: var(--title-tracking);
+    text-transform: var(--title-case);
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  /* On ivory: the same title, a step smaller, and one line of small caps
+     beneath it. */
+  .panel .section-title,
+  .panel-card .section-title {
+    font-size: var(--t-panel);
+    line-height: 1.25;
+  }
+
+  .panel-sub {
+    max-width: 48rem;
+    margin: var(--step-m) auto 0;
+    font-family: var(--font-ui);
+    font-size: var(--t-label);
+    font-weight: 600;
+    letter-spacing: var(--ls-label);
+    line-height: 1.9;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--color-body);
+  }
+
+  .panel-card .panel-sub {
+    margin-inline: 0;
+  }
+
+  /* The steps inside a block: label, title, rule, paragraphs. */
+  .label + .section-title {
+    margin-top: var(--step-s);
+  }
+
+  .section-title + .rule {
+    margin-top: var(--step-m);
+  }
+
+  .rule + .copy {
+    margin-top: var(--step-m);
+  }
+
   .copy {
     font-family: var(--font-display);
     font-size: var(--t-body);
@@ -338,7 +403,7 @@
   /* ---------- Calls to action ----------
 
      Every button on the site is the same object: a transparent
-     square-cornered rectangle, its label set in Bodoni Moda caps
+     square-cornered rectangle, its label set in small caps
      with wide tracking. Only the ink changes.
      ------------------------------------------------------------ */
 

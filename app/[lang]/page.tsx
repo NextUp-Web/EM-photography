@@ -13,6 +13,7 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import Rich from "@/components/ui/Rich";
+import Sentences from "@/components/ui/Sentences";
 import { tx } from "@/lib/sanity/tx";
 import AddedSections from "@/components/sections/AddedSections";
 import Reviews from "@/components/sections/Reviews";
@@ -30,11 +31,18 @@ export async function generateMetadata({ params }: PageParams) {
 }
 
 /**
+ * The place line on its two lines, on every screen: the trade, then the
+ * city ("Wedding & Portrait Photographer" / "based in Lausanne…"). A break
+ * the editor typed herself is kept as she wrote it.
+ */
+const placeLines = (text: string): string[] =>
+  text.includes("\n") ? [text] : text.split(/\s+(?=(?:based|basée)\s)/i);
+
+/**
  * The home page is one column of sections on one measure: every section
  * shares the same left and right edges and the same distance to the next.
- * Text uses three sizes only — title, lead and body — plus the small
- * tracked label; the two ivory panels are set as main sets them (see
- * page.module.css).
+ * Titles, paragraphs, labels and ivory bands are the site's own objects
+ * (globals.css); only the placement is set here.
  */
 export default async function HomePage({ params }: PageParams) {
   const lang = (await params).lang as Locale;
@@ -69,17 +77,18 @@ export default async function HomePage({ params }: PageParams) {
 
       <section data-b="home.philosophy" className={styles.intro} aria-labelledby="philosophy">
         <p className="label" {...tx("home.philosophyLabel")}><Rich text={t.philosophyLabel} /></p>
-        <h1 className={`${styles.title} ${styles.caps}`} id="philosophy" {...tx("home.philosophyTitle")}>
+        <h1 className="section-title" id="philosophy" {...tx("home.philosophyTitle")}>
           <Lines lines={t.philosophyTitle} />
         </h1>
-        <span className={styles.rule} aria-hidden="true" />
+        <span className="rule" aria-hidden="true" />
       </section>
 
-      {/* ---------- Place — one line between Philosophy and Approach ---------- */}
+      {/* ---------- Place — two lines between Philosophy and Approach ---------- */}
       <AddedSections dict={dict} page="home" after="home.philosophy" />
 
-      {/* set exactly as the Philosophy title above: same face, size and capitals */}
-      <p data-b="home.place" className={`${styles.title} ${styles.caps} ${styles.place}`} {...tx("home.place")}><Rich text={t.place} /></p>
+      <p data-b="home.place" className={`section-title ${styles.place}`} {...tx("home.place")}>
+        <Lines lines={placeLines(t.place)} />
+      </p>
 
       {/* ---------- Approach — two frames, then text ---------- */}
       <AddedSections dict={dict} page="home" after="home.place" />
@@ -105,12 +114,12 @@ export default async function HomePage({ params }: PageParams) {
           <p className="label" id="approach" {...tx("home.approachLabel")}>
             <Rich text={t.approachLabel} />
           </p>
-          <h2 className={styles.title} {...tx("home.approachTitle")}>
+          <h2 className="section-title" {...tx("home.approachTitle")}>
             <Lines lines={t.approachTitle} />
           </h2>
-          <span className={styles.rule} aria-hidden="true" />
+          <span className="rule" aria-hidden="true" />
           {t.approachBody.map((paragraph) => (
-            <p key={paragraph} className={styles.body} {...tx("home.approachBody")}>
+            <p key={paragraph} className="copy" {...tx("home.approachBody")}>
               <Rich text={paragraph} />
             </p>
           ))}
@@ -124,13 +133,11 @@ export default async function HomePage({ params }: PageParams) {
       <AddedSections dict={dict} page="home" after="home.approach" />
 
       <section data-b="home.panel1" className="panel">
-        {/* Set in the second panel's face and size exactly: two lines on the
-            desktop, one flowing measure on the phone. */}
-        <p className={`${styles.quoteText} ${styles.quoteTextOne}`} {...tx("home.panelOneLines")}>
-          <span className={styles.bandLine}><Rich text={t.panelOneLines[0]} /></span>{" "}
-          <span className={styles.bandLine}><Rich text={t.panelOneLines[1]} /></span>
+        <p className="section-title" {...tx("home.panelOneLines")}>
+          <Rich text={t.panelOneLines[0]} />{" "}
+          <Rich text={t.panelOneLines[1]} />
         </p>
-        <p className={`${styles.quoteMeta} ${styles.quoteMetaOne} ${styles.quoteMetaFirst}`} {...tx("home.panelOneMeta")}>
+        <p className="panel-sub" {...tx("home.panelOneMeta")}>
           <Rich text={t.panelOneMeta} />
         </p>
       </section>
@@ -143,8 +150,9 @@ export default async function HomePage({ params }: PageParams) {
           <p className="label" id="stories" {...tx("home.storiesLabel")}>
             <Rich text={t.storiesLabel} />
           </p>
-          <h2 className={styles.title} {...tx("home.storiesTitle")}><Rich text={t.storiesTitle} /></h2>
-          <p className={styles.body} {...tx("home.storiesBody")}><Rich text={t.storiesBody} /></p>
+          <h2 className="section-title" {...tx("home.storiesTitle")}><Rich text={t.storiesTitle} /></h2>
+          <span className="rule" aria-hidden="true" />
+          <p className="copy" {...tx("home.storiesBody")}><Rich text={t.storiesBody} /></p>
         </div>
 
         <SelectedStories
@@ -173,12 +181,12 @@ export default async function HomePage({ params }: PageParams) {
           <p className="label" id="about-preview" {...tx("home.aboutLabel")}>
             <Rich text={t.aboutLabel} />
           </p>
-          <h2 className={styles.title} {...tx("home.aboutTitle")}>
+          <h2 className="section-title" {...tx("home.aboutTitle")}>
             <Lines lines={t.aboutTitle} />
           </h2>
-          <span className={styles.rule} aria-hidden="true" />
+          <span className="rule" aria-hidden="true" />
           {t.aboutBody.map((paragraph) => (
-            <p key={paragraph} className={styles.body} {...tx("home.aboutBody")}>
+            <p key={paragraph} className="copy" {...tx("home.aboutBody")}>
               <Rich text={paragraph} />
             </p>
           ))}
@@ -192,34 +200,26 @@ export default async function HomePage({ params }: PageParams) {
       <AddedSections dict={dict} page="home" after="home.aboutPreview" />
 
       <section data-b="home.panel2" className="panel">
-        {/* Set exactly as the first ivory panel above. */}
-        <p className={`${styles.quoteText} ${styles.quoteTextOne}`} {...tx("home.panelTwoText")}>
+        <p className="section-title" {...tx("home.panelTwoText")}>
           <Rich text={t.panelTwoText} />
         </p>
-        <p className={`${styles.quoteMeta} ${styles.quoteMetaOne} ${styles.quoteMetaTwo}`} {...tx("home.panelTwoMeta")}>
-          {/* every line the editor wrote; on the phone the last one goes
-              to a line of its own */}
-          {t.panelTwoMeta.length > 1 ? (
-            <>
-              <span className={styles.metaLine}>
-                {t.panelTwoMeta.slice(0, -1).map((line, index) => (
-                  <span key={index}>
-                    {index > 0 ? " " : null}
-                    <Rich text={line} />
-                  </span>
-                ))}
-              </span>{" "}
-              <span className={styles.metaLine}><Rich text={t.panelTwoMeta[t.panelTwoMeta.length - 1]} /></span>
-            </>
-          ) : (
-            <span className={styles.metaLine}><Rich text={t.panelTwoMeta[0] ?? ""} /></span>
-          )}
+        <p className="panel-sub" {...tx("home.panelTwoMeta")}>
+          <Sentences lines={t.panelTwoMeta} />
         </p>
       </section>
 
+      {/* ---------- On to the Experience page ---------- */}
+      <AddedSections dict={dict} page="home" after="home.panel2" />
+
+      <div data-b="home.experience" className={styles.centred}>
+        <Link href={localizePath("/experience", lang)} className="btn btn-dark" {...tx("home.experienceCta")}>
+          <Rich text={t.experienceCta} />
+        </Link>
+      </div>
+
       {/* ---------- Kind words — the clients' reviews, one at a time,
           centred on the page ---------- */}
-      <AddedSections dict={dict} page="home" after="home.panel2" />
+      <AddedSections dict={dict} page="home" after="home.experience" />
 
       <section data-b="home.kindWords" className={styles.kindWords} aria-labelledby="kind-words">
         <Reviews
@@ -241,19 +241,19 @@ export default async function HomePage({ params }: PageParams) {
         <Figure
           photo={photo(PHOTOS.homeInvite)}
           ratio={2.2}
-          mobileRatio={0.818}
+          mobileRatio={0.7}
           sizes="100vw"
           className={styles.inviteFigure}
         />
         <div className={styles.inviteText}>
-          <p className={`label ${styles.inviteTags} ${styles.inviteBooking}`} {...tx("home.booking")}><Rich text={t.booking} /></p>
-          <h2 className={`${styles.title} ${styles.caps}`} id="invite" {...tx("home.inviteTitle")}>
+          <p className="label" {...tx("home.booking")}><Rich text={t.booking} /></p>
+          <h2 className="section-title" id="invite" {...tx("home.inviteTitle")}>
             {t.inviteTitle.join(" ")}
             <br />
             <em className={styles.inviteEm} {...tx("home.inviteTitleEm")}><Rich text={t.inviteTitleEm} /></em>
           </h2>
-          <p className={`label ${styles.inviteTags}`} {...tx("home.inviteText")}><Rich text={t.inviteText} /></p>
-          <Link href={localizePath("/contact", lang)} className={`btn btn-light ${styles.inviteCta}`} {...tx("home.inviteCta")}>
+          <p className="panel-sub" {...tx("home.inviteText")}><Rich text={t.inviteText} /></p>
+          <Link href={localizePath("/contact", lang)} className="btn btn-light" {...tx("home.inviteCta")}>
             <Rich text={t.inviteCta} />
           </Link>
         </div>

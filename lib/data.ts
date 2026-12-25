@@ -90,11 +90,6 @@ export const PHOTOS = {
     alt: "Emra, camera in hand, on the shore of the lake",
     position: "center 40%",
   },
-  aboutLeadInset: {
-    src: `${V3}/home/emra.webp`,
-    alt: "Emra looking out over the lake and the mountains at sunset",
-    position: "center 34%",
-  },
   /* The monochrome frame beside "More than a record of the day". */
   aboutTrace: {
     src: `${V3}/about/hero.webp`,
@@ -601,11 +596,11 @@ export const EXPERIENCE_CLOSING: Photo = {
 
 /** In the client's order. */
 export const INTERESTS = [
-  "Wedding / Civil Ceremony",
-  "Elopement",
+  "Wedding / Elopement",
   "Proposal / Engagement",
-  "Couple Session",
-  "Portrait Session",
+  "Couple",
+  "Maternity",
+  "Family",
   "Other",
 ];
 

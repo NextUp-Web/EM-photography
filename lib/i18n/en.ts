@@ -9,7 +9,7 @@ export const en = {
   htmlLang: "en",
 
   meta: {
-    siteTitle: "EM Photography | Wedding Photographer in Switzerland",
+    siteTitle: "Wedding & Portrait Photographer in Lausanne, Switzerland | EM Photography",
     siteDescription:
       "Editorial documentary wedding photography in Switzerland and across Europe. Honest, intimate and timeless imagery for modern love stories.",
     ogLocale: "en_GB",
@@ -60,7 +60,7 @@ export const en = {
     heroLabel: "EM Photography",
     philosophyLabel: "Philosophy",
     philosophyTitle: ["Where refined imagery", "meets genuine emotion."],
-    place: "Based in Lausanne \u2022 Available Worldwide",
+    place: "Wedding & Portrait Photographer based in Lausanne, Switzerland",
     approachLabel: "Approach",
     approachTitle: ["For all that words", "cannot hold."],
     approachBody: [
@@ -86,6 +86,7 @@ export const en = {
     moreAboutMe: "More about me",
     panelTwoText: "Documenting the raw beauty of love.",
     panelTwoMeta: ["A moment in time,", "a memory for eternity."],
+    experienceCta: "Discover the experience",
     kindWordsLabel: "Kind words",
     kindWords: [
       { quote: "Client review to come \u2014 text to be replaced in the editor.", names: "First name + First name" },
@@ -195,6 +196,10 @@ export const en = {
     storiesLabel: "The stories",
     stories: ["Weddings", "Couples", "Portraits"],
     photographs: "Photographs",
+    /* the ivory band under the gallery */
+    endTitle: ["Where documentary storytelling", "meets editorial sensibility."],
+    endBody: "Preserving what was seen, what was felt, and everything words could never quite hold.",
+    endCta: "Enquire",
     closingLabel: "Let\u2019s create something timeless",
     closingTitle: ["For the moments", "that remain."],
   },
@@ -255,17 +260,17 @@ export const en = {
     interest: "What are you envisioning? *",
     pleaseSelect: "Select your experience",
     message: "Tell me a little about your story *",
-    responseTime: "Response within 24 hours",
+    responseTime: "Response within 48 hours",
     send: "Send inquiry",
     sending: "Sending",
-    sent: "Thank you — your message is on its way. I answer every enquiry personally, within 24 hours.",
+    sent: "Thank you — your message is on its way. I answer every enquiry personally, within 48 hours.",
     failed: "The message could not be sent. Please write to me directly at",
     interests: {
-      Wedding_Civil_Ceremony: "Wedding / Civil Ceremony",
-      Elopement: "Elopement",
+      Wedding_Elopement: "Wedding / Elopement",
       Proposal_Engagement: "Proposal / Engagement",
-      Couple_Session: "Couple Session",
-      Portrait_Session: "Portrait Session",
+      Couple: "Couple",
+      Maternity: "Maternity",
+      Family: "Family",
       Other: "Other",
     } as Record<string, string>,
   },

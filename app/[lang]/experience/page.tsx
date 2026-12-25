@@ -44,17 +44,15 @@ export default async function ExperiencePage({ params }: PageParams) {
 
   return (
     <div className="page">
-      {/* ---------- Opening — the title, centred, as on the portfolio ---------- */}
+      {/* ---------- Opening — label, title, rule, text, as on every page ---------- */}
       <section data-b="experience.hero" className={styles.intro} aria-labelledby="experience-title">
-        <h1 className={styles.introTitle} id="experience-title" {...tx("experience.title")}>
-          <Rich text={t.title[0]} />
-        </h1>
-        <span className={styles.rule} aria-hidden="true" />
-        <p className={styles.tagline} {...tx("experience.intro")}>
+        <p className="label" {...tx("experience.title")}><Rich text={t.title[0]} /></p>
+        <h1 className="section-title" id="experience-title" {...tx("experience.intro")}>
           <Rich text={t.intro} />
-        </p>
+        </h1>
+        <span className="rule" aria-hidden="true" />
         {t.title.slice(1).map((paragraph) => (
-          <p key={paragraph} className={styles.tagline} {...tx("experience.title")}>
+          <p key={paragraph} className="copy" {...tx("experience.title")}>
             <Rich text={paragraph} />
           </p>
         ))}
@@ -70,20 +68,20 @@ export default async function ExperiencePage({ params }: PageParams) {
             className={`${styles.collection} ${index % 2 === 1 ? styles.reverse : ""}`}
             aria-labelledby={`collection-${collection.number}`}
           >
-            <div className={styles.text}>
+            <div className={`panel-card ${styles.text}`}>
               <p className={`label ${styles.number}`} {...tx(`experience.collections.i${index}.number`)}>
                 {collection.number}
                 <span className={styles.numberRule} aria-hidden="true" />
               </p>
-              <h2 className={styles.title} id={`collection-${collection.number}`} {...tx(`experience.collections.i${index}.title`)}>
+              <h2 className="section-title" id={`collection-${collection.number}`} {...tx(`experience.collections.i${index}.title`)}>
                 <Lines lines={collection.title} />
               </h2>
               {collection.body.map((paragraph) => (
-                <p key={paragraph} className={styles.body} {...tx(`experience.collections.i${index}.body`)}>
+                <p key={paragraph} className="copy" {...tx(`experience.collections.i${index}.body`)}>
                   <Rich text={paragraph} />
                 </p>
               ))}
-              <p className={styles.note} {...tx(`experience.collections.i${index}.note`)}><Rich text={collection.note} /></p>
+              <p className="panel-sub" {...tx(`experience.collections.i${index}.note`)}><Rich text={collection.note} /></p>
             </div>
 
             <Figure

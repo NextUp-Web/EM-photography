@@ -1,14 +1,9 @@
 /* ============================================================
    ABOUT
 
-   On the home page's system (globals.css, app/page.module.css):
-   one column on the shared measure, sections separated by
-   --gap-section. Type from the one scale — display for the
-   page's title, title for the section headings, lead and body
-   for the text, the tracked label for the small caps — and the
-   ivory statement set exactly as the home page sets its own
-   (Bodoni Moda over Montserrat caps). Two-column sections split
-   5 / 7 across --col-gap.
+   On the home page's system: titles, paragraphs, labels and
+   ivory bands are the site's own objects (globals.css); only
+   the placement is set here.
    ============================================================ */
 
 /* A line break the desktop sets and the phone lets wrap. */
@@ -16,67 +11,22 @@
   display: inline;
 }
 
-/* ---------- Type — the home page's steps ---------- */
+/* ---------- A text beside one vertical photograph ----------
 
-.display,
-.title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--color-ink);
-}
+   The words and the photograph stand as one centred block: the text at
+   its reading width, the photograph about as tall as the words. Both
+   pairs are the same object, the second mirrored. */
 
-.display {
-  font-size: var(--t-display);
-}
-
-.title {
-  font-size: var(--t-title);
-}
-
-.lead {
-  font-family: var(--font-display);
-  font-size: var(--t-lead);
-  line-height: 1.5;
-  color: var(--color-body);
-}
-
-.body {
-  font-family: var(--font-display);
-  font-size: var(--t-body);
-  line-height: 1.7;
-  color: var(--color-body);
-  max-width: 44ch;
-}
-
-/* The small label above the title. */
-.eyebrow {
-  display: inline-flex;
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 28rem);
+  justify-content: center;
+  column-gap: calc(var(--col-gap) * 1.25);
   align-items: center;
-  gap: 18px;
 }
 
-.rule {
-  display: block;
-  width: 48px;
-  height: 1px;
-  margin-top: var(--step-m);
-  background: var(--warm-grey);
-}
-
-/* The steps inside a block: label → title → rule → lead → body. */
-.eyebrow + .display {
-  margin-top: var(--step-s);
-}
-
-.rule + .lead,
-.rule + .body {
-  margin-top: var(--step-m);
-}
-
-.lead + .body,
-.body + .body {
-  margin-top: var(--step-s);
+.mirrored {
+  grid-template-columns: minmax(0, 28rem) minmax(0, 24rem);
 }
 
 .text {
@@ -85,120 +35,11 @@
   align-items: flex-start;
 }
 
-/* ---------- A quiet eye — text 5, frames 7 ---------- */
-
-.opening {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  column-gap: var(--col-gap);
-  align-items: center;
-}
-
-/* One tall frame at the left of the column, a smaller one over its lower
-   right corner, reaching the column's right edge — a margin of page round
-   it, as the home page's hero sets its own. Nothing leaves the measure. */
-.frames {
-  position: relative;
-  aspect-ratio: 386 / 448;
-}
-
-.frameMain,
-.frameInset {
-  position: absolute;
-  /* the placement carries the proportion here, not the figure's own ratio */
-  aspect-ratio: auto;
-}
-
-.frameMain {
-  left: 0;
-  top: 0;
-  width: 78%;
-  height: 94.6%;
-}
-
-.frameInset {
-  z-index: 1;
-  right: 0;
-  bottom: 0;
-  width: 45.3%;
-  height: 59.8%;
-  box-shadow: 0 0 0 clamp(6px, 0.7vw, 10px) var(--color-page);
-}
-
-/* ---------- More than a record — frame 7, text 5 ---------- */
-
-.trace {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  column-gap: var(--col-gap);
-  align-items: center;
-}
-
-/* ---------- Ivory panels — no outline, as on the home page ---------- */
-
-/* Set as the home page's ivory panels (.quoteText.quoteTextOne and
-   .quoteMeta.quoteMetaOne there): the sentence, and the lines beneath it
-   darker than the meta grey — a tenth smaller here. */
-.panelQuote {
-  font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
-  font-size: clamp(1.305rem, 2.313vw, 2.16rem);
-  font-weight: 400;
-  line-height: 1.24;
-  color: var(--color-ink);
-}
-
-.panelMeta {
-  margin-top: clamp(16px, 1.8vw, 28px);
-  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
-  /* a tenth smaller than the home page's line */
-  font-size: clamp(0.50625rem, 0.7695vw, 0.6966rem);
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  padding-left: 0.3em;
-  line-height: 1.6;
-  text-transform: uppercase;
-  max-width: 62ch;
-  margin-inline: auto;
-  color: #45413c;
-}
-
-/* on the desktop the three short lines hold one line, as written */
-@media (min-width: 861px) {
-  .panelMeta {
-    max-width: none;
-    white-space: nowrap;
-  }
-}
-
-
-
 /* ---------- One large vertical frame, centred ---------- */
 
 .portrait {
   width: 50%;
   margin-inline: auto;
-}
-
-/* the invitation's title, a tenth larger than the section titles */
-.inviteTitle {
-  font-size: calc(var(--t-title) * 1.1);
-}
-
-/* the note under the invitation's title, before the button */
-.inviteNote {
-  font-size: calc(var(--t-body) * 1.05);
-  color: #33302c;
-  max-width: 46ch;
-  margin: var(--step-m) auto 0;
-  text-wrap: balance;
-}
-
-.panelMeta + .panelMeta {
-  margin-top: var(--step-s);
-}
-
-.cta {
-  margin-top: var(--step-l);
 }
 
 /* Each half of the invitation holds its own line on the desktop and
@@ -216,50 +57,22 @@
     display: none;
   }
 
-  .display,
-  .title,
-  .lead {
-    text-wrap: balance;
-  }
-
   .phrase {
     display: inline-block;
-  }
-
-  /* the home page's ivory panels on the phone */
-  .panelQuote {
-    font-size: min(1.305rem, (100vw - 80px) / 17.4);
-  }
-
-  /* the two lines beneath stay two lines on the phone: the longer one
-     sets its size to fit the width */
-  .panelMeta {
-    font-size: 0.5265rem;
-    letter-spacing: 0.22em;
-    line-height: 1.9;
   }
 
   .portrait {
     width: 100%;
   }
 
-  /* the invitation's note, 5% smaller on the phone */
-  .inviteNote {
-    font-size: calc(var(--t-body) * 1.05 * 0.95);
-  }
-
-  /* Text first, then the photographs. */
-  .opening,
-  .trace {
+  /* Text first, then its photograph. */
+  .pair,
+  .mirrored {
     grid-template-columns: 1fr;
     row-gap: var(--step-l);
   }
 
-  .trace > .text {
+  .mirrored > .text {
     grid-row: 1;
-  }
-
-  .frameInset {
-    box-shadow: 0 0 0 7px var(--color-page);
   }
 }

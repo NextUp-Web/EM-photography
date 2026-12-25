@@ -10,16 +10,11 @@
 
    · RHYTHM — every section is separated from the next by the
      same distance (--home-gap). Inside a block, the steps are
-     always the same three: --step-s, --step-m, --step-l. The two
-     ivory panels carry equal padding above and below.
+     always the same three: --step-s, --step-m, --step-l.
 
-   · TYPE — one family (Cormorant Garamond), three sizes:
-       title      section titles and the Philosophy headline
-       lead       the short lines under a title
-       body       paragraphs
-     plus the small tracked label. Only weight and italic vary.
-     The two ivory panels alone are set as main sets them, in
-     Bodoni Moda and Montserrat.
+   · TYPE — the site's own objects, never restyled here:
+     .label, .section-title, .rule, .copy and, on ivory, .panel
+     with .panel-sub (globals.css).
 
    · GRID — the two-column sections split 5 / 7 with the same
      column gap; frames that sit side by side share --gap-img.
@@ -42,126 +37,24 @@
   padding-top: var(--step-l);
 }
 
-/* ---------- Type ---------- */
-
-.title {
-  font-family: var(--font-display);
-  font-size: var(--t-title);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--color-ink);
-}
-
-/* The first ivory panel is set exactly as the second (below); its
-   sentence holds two lines on the desktop. */
-.bandLine {
-  display: block;
-}
-
-/* Both ivory panels — set exactly as main sets "Documenting love in its
-   softest form.": the sentence in Bodoni Moda, the line beneath it in
-   Montserrat caps, widely tracked, in the meta grey. */
-.quoteText {
-  font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
-  font-size: clamp(1.45rem, 2.57vw, 2.4rem);
-  font-weight: 400;
-  line-height: 1.24;
-  color: var(--color-ink);
-  max-width: 46ch;
-  margin-inline: auto;
-}
-
-.quoteMeta {
-  margin-top: clamp(16px, 1.8vw, 28px);
-  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif;
-  font-size: clamp(0.625rem, 0.95vw, 0.86rem);
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  padding-left: 0.3em;
-  line-height: 1.6;
-  text-transform: uppercase;
-  color: var(--color-meta);
-}
-
-/* Both panels (set as the first): the sentence a tenth smaller (on two
-   lines in the first), the line beneath it a tenth smaller, darker than
-   the meta grey and always on one line. */
-.quoteTextOne {
-  font-size: clamp(1.305rem, 2.313vw, 2.16rem);
-  max-width: none;
-}
-
-.bandLine {
+/* The place line between Philosophy and Approach: two lines on every
+   screen, with twice the sections' usual distance above and below. */
+.place {
+  margin-block: var(--home-gap);
+  font-size: min(var(--t-title), (100vw - 2 * var(--measure-gutter)) / 14.9);
+  text-align: center;
   white-space: nowrap;
 }
 
-.quoteMetaOne {
-  font-size: clamp(0.5625rem, 0.855vw, 0.774rem);
-  color: #45413c;
-  white-space: nowrap;
-}
-
-/* In French the second panel's line runs longer: on the narrowest
-   desktops it sets just small enough to stay on one line. */
-:global(html[lang="fr-CH"]) .quoteMetaTwo {
-  font-size: min(clamp(0.5625rem, 0.855vw, 0.774rem), (100vw - 304px) / 65);
-}
-
-/* the first panel's line, a further 5% smaller */
-.quoteMetaFirst {
-  font-size: clamp(0.534rem, 0.812vw, 0.735rem);
-}
-
-.lead {
-  font-family: var(--font-display);
-  font-size: var(--t-lead);
-  line-height: 1.5;
-  color: var(--color-body);
-}
-
-.body {
-  font-family: var(--font-display);
-  font-size: var(--t-body);
-  line-height: 1.7;
-  color: var(--color-body);
+/* paragraphs beside a photograph */
+.text :global(.copy) {
   max-width: 44ch;
 }
 
-.caps {
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-
-/* The steps inside a block: label → title → rule → lead → body. */
-:global(.label) + .title {
-  margin-top: var(--step-s);
-}
-
-.rule {
-  display: block;
-  width: 48px;
-  height: 1px;
-  margin-top: var(--step-m);
-  background: var(--warm-grey);
-}
-
-.rule + .lead,
-.rule + .body,
-.rule + :global(.label) {
-  margin-top: var(--step-m);
-}
-
-.lead + .body,
-.body + .body {
-  margin-top: var(--step-s);
-}
-
-/* The place line between Philosophy and Approach, with a little more
-   air than the sections' usual distance. */
-.place {
-  text-align: center;
-  text-wrap: balance;
-  margin-block: calc(var(--home-gap) * 0.4);
+/* a button on its own, between two sections */
+.centred {
+  display: flex;
+  justify-content: center;
 }
 
 /* ---------- Hero — two frames across the measure ---------- */
@@ -241,17 +134,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--step-s);
   margin-bottom: var(--step-l);
   text-align: center;
 }
 
-.storiesHead .body {
+.storiesHead :global(.copy) {
   max-width: 60ch;
-}
-
-.storiesHead .title {
-  margin-top: 0;
 }
 
 .storiesFoot {
@@ -290,7 +178,7 @@
 }
 
 /* "Let's create something" on its line, "meaningful" on the next */
-.inviteText .title {
+.inviteText :global(.section-title) {
   white-space: nowrap;
 }
 
@@ -316,75 +204,24 @@
   transform: translateY(-50%);
 }
 
-.inviteText .title,
-.home .inviteTags {
+.inviteText :global(.label),
+.inviteText :global(.section-title),
+.inviteText :global(.panel-sub) {
   color: var(--warm-white);
 }
 
-.inviteCta {
+.inviteText :global(.panel-sub) {
+  max-width: 27rem;
+  margin-inline: 0;
+}
+
+.inviteText :global(.btn) {
   margin-top: var(--step-l);
 }
 
 /* the last word in the italic of the same face */
 .inviteEm {
   font-style: italic;
-}
-
-/* On the desktop the block is set at main's proportions of the closing
-   photograph (the frame is the column's width, 100cqw): the title at
-   5.72% of it, the three words running to 39% of it, the Enquire
-   rectangle 15.7% × 4% of it — never past main's own largest sizes, and
-   never smaller than before. */
-@media (min-width: 861px) {
-  .inviteText .title {
-    font-size: calc(max(var(--t-title), min(5.72cqw, 5.3rem)) * 0.72);
-  }
-
-  /* the French title runs a little wider: a touch smaller, clear of the couple */
-  :global(html[lang="fr-CH"]) .inviteText .title {
-    font-size: calc(max(var(--t-title), min(5.72cqw, 5.3rem)) * 0.52);
-  }
-
-  .home .inviteTags {
-    margin-top: max(var(--step-m), min(3cqw, 54px));
-    letter-spacing: 0.12em;
-    font-size: calc(max(var(--t-label), min(1.3cqw, 1.2rem)) * 0.72);
-  }
-
-  /* "Histoires d'amour" makes the French line longer: a touch smaller */
-  :global(html[lang="fr-CH"]) .home .inviteTags {
-    font-size: calc(max(var(--t-label), min(1.3cqw, 1.2rem)) * 0.6);
-  }
-
-  .home .inviteBooking {
-    margin-top: 0;
-    margin-bottom: max(var(--step-m), min(2.4cqw, 44px));
-  }
-
-  .inviteCta {
-    margin-top: max(var(--step-l), min(3.2cqw, 58px));
-    min-width: min(15.7cqw, 280px);
-    min-height: max(clamp(48px, 3.6vw, 58px), min(4cqw, 72px));
-    font-size: max(var(--t-label), min(1.1cqw, 1.225rem));
-  }
-}
-
-.inviteTags {
-  margin-top: var(--step-m);
-  line-height: 1.8;
-  text-wrap: balance;
-}
-
-/* the sentence under the title holds one line */
-.inviteText > .inviteTags:not(.inviteBooking) {
-  white-space: nowrap;
-}
-
-/* "Booking 2027–2028" above the title, in the sentence's own size */
-.home .inviteBooking {
-  margin-top: 0;
-  margin-bottom: var(--step-m);
-  white-space: nowrap;
 }
 
 /* ---------- Kind words — on the page's own white ---------- */
@@ -399,22 +236,9 @@
    ============================================================ */
 
 @media (max-width: 860px) {
-  /* French on the phone: the longer titles and sentences find their own,
-     balanced line breaks rather than leaving a word alone */
-  /* French, same face and size as the English: the first panel's two
-     longer lines simply wrap on the phone */
-  :global(html[lang="fr-CH"]) .bandLine {
-    display: inline;
-    white-space: normal;
-  }
-
   /* the hero starts where the phone mockup starts it */
   .home {
     padding-top: 13px;
-  }
-
-  .desktopBreak {
-    display: none;
   }
 
   .heroMain {
@@ -441,51 +265,7 @@
     margin-top: var(--step-l);
   }
 
-  /* main's second band on the phone */
-  .quoteText {
-    max-width: 18ch;
-  }
-
-  .quoteMeta {
-    max-width: 30ch;
-    margin-inline: auto;
-    font-size: 0.65rem;
-  }
-
-  /* the first panel keeps its two lines and its one line on the phone */
-  .quoteTextOne {
-    max-width: none;
-    font-size: min(1.305rem, (100vw - 80px) / 17.4);
-  }
-
-  /* on the narrowest phones the tracking closes a little, never the size */
-  .quoteMetaOne {
-    max-width: none;
-    font-size: 0.585rem;
-    letter-spacing: min(0.3em, (100vw - 280px) / 29);
-  }
-
-  .quoteMetaFirst {
-    font-size: 0.556rem;
-  }
-
-  /* the second panel's longer line breaks before "Deeply felt." on the
-     phone, both lines centred, the first sized to hold its line */
-  .quoteMetaTwo {
-    font-size: min(0.585rem, (100vw - 80px) / 41);
-    letter-spacing: 0.3em;
-  }
-
-  .metaLine {
-    display: block;
-  }
-
-  /* the French line is a little longer: it sets a touch smaller to hold */
-  :global(html[lang="fr-CH"]) .quoteMetaTwo {
-    font-size: min(0.585rem, (100vw - 80px) / 43.5);
-  }
-
-  .storiesHead .body {
+  .storiesHead :global(.copy) {
     text-wrap: balance;
   }
 
@@ -493,9 +273,14 @@
      and their sizes as the phone mockup draws them, each a share of the
      frame's width (100cqw). */
   .inviteFigure img {
-    object-position: 55.8% 0% !important;
-    transform: scale(1.322);
-    transform-origin: 55.8% 0%;
+    /* the couple stands below the words and the button, clear of both */
+    object-position: 52% 0% !important;
+    transform: scale(1.6);
+    transform-origin: 40% 0%;
+  }
+
+  .inviteText :global(.section-title) {
+    white-space: normal;
   }
 
   .inviteFigure::after {
@@ -513,41 +298,4 @@
     right: 8cqw;
     transform: none;
   }
-
-  .inviteText .title {
-    font-size: 5.9cqw;
-    line-height: 1.04;
-    letter-spacing: 0;
-  }
-
-  :global(html[lang="fr-CH"]) .inviteText .title {
-    font-size: 4.6cqw;
-  }
-
-  /* on the phone a single line would be too small to read: the sentence
-     keeps its balanced lines */
-  .inviteText > .inviteTags:not(.inviteBooking) {
-    white-space: normal;
-  }
-
-  .home .inviteTags {
-    margin-top: 2.56cqw;
-    font-size: 2.33cqw;
-    letter-spacing: 0.28em;
-  }
-
-  .home .inviteBooking {
-    margin-top: 0;
-    margin-bottom: 2.56cqw;
-  }
-
-  .inviteCta {
-    margin-top: 2.6cqw;
-    min-width: 28.5cqw;
-    min-height: 10.45cqw;
-    /* room either side for a longer word, as in French */
-    padding: 1.05cqw 4cqw 0;
-    font-size: 2.67cqw;
-  }
-
 }

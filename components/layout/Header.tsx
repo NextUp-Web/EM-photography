@@ -14,8 +14,7 @@ import styles from "./Header.module.css";
 import { tx } from "@/lib/sanity/tx";
 
 /**
- * The supplied name lockup — EM PHOTOGRAPHY over WEDDING & PORTRAIT
- * PHOTOGRAPHER — at the left of the bar (centred on the phone), with, on
+ * The supplied name — EM PHOTOGRAPHY — at the left of the bar (centred on the phone), with, on
  * the right, the four links
  * printed in full on the desktop — Home, Portfolio, About, Contact — and,
  * on the phone, the burger that opens the same four full screen.
@@ -45,13 +44,12 @@ export default function Header({ lang, common }: HeaderProps) {
             label={common.homeLink}
             onClick={() => setOpen(false)}
           >
-            {/* The supplied lockup — EM PHOTOGRAPHY over WEDDING & PORTRAIT
-                PHOTOGRAPHER — never re-typed with a font. */}
+            {/* The supplied artwork, never re-typed with a font. */}
             <Image
               src="/brand/em-wordmark-black.svg"
               alt={common.logoAlt}
               width={1482}
-              height={217}
+              height={140}
               priority
               className={styles.wordmarkImage}
             />

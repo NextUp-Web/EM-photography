@@ -40,10 +40,11 @@ export default async function ContactPage({ params }: PageParams) {
         aria-labelledby="contact-title"
       >
         <p className="label" {...tx("contact.label")}><Rich text={t.label} /></p>
-        <h1 className={styles.display} id="contact-title" {...tx("contact.title")}>
+        <h1 className="section-title" id="contact-title" {...tx("contact.title")}>
           <Lines lines={t.title} />
         </h1>
-        <p className={styles.lead} {...tx("contact.lead")}><Rich text={t.lead} /></p>
+        <span className="rule" aria-hidden="true" />
+        <p className="copy" {...tx("contact.lead")}><Rich text={t.lead} /></p>
       </section>
 
       <AddedSections dict={dict} page="contact" after="contact.hero" />
@@ -63,11 +64,12 @@ export default async function ContactPage({ params }: PageParams) {
 
       <section data-b="contact.enquiry" className={styles.column} aria-labelledby="enquiry">
         <p className="label" {...tx("contact.formLabel")}><Rich text={t.formLabel} /></p>
-        <h2 className={`${styles.title} ${styles.caps}`} id="enquiry" {...tx("contact.formTitle")}>
+        <h2 className="section-title" id="enquiry" {...tx("contact.formTitle")}>
           <Rich text={t.formTitle} />
         </h2>
+        <span className="rule" aria-hidden="true" />
         {t.formBody.map((paragraph) => (
-          <p key={paragraph} className={styles.body} {...tx("contact.formBody")}>
+          <p key={paragraph} className="copy" {...tx("contact.formBody")}>
             <Rich text={paragraph} />
           </p>
         ))}

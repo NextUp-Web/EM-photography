@@ -71,7 +71,7 @@ export default async function CollectionPage({ params }: Params) {
             {dict.story.allStories}
           </Link>
 
-          <h1 className={`display ${styles.name}`} {...tx(`stories.${storyKey(collection.slug)}.name`)}>{collection.name}</h1>
+          <h1 className={`section-title ${styles.name}`} {...tx(`stories.${storyKey(collection.slug)}.name`)}>{collection.name}</h1>
           <p className={`label ${styles.place}`} {...tx(`stories.${storyKey(collection.slug)}.place`)}>{collection.place}</p>
           {collection.date ? (
             <p className={`label ${styles.date}`} {...tx(`stories.${storyKey(collection.slug)}.date`)}>{collection.date}</p>
@@ -113,7 +113,7 @@ export default async function CollectionPage({ params }: Params) {
       <section className={styles.next}>
         <p className="label" {...tx("story.nextStory")}>{dict.story.nextStory}</p>
         <Link href={localizePath(`/portfolio/${next.slug}`, lang)} className={styles.nextLink}>
-          <span className={`display ${styles.nextName}`}>{next.name}</span>
+          <span className={`section-title ${styles.nextName}`}>{next.name}</span>
           <span className={`label ${styles.nextPlace}`}>{next.place}</span>
         </Link>
         <Link href={localizePath("/contact", lang)} className={`btn btn-dark ${styles.nextCta}`} {...tx("common.enquire")}>

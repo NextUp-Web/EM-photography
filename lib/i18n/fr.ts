@@ -13,7 +13,7 @@ export const fr: Dictionary = {
   htmlLang: "fr-CH",
 
   meta: {
-    siteTitle: "EM Photography | Photographe de mariage en Suisse",
+    siteTitle: "Photographe de mariage et de portrait à Lausanne, Suisse | EM Photography",
     siteDescription:
       "Photographie de mariage documentaire et éditoriale, en Suisse et dans toute l’Europe. Des images sincères, intimes et intemporelles pour les histoires d’amour d’aujourd’hui.",
     ogLocale: "fr_CH",
@@ -65,7 +65,7 @@ export const fr: Dictionary = {
     philosophyLabel: "Philosophie",
     /* kept in English, at the client's request */
     philosophyTitle: ["Where refined imagery", "meets genuine emotion."],
-    place: "Basée à Lausanne \u2022 Disponible dans le monde entier",
+    place: "Photographe de mariage & de portrait basée à Lausanne, en Suisse",
     approachLabel: "Mon approche",
     approachTitle: ["Pour tout ce que les mots", "ne sauraient exprimer."],
     approachBody: [
@@ -94,6 +94,7 @@ export const fr: Dictionary = {
     moreAboutMe: "En savoir plus sur moi",
     panelTwoText: "Saisir la beauté de l’amour à l’état pur.",
     panelTwoMeta: ["Un instant suspendu dans le temps,", "un souvenir pour l’éternité."],
+    experienceCta: "Découvrir l’expérience",
     kindWordsLabel: "Kind words",
     kindWords: [
       { quote: "Avis client à venir \u2014 texte à remplacer dans l’éditeur.", names: "Prénom + Prénom" },
@@ -202,6 +203,9 @@ export const fr: Dictionary = {
     storiesLabel: "Les histoires",
     stories: ["Mariages", "Couples", "Portraits"],
     photographs: "Photographies",
+    endTitle: ["Quand le reportage documentaire", "rencontre la sensibilité éditoriale."],
+    endBody: "Préserver ce que l’on a vu, ce que l’on a ressenti et tout ce que les mots ne sauraient retenir.",
+    endCta: "Me contacter",
     closingLabel: "Créons ensemble quelque chose d’intemporel",
     closingTitle: ["Pour les instants", "qui restent."],
   },
@@ -261,17 +265,17 @@ export const fr: Dictionary = {
     interest: "Qu’avez-vous en tête ? *",
     pleaseSelect: "Choisir votre prestation",
     message: "Parlez-moi un peu de votre histoire *",
-    responseTime: "Réponse sous 24 heures",
+    responseTime: "Réponse sous 48 heures",
     send: "Envoyer la demande",
     sending: "Envoi en cours",
-    sent: "Merci — votre message est bien parti. Je réponds personnellement à chaque demande, sous 24 heures.",
+    sent: "Merci — votre message est bien parti. Je réponds personnellement à chaque demande, sous 48 heures.",
     failed: "Le message n’a pas pu être envoyé. Écrivez-moi directement à",
     interests: {
-      Wedding_Civil_Ceremony: "Mariage / Mariage civil",
-      Elopement: "Elopement",
+      Wedding_Elopement: "Mariage / Elopement",
       Proposal_Engagement: "Demande en mariage / Fiançailles",
-      Couple_Session: "Séance en couple",
-      Portrait_Session: "Séance de portrait",
+      Couple: "Couple",
+      Maternity: "Maternité",
+      Family: "Famille",
       Other: "Autre",
     },
   },

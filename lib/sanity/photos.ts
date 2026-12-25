@@ -48,7 +48,6 @@ const NAMED: Record<keyof typeof PHOTOS, [group: string, label: string]> = {
   homeInvite: ["home", "Photo finale (invitation)"],
   aboutHero: ["about", "Photo d'ouverture"],
   aboutLead: ["about", "Portrait principal"],
-  aboutLeadInset: ["about", "Petite photo posée sur le portrait"],
   aboutTrace: ["about", "Photo à côté de « Plus qu'un souvenir »"],
   aboutVertical: ["about", "Grande photo verticale"],
   contactHero: ["contact", "Photo principale"],
