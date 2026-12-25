@@ -58,7 +58,7 @@ export default async function HomePage({ params }: PageParams) {
           photo={photo(PHOTOS.homeHeroMain)}
           ratio={1.05}
           mobileRatio={0.71}
-          sizes="(max-width: 860px) 80vw, 800px"
+          sizes="(max-width: 860px) 80vw, 66vw"
           priority
           className={styles.heroMain}
         />
@@ -66,7 +66,7 @@ export default async function HomePage({ params }: PageParams) {
           photo={photo(PHOTOS.homeHeroSide)}
           ratio={0.652}
           mobileRatio={0.63}
-          sizes="(max-width: 860px) 40vw, 380px"
+          sizes="(max-width: 860px) 40vw, 50vw"
           priority
           className={styles.heroSide}
         />

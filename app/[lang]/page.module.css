@@ -101,6 +101,51 @@
   width: 36%;
 }
 
+/* On the desktop the bar, the two frames and the Philosophy title down to
+   its rule all stand on the first screen, whatever its height. The
+   monochrome frame takes the height the words leave it, never so wide that
+   the couple is cut; the colour frame takes the rest of the measure, laps
+   over it, and ends on the level of the rule. */
+@media (min-width: 861px) {
+  .home {
+    --fold-top: 16px;
+    --fold-gap: 40px;
+    /* label, title on two lines, rule, and the steps between them */
+    --fold-intro: calc(var(--t-title) * 2.3 + var(--t-label) * 1.5 + var(--step-s) + var(--step-m) + 1px);
+    --fold-foot: 30px;
+    --hero-h: clamp(
+      320px,
+      100svh - var(--header-h) - var(--fold-top) - var(--fold-gap) - var(--fold-intro) - var(--fold-foot),
+      62cqw
+    );
+    --hero-w: min(66cqw, var(--hero-h) * 1.66);
+    padding-top: var(--fold-top);
+  }
+
+  .heroMain {
+    width: var(--hero-w);
+    height: var(--hero-h);
+    aspect-ratio: auto;
+  }
+
+  .heroMain img {
+    /* the couple whole, from their heads to the hem of the dress */
+    object-position: 44% 100% !important;
+  }
+
+  .heroSide {
+    top: 20%;
+    bottom: calc(-1 * (var(--fold-gap) + var(--fold-intro)));
+    width: calc(108cqw - var(--hero-w));
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .hero + .intro {
+    margin-top: calc(var(--fold-gap) - var(--home-gap));
+  }
+}
+
 /* ---------- Two columns, 5 / 7 ---------- */
 
 .split {
@@ -144,10 +189,10 @@
   gap: var(--gap-img);
 }
 
-/* Beside the Approach text the two frames run its full height: their top
-   on the capitals of the label, their foot on the foot of the button. */
+/* Beside a text the frames run its full height: their top on the capitals
+   of the label, their foot on the foot of the button. */
 @media (min-width: 861px) {
-  .split > .pair {
+  .split > :not(.text) {
     align-self: stretch;
     margin-top: calc(var(--t-label) * 0.45);
   }
@@ -183,7 +228,12 @@
 }
 
 .storiesFoot .cta {
-  margin-top: var(--step-l);
+  margin-top: calc(var(--step-l) * 1.6);
+}
+
+/* a little more air before Behind the lens */
+.stories {
+  margin-bottom: calc(var(--home-gap) * 0.4);
 }
 
 /* ---------- The invitation — one monochrome photograph from margin to margin ---------- */
