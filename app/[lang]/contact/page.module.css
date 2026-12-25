@@ -32,6 +32,18 @@
   max-width: 58ch;
 }
 
+/* The page's title keeps the case it is written in, as on the other pages. */
+.sentence {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 860px) {
+  .sentence {
+    font-size: 1.45rem;
+  }
+}
+
 /* ---------- The form ---------- */
 
 .form {

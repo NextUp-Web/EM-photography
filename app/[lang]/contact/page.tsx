@@ -40,7 +40,7 @@ export default async function ContactPage({ params }: PageParams) {
         aria-labelledby="contact-title"
       >
         <p className="label" {...tx("contact.label")}><Rich text={t.label} /></p>
-        <h1 className="section-title" id="contact-title" {...tx("contact.title")}>
+        <h1 className={`section-title ${styles.sentence}`} id="contact-title" {...tx("contact.title")}>
           <Lines lines={t.title} />
         </h1>
         <span className="rule" aria-hidden="true" />
