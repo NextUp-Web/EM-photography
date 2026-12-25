@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Figure from "@/components/ui/Figure";
 import Lines from "@/components/ui/Lines";
-import { PORTFOLIO_GRID, PORTFOLIO_GRID_PHONE, type Photo } from "@/lib/data";
+import { PORTFOLIO_GRID, PORTFOLIO_GRID_PHONE, PORTFOLIO_GRID_WIDE, type Photo } from "@/lib/data";
 import { extraPhotos, isHiddenPhoto } from "@/lib/sanity/photos";
 import AddedSections from "@/components/sections/AddedSections";
 import {
@@ -38,9 +38,9 @@ export async function generateMetadata({ params }: PageParams) {
  */
 /**
  * The cascade as the editor left it: the code's frames (minus any she hid,
- * each in her picture if she replaced it), then the ones she added. On the
- * desktop item i goes to column i mod 3; on the phone the code's two
- * columns keep their frames and added ones alternate between them.
+ * each in her picture if she replaced it), then the ones she added. The
+ * code's columns keep their frames; an added one goes to the shortest column
+ * on the desktop, and alternates between the two on the phone.
  */
 function cascade(dict: Dictionary) {
   const photos: Photo[] = [];
@@ -51,18 +51,25 @@ function cascade(dict: Dictionary) {
     photos.push(localizePhoto(photo, dict));
   });
 
-  const phone = PORTFOLIO_GRID_PHONE.map((column) =>
-    column.flatMap((index) => (at.has(index) ? [at.get(index)!] : [])),
-  );
+  const place = (columns: number[][]) =>
+    columns.map((column) => column.flatMap((index) => (at.has(index) ? [at.get(index)!] : [])));
+  const phone = place(PORTFOLIO_GRID_PHONE);
+  const desktop = place(PORTFOLIO_GRID_WIDE);
+  /* a column's height, in column widths */
+  const height = (column: number[]) =>
+    column.reduce((sum, index) => sum + 1 / (photos[index].ratio ?? 1), 0);
+
   extraPhotos(dict.photoDoc, ["portfolio"], dict.locale).forEach((photo, n) => {
     phone[n % 2].push(photos.length);
+    desktop.reduce((a, b) => (height(b) < height(a) ? b : a)).push(photos.length);
     photos.push(photo);
   });
 
-  const desktop = [0, 1, 2].map((column) =>
-    photos.flatMap((_, index) => (index % 3 === column ? [index] : [])),
-  );
-  return { photos, desktop, phone };
+  /* a few pixels apart, the columns are drawn to one foot; further apart
+     (frames hidden or added) each keeps its own */
+  const heights = desktop.map(height);
+  const level = Math.max(...heights) - Math.min(...heights) < 0.1;
+  return { photos, desktop, phone, level };
 }
 
 export default async function PortfolioPage({ params }: PageParams) {
@@ -87,14 +94,14 @@ export default async function PortfolioPage({ params }: PageParams) {
         ))}
       </section>
 
-      {/* ---------- The cascade — three columns on the desktop, two on the
+      {/* ---------- The cascade — four columns on the desktop, two on the
           phone, from margin to margin ---------- */}
       <AddedSections dict={dict} page="portfolio" after="portfolio.intro" />
 
       {[grid.desktop, grid.phone].map((columns, layout) => (
         <section data-b="portfolio.grid"
           key={layout}
-          className={`${styles.grid} ${layout === 0 ? styles.gridWide : styles.gridNarrow}`}
+          className={`${styles.grid} ${layout === 0 ? styles.gridWide : styles.gridNarrow} ${layout === 0 && grid.level ? styles.level : ""}`}
           aria-label={t.photographs}
         >
           {columns.map((indices, column) => (
@@ -106,7 +113,7 @@ export default async function PortfolioPage({ params }: PageParams) {
                     key={photo.src}
                     photo={photo}
                     ratio={photo.ratio ?? 1}
-                    sizes={layout === 0 ? "33vw" : "50vw"}
+                    sizes={layout === 0 ? "25vw" : "50vw"}
                   />
                 );
               })}
