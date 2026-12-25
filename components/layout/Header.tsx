@@ -14,7 +14,7 @@ import styles from "./Header.module.css";
 import { tx } from "@/lib/sanity/tx";
 
 /**
- * The supplied name — EM PHOTOGRAPHY — at the left of the bar, with, on
+ * The supplied name — EM PHOTOGRAPHY — at the left of the bar (centred on the phone), with, on
  * the right, the four links
  * printed in full on the desktop — Home, Portfolio, About, Contact — and,
  * on the phone, the burger that opens the same four full screen.
@@ -83,7 +83,7 @@ export default function Header({ lang, common }: HeaderProps) {
             />
           </nav>
 
-          {/* Phone — the other language, beside the burger. */}
+          {/* Phone — the language on the left, balancing the burger on the right. */}
           <LanguageSwitch
             lang={lang}
             label={common.language}
