@@ -104,21 +104,25 @@
 /* On the desktop the bar, the two frames and the Philosophy title down to
    its rule all stand on the first screen, whatever its height. The
    monochrome frame takes the height the words leave it, never so wide that
-   the couple is cut; the colour frame takes the rest of the measure, laps
-   over it, and ends on the level of the rule. */
+   the couple is cut; the colour frame is an upright 2:3 lapping over its
+   side, and ends just above the Philosophy label, as on the phone. */
 @media (min-width: 861px) {
   .home {
-    --fold-top: 16px;
-    --fold-gap: 40px;
+    --fold-top: 14px;
+    --fold-gap: 46px;
+    /* how far the colour frame runs below the monochrome one */
+    --fold-hang: 30px;
     /* label, title on two lines, rule, and the steps between them */
     --fold-intro: calc(var(--t-title) * 2.3 + var(--t-label) * 1.5 + var(--step-s) + var(--step-m) + 1px);
-    --fold-foot: 30px;
+    --fold-foot: 24px;
     --hero-h: clamp(
-      320px,
+      300px,
       100svh - var(--header-h) - var(--fold-top) - var(--fold-gap) - var(--fold-intro) - var(--fold-foot),
-      62cqw
+      56cqw
     );
-    --hero-w: min(66cqw, var(--hero-h) * 1.66);
+    --hero-lap: 6cqw;
+    --side-w: calc(var(--hero-h) * 2 / 3);
+    --hero-w: min(100cqw - var(--side-w) + var(--hero-lap), var(--hero-h) * 1.68);
     padding-top: var(--fold-top);
   }
 
@@ -134,11 +138,11 @@
   }
 
   .heroSide {
-    top: 20%;
-    bottom: calc(-1 * (var(--fold-gap) + var(--fold-intro)));
-    width: calc(108cqw - var(--hero-w));
-    height: auto;
-    aspect-ratio: auto;
+    right: auto;
+    bottom: calc(-1 * var(--fold-hang));
+    left: calc(var(--hero-w) - var(--hero-lap));
+    width: var(--side-w);
+    aspect-ratio: 2 / 3;
   }
 
   .hero + .intro {
