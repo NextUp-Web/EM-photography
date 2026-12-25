@@ -95,6 +95,16 @@
     display: inline-block;
   }
 
+  /* two sentences side by side, the third centred beneath them */
+  .closeSub {
+    font-size: min(var(--t-label), 2.9vw);
+    letter-spacing: 0.12em;
+  }
+
+  .closeSub > span:nth-child(3):last-child {
+    display: block;
+  }
+
   .portrait {
     width: 100%;
   }

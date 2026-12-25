@@ -91,6 +91,15 @@
     font-size: 1.45rem;
   }
 
+  /* the closing line, set exactly like the note that closes the About page */
+  .oneLine {
+    max-width: 56ch;
+    font-size: calc(var(--t-body) * 1.05);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.7;
+  }
+
   .grid {
     --grid-gap: 8px;
   }
