@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type FocusEvent, type PointerEvent, type ReactNode } from "react";
 import Figure from "@/components/ui/Figure";
 import Rich from "@/components/ui/Rich";
 import { tx } from "@/lib/sanity/tx";
@@ -66,10 +66,16 @@ export default function Reviews({ reviews, path, photo, previousLabel, nextLabel
     </div>
   );
 
+  /* Held still under a mouse or for a keyboard reader only: a finger has no
+     "leave", so a tap on a phone would stop the reviews for good. */
   const pause = {
-    onMouseEnter: () => setPaused(true),
-    onMouseLeave: () => setPaused(false),
-    onFocus: () => setPaused(true),
+    onPointerEnter: (event: PointerEvent) => {
+      if (event.pointerType === "mouse") setPaused(true);
+    },
+    onPointerLeave: () => setPaused(false),
+    onFocus: (event: FocusEvent) => {
+      if (event.target.matches(":focus-visible")) setPaused(true);
+    },
     onBlur: () => setPaused(false),
   };
 
