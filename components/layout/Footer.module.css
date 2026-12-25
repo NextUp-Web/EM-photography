@@ -10,7 +10,8 @@
    ============================================================ */
 
 .footer {
-  --footer-logo-h: clamp(84px, 6.4vw, 96px);
+  /* a page may ask for a smaller monogram (the home page does) */
+  --footer-logo-h: var(--footer-logo-size, clamp(84px, 6.4vw, 96px));
 
   width: min(var(--measure-max), 100% - 2 * var(--measure-gutter));
   margin-inline: auto;

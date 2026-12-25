@@ -114,7 +114,7 @@ export default async function HomePage({ params }: PageParams) {
           <p className="label" id="approach" {...tx("home.approachLabel")}>
             <Rich text={t.approachLabel} />
           </p>
-          <h2 className="section-title" {...tx("home.approachTitle")}>
+          <h2 className={`section-title ${styles.sentence}`} {...tx("home.approachTitle")}>
             <Lines lines={t.approachTitle} />
           </h2>
           <span className="rule" aria-hidden="true" />
@@ -137,7 +137,7 @@ export default async function HomePage({ params }: PageParams) {
           <Rich text={t.panelOneLines[0]} />{" "}
           <Rich text={t.panelOneLines[1]} />
         </p>
-        <p className="panel-sub" {...tx("home.panelOneMeta")}>
+        <p className={`panel-sub ${styles.closeSub}`} {...tx("home.panelOneMeta")}>
           <Rich text={t.panelOneMeta} />
         </p>
       </section>
@@ -150,7 +150,7 @@ export default async function HomePage({ params }: PageParams) {
           <p className="label" id="stories" {...tx("home.storiesLabel")}>
             <Rich text={t.storiesLabel} />
           </p>
-          <h2 className="section-title" {...tx("home.storiesTitle")}><Rich text={t.storiesTitle} /></h2>
+          <h2 className={`section-title ${styles.sentence}`} {...tx("home.storiesTitle")}><Rich text={t.storiesTitle} /></h2>
           <span className="rule" aria-hidden="true" />
           <p className="copy" {...tx("home.storiesBody")}><Rich text={t.storiesBody} /></p>
         </div>
@@ -181,7 +181,7 @@ export default async function HomePage({ params }: PageParams) {
           <p className="label" id="about-preview" {...tx("home.aboutLabel")}>
             <Rich text={t.aboutLabel} />
           </p>
-          <h2 className="section-title" {...tx("home.aboutTitle")}>
+          <h2 className={`section-title ${styles.sentence}`} {...tx("home.aboutTitle")}>
             <Lines lines={t.aboutTitle} />
           </h2>
           <span className="rule" aria-hidden="true" />
@@ -203,7 +203,7 @@ export default async function HomePage({ params }: PageParams) {
         <p className="section-title" {...tx("home.panelTwoText")}>
           <Rich text={t.panelTwoText} />
         </p>
-        <p className="panel-sub" {...tx("home.panelTwoMeta")}>
+        <p className={`panel-sub ${styles.closeSub}`} {...tx("home.panelTwoMeta")}>
           <Sentences lines={t.panelTwoMeta} />
         </p>
       </section>

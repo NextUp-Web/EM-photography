@@ -52,6 +52,23 @@
   --line: 22;
 }
 
+/* The three titles over a text (Approach, Selected stories, Behind the
+   lens) keep the case they are written in. */
+.sentence {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* the line beneath an ivory title, drawn a little closer to it */
+.closeSub {
+  margin-top: var(--step-s);
+}
+
+/* the footer's monogram, a size smaller under this page */
+:global(body):has(.home) {
+  --footer-logo-size: clamp(58px, 4.4vw, 66px);
+}
+
 /* paragraphs beside a photograph */
 .text :global(.copy) {
   max-width: 44ch;
@@ -66,7 +83,7 @@
 /* ---------- Hero — two frames across the measure ---------- */
 
 /* The monochrome frame holds the left edge, the colour frame the right
-   edge and laps over its lower corner, a margin of page round it. */
+   edge and laps straight over its lower corner, with no border round it. */
 /* The colour frame runs down past the monochrome one, to the level of
    the Philosophy label below — no further. */
 .hero {
@@ -82,7 +99,6 @@
   right: 0;
   bottom: calc(-1 * var(--home-gap));
   width: 36%;
-  box-shadow: 0 0 0 clamp(6px, 0.7vw, 10px) var(--color-page);
 }
 
 /* ---------- Two columns, 5 / 7 ---------- */
@@ -126,6 +142,19 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--gap-img);
+}
+
+/* Beside the Approach text the two frames run its full height: their top
+   on the capitals of the label, their foot on the foot of the button. */
+@media (min-width: 861px) {
+  .split > .pair {
+    align-self: stretch;
+    margin-top: calc(var(--t-label) * 0.45);
+  }
+
+  .pair > * {
+    align-self: stretch;
+  }
 }
 
 /* ---------- Buttons under a block of text ---------- */
@@ -185,6 +214,9 @@
 
 /* "Let's create something" on its line, "meaningful" on the next */
 .inviteText :global(.section-title) {
+  /* a little larger than the page's titles, wherever the frame has room
+     for it clear of the couple */
+  font-size: max(var(--t-title), min(var(--t-title) * 1.15, 2.6cqw));
   white-space: nowrap;
 }
 
@@ -253,13 +285,16 @@
 
   .heroSide {
     width: 41.6%;
-    box-shadow: 0 0 0 7px var(--color-page);
   }
 
   .split,
   .splitReverse {
     grid-template-columns: 1fr;
     row-gap: var(--step-l);
+  }
+
+  .sentence {
+    font-size: 1.45rem;
   }
 
   /* one column: the button simply follows the text */
@@ -286,6 +321,8 @@
   }
 
   .inviteText :global(.section-title) {
+    /* still on its two lines */
+    font-size: max(var(--t-title), min(var(--t-title) * 1.1, 6.3cqw));
     white-space: normal;
   }
 
