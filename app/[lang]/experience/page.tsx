@@ -47,7 +47,7 @@ export default async function ExperiencePage({ params }: PageParams) {
       {/* ---------- Opening — label, title, rule, text, as on every page ---------- */}
       <section data-b="experience.hero" className={styles.intro} aria-labelledby="experience-title">
         <p className="label" {...tx("experience.title")}><Rich text={t.title[0]} /></p>
-        <h1 className="section-title" id="experience-title" {...tx("experience.intro")}>
+        <h1 className={`section-title ${styles.sentence}`} id="experience-title" {...tx("experience.intro")}>
           <Rich text={t.intro} />
         </h1>
         <span className="rule" aria-hidden="true" />
@@ -81,7 +81,7 @@ export default async function ExperiencePage({ params }: PageParams) {
                   <Rich text={paragraph} />
                 </p>
               ))}
-              <p className="panel-sub" {...tx(`experience.collections.i${index}.note`)}><Rich text={collection.note} /></p>
+              <p className={`panel-sub ${styles.note}`} {...tx(`experience.collections.i${index}.note`)}><Rich text={collection.note} /></p>
             </div>
 
             <Figure

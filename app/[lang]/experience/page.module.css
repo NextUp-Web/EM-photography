@@ -22,6 +22,13 @@
   max-width: 58ch;
 }
 
+/* the title keeps the case it is written in, exactly as the portfolio's
+   (portfolio/page.module.css, .sentence) */
+.sentence {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* ---------- The collections ---------- */
 
 .collections {
@@ -76,6 +83,18 @@
 
 .text :global(.section-title + .copy) {
   margin-top: var(--step-m);
+}
+
+/* the last line of each collection: a sentence in italics */
+.note {
+  font-family: var(--font-display);
+  font-size: calc(var(--t-body) * 0.92);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--color-ink);
 }
 
 /* ---------- The reviews — more air between them and the collections ---------- */
@@ -148,6 +167,10 @@
 @media (max-width: 860px) {
   .intro :global(.copy) {
     text-wrap: balance;
+  }
+
+  .sentence {
+    font-size: 1.45rem;
   }
 
   /* one column: the photograph, then its words, every time */
