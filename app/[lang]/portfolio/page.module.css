@@ -26,7 +26,17 @@
   text-transform: none;
 }
 
-/* the line under the closing title, whole on one line on the desktop */
+/* the line under the closing title: the one sentence of the page in lower
+   case, a size up and closer set than the small capitals */
+.oneLine {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  text-transform: none;
+}
+
+/* whole on one line on the desktop */
 @media (min-width: 1100px) {
   .oneLine {
     max-width: none;

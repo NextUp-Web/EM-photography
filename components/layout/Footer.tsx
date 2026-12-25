@@ -31,7 +31,7 @@ export default function Footer({ lang, common }: FooterProps) {
           className={styles.brand}
           label={common.homeLink}
         >
-          <Logo height="var(--footer-logo-h)" />
+          <Logo shape="footer" height="var(--footer-logo-h)" />
         </TopLink>
 
         <nav aria-label={common.footerNav}>

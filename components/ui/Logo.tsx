@@ -8,12 +8,14 @@ import styles from "./Logo.module.css";
 const SIZES = {
   lockup: { width: 608, height: 543 },
   mark: { width: 480, height: 560 },
+  footer: { width: 608, height: 444 },
 };
 
 type LogoProps = {
   variant?: "black" | "white";
-  /** `lockup` is EM over PHOTOGRAPHY; `mark` is the monogram alone. */
-  shape?: "lockup" | "mark";
+  /** `lockup` is EM over PHOTOGRAPHY; `mark` is the monogram alone; `footer`
+      is the lockup with a smaller EM (scripts/make-footer-logo.js), black only. */
+  shape?: keyof typeof SIZES;
   /** CSS height; defaults to the header token */
   height?: string;
   priority?: boolean;
@@ -31,7 +33,7 @@ export default function Logo({
   className,
 }: LogoProps) {
   const { width, height: intrinsicHeight } = SIZES[shape];
-  const file = shape === "mark" ? "em-mark" : "em-logo";
+  const file = { lockup: "em-logo", mark: "em-mark", footer: "em-footer" }[shape];
   const style = height ? ({ "--logo-h": height } as React.CSSProperties) : undefined;
 
   return (
