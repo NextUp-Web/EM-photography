@@ -95,6 +95,11 @@
     display: inline-block;
   }
 
+  /* a step under the title above it, as on the portfolio */
+  .inviteNote {
+    font-size: 0.94rem;
+  }
+
   /* two sentences side by side, the third centred beneath them */
   .closeSub {
     font-size: min(var(--t-label), 2.9vw);
