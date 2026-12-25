@@ -28,8 +28,7 @@
   margin-inline: auto;
 }
 
-/* The desktop sets the name at the left of the bar; the phone centres it,
-   as its mockup does. */
+/* The name at the left of the bar, on every screen. */
 .brand {
   grid-column: 1;
   justify-self: start;
@@ -112,42 +111,35 @@
 
 @media (max-width: 860px) {
   .inner {
-    /* the burger's own width on either side, so the name stays centred and
-       the burger ends exactly on the margin */
-    grid-template-columns: 44px 1fr 44px;
-    column-gap: 8px;
+    /* the name on the left margin, then the language and the burger
+       together, the burger ending exactly on the right margin */
+    grid-template-columns: 1fr auto auto;
+    column-gap: 4px;
   }
 
-  /* The name is centred on the whole bar; the burger sits on the same row
-     at the right margin. */
   .brand {
-    grid-column: 1 / -1;
     grid-row: 1;
-    justify-self: center;
-    align-items: center;
-    text-align: center;
   }
 
-  /* centred, and always clear of the burger at the right margin */
+  /* always clear of the language beside it */
   .wordmarkImage {
-    width: min(272px, 100cqw - 140px);
+    width: min(236px, 100cqw - 150px);
   }
 
   .nav {
     display: none;
   }
 
-  /* EN / FR on the left margin, level with the burger on the right */
+  /* the other language, just before the burger */
   .langPhone {
     display: inline-flex;
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
-    justify-self: start;
-    position: relative;
-    z-index: 1;
   }
 
   .langPhone a {
+    justify-content: center;
+    min-width: 44px;
     color: var(--color-ink);
   }
 
@@ -155,8 +147,6 @@
     grid-column: 3;
     grid-row: 1;
     justify-self: end;
-    position: relative;
-    z-index: 1;
     display: inline-flex;
     align-items: center;
     justify-content: flex-end;
@@ -170,15 +160,13 @@
     color: var(--color-ink);
   }
 
-  /* Three hairlines, a shade wider and taller than before so the mark
-     reads at the same scale as the lockup beside it — still hairlines,
-     never a button. */
+  /* Three hairlines, at the scale of the name — never a button. */
   .icon {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 32px;
-    height: 17px;
+    width: 26px;
+    height: 13px;
   }
 
   .icon span {
@@ -190,7 +178,7 @@
 
   /* Open, the outer rules cross and the middle one goes. */
   .iconOpen span:first-child {
-    transform: translateY(8px) rotate(45deg);
+    transform: translateY(6px) rotate(45deg);
   }
 
   .iconOpen span:nth-child(2) {
@@ -198,6 +186,6 @@
   }
 
   .iconOpen span:last-child {
-    transform: translateY(-8px) rotate(-45deg);
+    transform: translateY(-6px) rotate(-45deg);
   }
 }
